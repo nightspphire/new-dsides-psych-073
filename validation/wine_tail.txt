@@ -36,5 +36,10 @@ source/backend/Conductor.hx:124: new BPM map BUDDY []
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly_truck.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/nene.hx
-mods/new-dsides/characters/darnell.hx:507: hello
+mods/new-dsides/characters/darnell.hx:728: hello
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/darnell.hx
+mods/new-dsides/scripts/UI.hx:109: DSREF ok=1
+mods/new-dsides/scripts/UI.hx:115: DSCHAR dad=darnell animate=true atlas=true anim=idle-loop alpha=0 visible=true x=-20 y=425 w=0 h=0 frames=false
+mods/new-dsides/scripts/UI.hx:117: DSATLAS w=0 h=0 alpha=0 visible=true x=-20 y=425
+mods/new-dsides/scripts/UI.hx:123: DSCHAR bf=pico-playable animate=true atlas=true anim=idle-loop alpha=0 visible=true x=1005 y=435
+mods/new-dsides/scripts/UI.hx:129: DSCHAR gf=nene animate=true atlas=true anim=danceRight alpha=1 visible=true x=590 y=115

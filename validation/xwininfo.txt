@@ -4,20 +4,20 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      26 children:
-     0xa00006 (has no name): ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
-     0xa00004 "Default IME": ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
-     0x600023 (has no name): ()  1x1+0+0  +0+0
-     0x60001b (has no name): ()  1x1+-1+-1  +-1+-1
-     0x800008 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0x800006 (has no name): ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0x800004 "Default IME": ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0x400023 (has no name): ()  1x1+0+0  +0+0
+     0x40001b (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa00008 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
      0xc00001 (has no name): ()  1x1+0+0  +0+0
-     0x800007 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x800006 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x800005 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x800004 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x800002 (has no name): ("explorer.exe" "explorer.exe")  160x20+3+22  +3+22
-     0x800003 "Default IME": ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x400035 (has no name): ()  1x1+-1+-1  +-1+-1
-     0x800001 (has no name): ()  1x1+0+0  +0+0
+     0xa00007 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00006 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00005 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00004 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00002 (has no name): ("explorer.exe" "explorer.exe")  160x20+3+22  +3+22
+     0xa00003 "Default IME": ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0x600036 (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa00001 (has no name): ()  1x1+0+0  +0+0
      0x20011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
      0x200173 (has no name): ()  1x1+0+0  +0+0
         1 child:
@@ -44,9 +44,9 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
      0x200170 (has no name): ()  1x1+0+0  +0+0
      0x2001d0 (has no name): ()  1280x720+0+0  +0+0
         56 children:
-        0xa00003 "Friday Night Funkin': Psych Engine": ("psychengine.exe" "psychengine.exe")  1278x695+1+20  +1+20
+        0x800003 "Friday Night Funkin': Psych Engine": ("psychengine.exe" "psychengine.exe")  1278x695+1+20  +1+20
            1 child:
-           0x600032 (has no name): ()  1278x695+0+0  +1+20
+           0x400032 (has no name): ()  1278x695+0+0  +1+20
         0x20021c (has no name): ()  1x1+0+0  +0+0
         0x20021b (has no name): ()  1x1+0+0  +0+0
         0x20021a (has no name): ()  1x1+0+0  +0+0
