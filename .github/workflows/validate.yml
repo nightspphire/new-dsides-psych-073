@@ -29,6 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          rm -f validation/*.png validation/input.log validation/wine.log validation/wine_tail.txt validation/xwininfo.txt validation/psych_zip.txt
           mkdir -p psychrun validation tmp_mod
           curl -L --retry 3 -o psych.zip https://github.com/ShadowMario/FNF-PsychEngine/releases/download/0.7.3/PsychEngine-Windows64.zip
           unzip -q psych.zip -d psychrun
