@@ -972,6 +972,94 @@ def apply_overrides() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Verification of the assembled mod
+# ---------------------------------------------------------------------------
+BUILTIN_STAGES = {"stage", "spooky", "philly", "limo", "mall", "mallEvil", "school", "schoolEvil", "tank"}
+
+
+def verify_build(song_info: dict) -> None:
+    errors: list[str] = []
+
+    def err(msg: str) -> None:
+        errors.append(msg)
+        warn("verify: " + msg)
+
+    # Charts and audio for every song/difficulty
+    for fmt, info in song_info.items():
+        audio_dir = BUILD / "songs" / fmt
+        if not (audio_dir / "Inst.ogg").exists():
+            err(f"{fmt}: missing songs/{fmt}/Inst.ogg")
+        if info["audio"].get("voices") and not (audio_dir / "Voices-Player.ogg").exists():
+            err(f"{fmt}: missing songs/{fmt}/Voices-Player.ogg")
+        for d, suffix in (("easy", "-easy"), ("normal", ""), ("hard", "-hard")):
+            p = BUILD / "data" / fmt / f"{fmt}{suffix}.json"
+            if not p.exists():
+                err(f"{fmt}: missing chart {p.name}")
+                continue
+            data = load_json(p) if p.exists() else None
+            sobj = data.get("song") if isinstance(data, dict) else None
+            if not isinstance(sobj, dict):
+                err(f"{fmt}: chart {p.name} has no song object")
+                continue
+            if sobj.get("song") != info["song"]:
+                err(f"{fmt}: chart {p.name} song name {sobj.get('song')!r} != {info['song']!r}")
+            notes = sobj.get("notes")
+            if not isinstance(notes, list):
+                err(f"{fmt}: chart {p.name} notes is not a list")
+                continue
+            count = 0
+            bad = 0
+            for sec in notes:
+                if not isinstance(sec, dict):
+                    bad += 1
+                    continue
+                for n in sec.get("sectionNotes") or []:
+                    if (not isinstance(n, list) or len(n) != 4 or not isinstance(n[1], int)
+                            or n[1] < 0 or n[1] > 7 or not isinstance(n[3], str)):
+                        bad += 1
+                    else:
+                        count += 1
+            if bad:
+                err(f"{fmt}: chart {p.name} has {bad} malformed notes")
+            if count == 0 and d == "normal":
+                err(f"{fmt}: chart {p.name} has no notes")
+            stage = sobj.get("stage") or ""
+            if stage and stage not in BUILTIN_STAGES and not (BUILD / "stages" / f"{stage}.json").exists():
+                err(f"{fmt}: stage {stage!r} not found")
+            for ckey in ("player1", "player2", "gfVersion"):
+                c = sobj.get(ckey)
+                if isinstance(c, str) and c and not (BUILD / "characters" / f"{c}.json").exists():
+                    err(f"{fmt}: character {c!r} ({ckey}) not found")
+        evp = BUILD / "data" / fmt / "events.json"
+        if evp.exists():
+            ev = load_json(evp)
+            if not isinstance(ev, dict) or not isinstance(ev.get("song"), dict):
+                err(f"{fmt}: invalid events.json")
+
+    # Weeks reference real charts
+    week_list = (BUILD / "weeks" / "weekList.txt")
+    listed = [w.strip() for w in week_list.read_text(encoding="utf-8").splitlines() if w.strip()] if week_list.exists() else []
+    if not listed:
+        err("weeks/weekList.txt is missing or empty")
+    for wid in listed:
+        wp = BUILD / "weeks" / f"{wid}.json"
+        if not wp.exists():
+            err(f"week {wid}: file missing")
+            continue
+        w = load_json(wp)
+        for entry in (w or {}).get("songs") or []:
+            sname = entry[0] if isinstance(entry, list) and entry else ""
+            fmt = format_song_path(str(sname))
+            if fmt not in song_info:
+                err(f"week {wid}: song {sname!r} has no chart data")
+            elif not (BUILD / "data" / fmt / f"{fmt}.json").exists():
+                err(f"week {wid}: song {sname!r} chart file missing")
+
+    REPORT["verifyErrors"] = errors
+    print("verify errors:", len(errors))
+
+
+# ---------------------------------------------------------------------------
 # Main
 # ---------------------------------------------------------------------------
 def main() -> None:
@@ -997,6 +1085,7 @@ def main() -> None:
     build_weeks(src, song_info)
     build_pack(src)
     apply_overrides()
+    verify_build(song_info)
 
     # zip: dist/new-dsides.zip containing new-dsides/...
     zip_path = DIST / "new-dsides.zip"
@@ -1020,6 +1109,7 @@ def main() -> None:
         "convertedScripts": len(REPORT["converted"]),
         "scriptsWithLeftovers": len(REPORT["scriptWarnings"]),
         "warnings": len(REPORT["warnings"]),
+        "verifyErrors": len(REPORT.get("verifyErrors", [])),
     }
     (ROOT / "port-report.json").write_text(json.dumps(REPORT, indent=1), encoding="utf-8")
     print(json.dumps(REPORT["counts"], indent=1))

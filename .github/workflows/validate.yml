@@ -35,7 +35,7 @@ jobs:
           unzip -q psych.zip -d psychrun
           find psychrun -maxdepth 3 | head -60 > validation/psych_zip.txt
           EXE=$(find psychrun -maxdepth 4 -iname 'PsychEngine.exe' | head -n 1)
-          EXEDIR=$(dirname "$EXE")
+          EXEDIR=$(cd "$(dirname "$EXE")" && pwd)
           echo "EXE=$EXE EXEDIR=$EXEDIR"
           echo "EXEDIR=$EXEDIR" >> "$GITHUB_ENV"
           gh release download latest --pattern new-dsides.zip --dir . --clobber
@@ -83,8 +83,6 @@ jobs:
           run_song() {
             local idx=$1
             local tag=$2
-            local prefix="/tmp/wine_${tag}"
-            export WINEPREFIX="$prefix"
             cd "$EXEDIR"
             WID=""
             echo "run $tag start" >> "$PROGRESS"
@@ -121,7 +119,7 @@ jobs:
             snap "${tag}_08_pause.png"
             echo "run $tag done" >> "$PROGRESS"
             kill $pid || true
-            WINEPREFIX="$prefix" wineserver -k 2>/dev/null || true
+            wineserver -k 2>/dev/null || true
             pkill -9 -f 'chrome' 2>/dev/null || true
             sleep 3
           }
@@ -136,7 +134,7 @@ jobs:
               tail -n 200 "$f" > "${f%.log}_tail.txt" || true
             fi
           done
-          grep -hE "__(ds|DS)|ERROR \(|ERROR:|Tried to access|Unknown variable|Invalid |Null Object|Null Function" "$GITHUB_WORKSPACE"/validation/wine_*.log > "$GITHUB_WORKSPACE/validation/script_errors.txt" 2>/dev/null || true
+          grep -hE "__(ds|DS)|ERROR \(|ERROR:|ERROR ON|Tried to access|Unknown variable|Unknown field|Invalid |Null Object|Null Function|Parse error|Parsing|Exception" "$GITHUB_WORKSPACE"/validation/wine_*.log > "$GITHUB_WORKSPACE/validation/script_errors.txt" 2>/dev/null || true
           ls -la "$GITHUB_WORKSPACE/validation"
           echo "step done" >> "$PROGRESS"
           exit 0

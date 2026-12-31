@@ -301,6 +301,14 @@ function __dsScriptPath(name) {
 	return name;
 }
 
+function __dsCapitalize(s) {
+	try {
+		s = '' + s;
+		if (s.length > 0) return s.charAt(0).toUpperCase() + s.substr(1);
+	} catch(e:Dynamic) {}
+	return s;
+}
+
 function __dsScriptCall(n) { return null; }
 function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
 
@@ -1249,6 +1257,9 @@ RULES: List[Tuple[str, str]] = [
     (r"\bscrollAngle\b", "angle"),
     (r"\blightness\b", "brightness"),
     (r"\bgame\.alpha\b", "game.camGame.alpha"),
+    (r"(?<![\w.$])songName\b", "PlayState.SONG.song"),
+    (r"\bDifficulty\.getCurrentDifficultyString\(\)", "Difficulty.getString()"),
+    (r"\bCoolUtil\.capitalize\(", "__dsCapitalize("),
     (r"([A-Za-z_][\w\.]*)\.addShader\(", r"__dsCamAddShader(\1, "),
     (r"([A-Za-z_][\w\.]*)\.removeShader\(", r"__dsCamRemoveShader(\1, "),
     (r"new BGSprite\s*\(", "__dsNewBGSprite("),
