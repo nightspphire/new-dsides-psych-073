@@ -44,8 +44,11 @@ mods/new-dsides/scripts/Diag.hx:33: DIAG animCreate=true
 mods/new-dsides/scripts/Diag.hx:34: DIAG animObj x=5 y=6 hasAnim=true
 mods/new-dsides/scripts/Diag.hx:37: DIAG shader=true
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
-mods/new-dsides/stages/plane.hx:35: __ds onCreate error: Null Function Pointer
+mods/new-dsides/stages/plane.hx:1514: __ds onCreate error @1057: Null Function Pointer
+mods/new-dsides/stages/plane.hx:37: __ds onCreate error: Null Function Pointer
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/plane.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_4.hx
-mods/new-dsides/stages/plane.hx:35: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1391: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:35: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1336: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:1816: __ds onCreatePost error @989: mods/new-dsides/stages/plane.hx:1611: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:37: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1611: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:1573: __ds onSongStart error @989: mods/new-dsides/stages/plane.hx:1556: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:37: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1556: Tried to access a null variable y

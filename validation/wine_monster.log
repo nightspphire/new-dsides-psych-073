@@ -43,7 +43,8 @@ mods/new-dsides/scripts/Diag.hx:33: DIAG animCreate=true
 mods/new-dsides/scripts/Diag.hx:34: DIAG animObj x=5 y=6 hasAnim=true
 mods/new-dsides/scripts/Diag.hx:37: DIAG shader=true
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
-mods/new-dsides/stages/spookyEvil.hx:37: __ds onCreate error: Null Function Pointer
+mods/new-dsides/stages/spookyEvil.hx:1072: __ds onCreate error @979: Null Function Pointer
+mods/new-dsides/stages/spookyEvil.hx:39: __ds onCreate error: Null Function Pointer
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/spookyEvil.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Modcharts.hx
