@@ -28,6 +28,14 @@ var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
+function __dsAddBehind(obj) {
+	if (obj == null) return obj;
+	try {
+		if (game != null && game.gfGroup != null) game.addBehindGF(obj);
+		else if (game != null) game.add(obj);
+	} catch(e:Dynamic) { try { game.add(obj); } catch(e2:Dynamic) {} }
+	return obj;
+}
 function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
@@ -87,6 +95,151 @@ function __dsNewSound() {
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
 	return null;
+}
+
+function __dsNewBGSprite(image, ?x, ?y, ?sx, ?sy, ?anims, ?loop) {
+	try {
+		var c = Type.resolveClass("objects.BGSprite");
+		if (c != null) return Type.createInstance(c, [image, x == null ? 0 : x, y == null ? 0 : y, sx == null ? 1 : sx, sy == null ? 1 : sy, anims, loop == true]);
+	} catch(e:Dynamic) {}
+	var s = new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try {
+		if (anims != null) {
+			__dsSetFrames(s, Paths.getSparrowAtlas(image));
+			for (a in anims) s.animation.addByPrefix(a, a, 24, loop == true);
+			if (anims.length > 0) s.animation.play(anims[0]);
+		} else if (image != null) {
+			s.loadGraphic(Paths.image(image));
+		}
+	} catch(e2:Dynamic) {}
+	try { s.scrollFactor.set(sx == null ? 1 : sx, sy == null ? 1 : sy); } catch(e3:Dynamic) {}
+	return s;
+}
+
+function __dsNewDropShadow() {
+	try {
+		var c = Type.resolveClass("shaders.DropShadowShader");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewHSL() {
+	try {
+		var c = Type.resolveClass("shaders.ColorSwap");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewWiggle() {
+	try {
+		var c = Type.resolveClass("shaders.WiggleEffect");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { shader: s, effectType: 0, waveSpeed: 0, waveFrequency: 0, waveAmplitude: 0, update: function(a) {} };
+}
+
+function __dsFieldSet(obj, name, val) {
+	if (obj == null) return val;
+	try { Reflect.setField(obj, name, val); } catch(e:Dynamic) {}
+	return val;
+}
+
+function __dsHasProp(o, f) {
+	try { if (Reflect.hasField(o, f)) return true; } catch(e:Dynamic) {}
+	try { if (Reflect.hasProperty(o, f)) return true; } catch(e2:Dynamic) {}
+	try { if (Reflect.getProperty(o, f) != null) return true; } catch(e3:Dynamic) {}
+	return false;
+}
+
+function __dsTween(obj, values, duration, ?options) {
+	if (obj == null || values == null) return null;
+	var cleaned = null;
+	try {
+		var clean = {};
+		var any = false;
+		for (k in Reflect.fields(values)) {
+			var val = Reflect.field(values, k);
+			var keep = true;
+			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
+				keep = __dsHasProp(obj, k);
+			}
+			if (keep) {
+				Reflect.setField(clean, k, val);
+				any = true;
+			}
+		}
+		if (!any) return null;
+		cleaned = clean;
+	} catch(e:Dynamic) { cleaned = values; }
+	try {
+		if (options != null) return FlxTween.tween(obj, cleaned, duration, options);
+		return FlxTween.tween(obj, cleaned, duration);
+	} catch(e2:Dynamic) { return null; }
+}
+
+function __dsColor(obj, duration, from, to, ?options) {
+	if (obj == null) return null;
+	try {
+		if (options != null) return FlxTween.color(obj, duration, from, to, options);
+		return FlxTween.color(obj, duration, from, to);
+	} catch(e:Dynamic) { return null; }
+}
+
+function __dsCancelTween(obj, ?fields) {
+	if (obj == null) return;
+	try {
+		if (fields != null) FlxTween.cancelTweensOf(obj, fields);
+		else FlxTween.cancelTweensOf(obj);
+	} catch(e:Dynamic) {}
+}
+
+function __dsCamAddShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list == null) list = [];
+		list.push(new ShaderFilter(sh));
+		cam.filters = list;
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsCamRemoveShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list != null) {
+			var out = [];
+			for (f in list) {
+				try { if (f != null && f.shader != sh) out.push(f); } catch(e2:Dynamic) {}
+			}
+			cam.filters = out;
+		}
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsScriptPath(name) {
+	try { return Paths.modFolders(name + '.hx'); } catch(e:Dynamic) {}
+	return name;
+}
+
+function __dsScriptCall(n) { return null; }
+function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
+
+var __dsDefaultNoteColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+var __dsQuantColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+function __dsColorToArray(c) {
+	try { return [c.r, c.g, c.b]; } catch(e:Dynamic) {}
+	return [255, 255, 255];
+}
+function __dsCurNoteColors(a, b, c) {
+	return { getColors: function() { return [0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF]; } };
 }
 
 function __dsNewSpectogram(sound, color, size, thickness, dir) {
@@ -575,8 +728,8 @@ function onCreate() {try {
 		colorcorrection.setFloat('customgreen', 0.1);
 		colorcorrection.setFloat('customblue', 0.15);
 
-		game.camGame.addShader(colorcorrection);
-		game.camHUD.addShader(colorcorrection);
+		__dsCamAddShader(game.camGame, colorcorrection);
+		__dsCamAddShader(game.camHUD, colorcorrection);
 
 		fogshader.setFloat('cloudDensity', 0.85);
 		fogshader.setFloat('noisiness', 0.4);
@@ -668,10 +821,10 @@ function onCreate() {try {
 		snowAtlas.scrollFactor.set(1.5, 1.5);
 		__dsSetZ(snowAtlas, 50);
 		snowAtlas.alpha =0;
-		add(snowAtlas);
+		__dsAddBehind(snowAtlas);
 
 		if (ClientPrefs.data.shaders)
-			add(cooleffect);
+			__dsAddBehind(cooleffect);
 
 
 		if (ClientPrefs.data.shaders) {
@@ -685,7 +838,7 @@ function onCreate() {try {
 			fogtuah.shader = cloud_shader;
 			fogtuah.blend = 0;
 			fogtuah.antialiasing = true;
-			add(fogtuah);
+			__dsAddBehind(fogtuah);
 		}
 
 	}
@@ -693,7 +846,7 @@ function onCreate() {try {
 	for (item in [bg, ice, fog, snow3, ground, snow2, evilness, snow1, fgIce, blackFG, orgh,fog1, fog2]) {
 		if(item != null){
 			item.antialiasing = true;
-			add(item);
+			__dsAddBehind(item);
 		}
 	}
 
@@ -701,25 +854,25 @@ function onCreate() {try {
 
 	bg2 = makeSpr(-1280,-720,'bg','try-harder-2');
 	bg2.scrollFactor.set(0.1, 0.1);
-	add(bg2);
+	__dsAddBehind(bg2);
 
 	iceback = makeSpr(-350,-720,'ice back', 'try-harder-2');
 	iceback.scrollFactor.set(0.5, 0.5);
-	add(iceback);
+	__dsAddBehind(iceback);
 
 	plat = makeSpr(-1280,200,'platforms','try-harder-2');
 	plat.scrollFactor.set(0.3, 0.3);
-	add(plat);
+	__dsAddBehind(plat);
 
 	floor = makeSpr(-1280,-1280,'main','try-harder-2');
 	floor.scrollFactor.set(0.8, 0.8);
-	add(floor);
+	__dsAddBehind(floor);
 
 	icefront = makeSpr(-1280,-720, 'ice front', 'try-harder-2');
 	icefront.scrollFactor.set(2,2);
 	__dsSetZ(icefront, 999);
 	icefront.alpha = 0.8;
-	add(icefront);
+	__dsAddBehind(icefront);
 
 	for(i in [snow1,snow2,snow3]){
 		if(i != null)		
@@ -730,7 +883,7 @@ function onCreate() {try {
 	for(i in p2) i.visible = false;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-function onCreatePost() {
+function onCreatePost() {try {
 	__dsInitScript('data/scripts/NoteWarning');
 	__dsInitScript('data/scripts/achievements/EXE');
 
@@ -806,38 +959,38 @@ function onCreatePost() {
 	__dsWait(0.4, ()->{
 		onEvent('intro', '', '');
 	});
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
 var current_focus:String = '';
 var cam_time:Float = 3;
 var newZoom:Float = 0;
 
-function onSectionHit() {
+function onSectionHit() {try {
 	var play = PlayState.SONG.notes[curSection].mustHitSection;
 
 	onMoveCamera(play ? 'boyfriend' : 'dad');
-}
+} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error: " + __dsErr); }}
 
 function onMoveCamera(focus) {
 	if (focus != current_focus && intro_camera && game.isCameraOnForcedPos) {
 		current_focus = focus;
 		switch (focus) {
 			case 'dad':
-				FlxTween.tween(game.camFollow, {x: 470, y: 462}, cam_time, {ease: FlxEase.smoothStepOut});
+				__dsTween(game.camFollow, {x: 470, y: 462}, cam_time, {ease: FlxEase.smoothStepOut});
 				newZoom = 0.6;
 
 			default:
-				FlxTween.tween(game.camFollow, {x: 909, y: 516}, cam_time, {ease: FlxEase.smoothStepOut});
+				__dsTween(game.camFollow, {x: 909, y: 516}, cam_time, {ease: FlxEase.smoothStepOut});
 				newZoom = 0.62;
 		}
 
-		FlxTween.tween(game, {defaultCamZoom: newZoom}, cam_time, {ease: FlxEase.cubeInOut});
+		__dsTween(game, {defaultCamZoom: newZoom}, cam_time, {ease: FlxEase.cubeInOut});
 	}
 }
 
 var hueval:Float = 0;
 
-function onUpdate(elapsed) {
+function onUpdate(elapsed) {try {
 	if (!ClientPrefs.data.shaders || ClientPrefs.data.lowQuality)
 		return;
 
@@ -847,16 +1000,16 @@ function onUpdate(elapsed) {
 	fog2.x += (0.2 +(snowStorm * 0.2))* (60 * elapsed);
     fog1.x += (0.1 +(snowStorm * 0.3)) * (60 * elapsed);
 	snow.setFloat('time', (Conductor.songPosition / 1000));
-}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-function onEvent(eventName, value1, value2) {
+function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
 		case 'intro':
 			var tweenTime:Float = 17;
 			if(intro)
-				FlxTween.tween(game.camGame, {zoom: game.defaultCamZoom}, tweenTime, {ease: FlxEase.cubeInOut});
-			FlxTween.tween(blackFG, {alpha: 0.1}, tweenTime);
-			FlxTween.tween(game.camFollow, {y: 450}, tweenTime, {ease: FlxEase.smoothStepOut});	
+				__dsTween(game.camGame, {zoom: game.defaultCamZoom}, tweenTime, {ease: FlxEase.cubeInOut});
+			__dsTween(blackFG, {alpha: 0.1}, tweenTime);
+			__dsTween(game.camFollow, {y: 450}, tweenTime, {ease: FlxEase.smoothStepOut});	
 		case 'Change Character':
 			if(value1 == '1' && value2 == 'zeph')
 			{
@@ -883,7 +1036,7 @@ function onEvent(eventName, value1, value2) {
 			switch (value1) {
 				case 'true':
 					if(intro)
-						FlxTween.tween(blackFG, {alpha: 1}, 0.9);
+						__dsTween(blackFG, {alpha: 1}, 0.9);
 
 				case 'false':
 					var poop = [game.scoreTxt];
@@ -901,8 +1054,8 @@ function onEvent(eventName, value1, value2) {
 
 					game.isCameraOnForcedPos = false;
 					if(!ClientPrefs.data.lowQuality && ClientPrefs.data.shaders){
-						game.camGame.removeShader(colorcorrection);
-						game.camHUD.removeShader(colorcorrection);
+						__dsCamRemoveShader(game.camGame, colorcorrection);
+						__dsCamRemoveShader(game.camHUD, colorcorrection);
 						orgh.visible = false;
 						game.dad.shader = null;
 						game.boyfriend.shader = null;
@@ -920,21 +1073,21 @@ function onEvent(eventName, value1, value2) {
 					onMoveCamera('dad');
 
 				case 'hud fade in':
-					FlxTween.tween(game.camHUD, {alpha: 1}, 0.8);
+					__dsTween(game.camHUD, {alpha: 1}, 0.8);
 
 				case 'grab intro':
 					game.isCameraOnForcedPos = true;
 
-					FlxTween.tween(game.camFollow, {y: __dsCharCamPos(game.dad).y + 900}, 0.9, {ease: FlxEase.circIn});
-					FlxTween.tween(blackFG, {alpha: 1}, 0.5);
+					__dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y + 900}, 0.9, {ease: FlxEase.circIn});
+					__dsTween(blackFG, {alpha: 1}, 0.5);
 
-					FlxTween.tween(blackFG, {alpha: 0}, 0.5, {startDelay: 0.5125});
+					__dsTween(blackFG, {alpha: 0}, 0.5, {startDelay: 0.5125});
 					__dsWait(0.5, ()->{
 						pov = true;
 						game.gf.visible = false;
 						icefront.y -= 250;
 						icefront.alpha = 0;
-						FlxTween.tween(icefront, {alpha: 0.8, y: icefront.y + 250}, 2.5, {ease: FlxEase.quadOut});
+						__dsTween(icefront, {alpha: 0.8, y: icefront.y + 250}, 2.5, {ease: FlxEase.quadOut});
 						for(i in p1) i.visible = false;
 						for(i in p2) i.visible = true;
 
@@ -942,39 +1095,39 @@ function onEvent(eventName, value1, value2) {
 						changeCharacter('mobian_bf_firstperson', 0);
 						game.boyfriend.visible = false;
 
-						FlxTween.cancelTweensOf(game.camFollow);
+						__dsCancelTween(game.camFollow);
 						__dsSnapCam(__dsCharCamPos(game.dad).x, __dsCharCamPos(game.dad).y - 500);
-						FlxTween.tween(game.camFollow, {y: __dsCharCamPos(game.dad).y}, 0.5, {ease: FlxEase.circOut, onComplete: ()->{
+						__dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y}, 0.5, {ease: FlxEase.circOut, onComplete: ()->{
 							game.isCameraOnForcedPos = false;
 							game.boyfriendGroup.camera = game.camHUD;
 							game.boyfriendCameraOffset = [-335,-200];
 							game.boyfriend.visible = true;
 							game.boyfriend.y += game.boyfriend.height;
-							FlxTween.tween(game.boyfriend, {y: game.boyfriend.y - game.boyfriend.height}, 1, {ease: FlxEase.circOut});			
+							__dsTween(game.boyfriend, {y: game.boyfriend.y - game.boyfriend.height}, 1, {ease: FlxEase.circOut});			
 							if(bust != null)
-								FlxTween.tween(bust, {y: (FlxG.height - (bust.height * 0.8))}, 1, {ease: FlxEase.circOut});		
+								__dsTween(bust, {y: (FlxG.height - (bust.height * 0.8))}, 1, {ease: FlxEase.circOut});		
 						}});
 					});
 
 				case 'grab end':
 					game.isCameraOnForcedPos = true;
-					FlxTween.tween(game.boyfriend, {y: game.boyfriend.y + game.boyfriend.height}, 1, {ease: FlxEase.circIn});
+					__dsTween(game.boyfriend, {y: game.boyfriend.y + game.boyfriend.height}, 1, {ease: FlxEase.circIn});
 					
 					if(bust != null)
-						FlxTween.tween(bust, {y: (FlxG.height)}, 1, {ease: FlxEase.circIn});		
+						__dsTween(bust, {y: (FlxG.height)}, 1, {ease: FlxEase.circIn});		
 
-					FlxTween.tween(game.camFollow, {y: __dsCharCamPos(game.dad).y - 900}, 0.8, {ease: FlxEase.circIn});
-					FlxTween.tween(icefront, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
+					__dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y - 900}, 0.8, {ease: FlxEase.circIn});
+					__dsTween(icefront, {alpha: 0}, 0.5, {ease: FlxEase.quadOut});
 
-					FlxTween.tween(blackFG, {alpha: 1}, 0.675);
+					__dsTween(blackFG, {alpha: 1}, 0.675);
 
-					FlxTween.tween(blackFG, {alpha: 0}, 1, {startDelay: 1});
+					__dsTween(blackFG, {alpha: 0}, 1, {startDelay: 1});
 					__dsWait(1, ()->{
 						pov = false;
 						game.gf.visible = true;
 						changeCharacter('zeph', 1);
 						changeCharacter('mobian_bf', 0);
-						FlxTween.cancelTweensOf(game.boyfriend);
+						__dsCancelTween(game.boyfriend);
 						game.boyfriend.x = 900;
 						game.boyfriend.y = 404;
 						game.boyfriend.visible = true;
@@ -982,13 +1135,13 @@ function onEvent(eventName, value1, value2) {
 						for(i in p2) i.visible = false;
 							
 						fgIce.y -= 500;
-						FlxTween.tween(fgIce, {y: fgIce.y + 500}, 1.4, {ease: FlxEase.quadOut});
+						__dsTween(fgIce, {y: fgIce.y + 500}, 1.4, {ease: FlxEase.quadOut});
 
 						game.boyfriendGroup.camera = game.camGame;
 
-						FlxTween.cancelTweensOf(game.camFollow);
+						__dsCancelTween(game.camFollow);
 						__dsSnapCam(__dsCharCamPos(game.dad).x, __dsCharCamPos(game.dad).y - 500);
-						FlxTween.tween(game.camFollow, {y: __dsCharCamPos(game.dad).y}, 0.5, {ease: FlxEase.circOut, onComplete: ()->{
+						__dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y}, 0.5, {ease: FlxEase.circOut, onComplete: ()->{
 							game.isCameraOnForcedPos = false;
 							game.boyfriendCameraOffset = [0,0];
 						}});
@@ -1006,8 +1159,8 @@ function onEvent(eventName, value1, value2) {
 					colorcorrection.setFloat('brightness', -0.2);
 					colorcorrection.setFloat('contrast', 1.0);
 
-					game.camGame.addShader(colorcorrection);
-					game.camHUD.addShader(colorcorrection);
+					__dsCamAddShader(game.camGame, colorcorrection);
+					__dsCamAddShader(game.camHUD, colorcorrection);
 
 				case 'text 3':
 					if(ClientPrefs.data.lowQuality) return;
@@ -1028,7 +1181,7 @@ function onEvent(eventName, value1, value2) {
 
 				case 'transition tuah':
 					if(snowAtlas != null)
-						FlxTween.tween(snowAtlas, {alpha: 1}, 0.25, {ease: FlxEase.cubeOut});
+						__dsTween(snowAtlas, {alpha: 1}, 0.25, {ease: FlxEase.cubeOut});
 					snowStorm = 1;
 					game.isCameraOnForcedPos = false;
 					changeCharacter('zeph', 1);
@@ -1043,13 +1196,13 @@ function onEvent(eventName, value1, value2) {
 					if(snowAtlas != null) snowAtlas.pauseAnim();
 					game.camZoomingMult = 0;
 
-					FlxTween.tween(blackFG, {alpha: 1}, 3, {startDelay: 0.75});
+					__dsTween(blackFG, {alpha: 1}, 3, {startDelay: 0.75});
 
 					if(ClientPrefs.data.shaders && !ClientPrefs.data.lowQuality)
 					{
 						melt.setFloat('iTime', 0);
-						game.camGame.addShader(melt);
-						game.camHUD.addShader(melt);
+						__dsCamAddShader(game.camGame, melt);
+						__dsCamAddShader(game.camHUD, melt);
 						FlxTween.num(0, 0.75, 4, {onUpdate: (t)->{
 							melt.setFloat('iTime', t.value);
 						}});
@@ -1072,9 +1225,9 @@ function onEvent(eventName, value1, value2) {
 					snowStorm = 0;
 
 					game.camZoomingMult = 1;
-					FlxTween.tween(blackFG, {alpha: 0}, 10, {ease: FlxEase.quadIn});
-					game.camGame.removeShader(colorcorrection);
-					game.camHUD.removeShader(colorcorrection);
+					__dsTween(blackFG, {alpha: 0}, 10, {ease: FlxEase.quadIn});
+					__dsCamRemoveShader(game.camGame, colorcorrection);
+					__dsCamRemoveShader(game.camHUD, colorcorrection);
 					fog1.alpha = 0;
 					fog2.alpha = 0;
 	
@@ -1084,20 +1237,20 @@ function onEvent(eventName, value1, value2) {
 					changeCharacter('zeph_rot', 1);
 					
 					game.defaultCamZoom = 1.6;
-					FlxTween.tween(PlayState.instance, {defaultCamZoom: 0.7}, 8, {ease: FlxEase.quadInOut, onComplete: ()->{
+					__dsTween(PlayState.instance, {defaultCamZoom: 0.7}, 8, {ease: FlxEase.quadInOut, onComplete: ()->{
 						game.isCameraOnForcedPos = false;
 					}});
 					__dsSnapCam(game.gf.getGraphicMidpoint().x, game.gf.getGraphicMidpoint().y, true);
-					FlxTween.tween(game.camHUD, {alpha: 1}, 2, {startDelay: 3});
+					__dsTween(game.camHUD, {alpha: 1}, 2, {startDelay: 3});
 
 					if(ClientPrefs.data.lowQuality) return;
 
 					if(ClientPrefs.data.shaders)
 					{
 						melt.setFloat('iTime', 0);
-						game.camGame.removeShader(melt);
+						__dsCamRemoveShader(game.camGame, melt);
 
-						game.camGame.addShader(snow);
+						__dsCamAddShader(game.camGame, snow);
 						snow.setInt('amount', 30);
 
 						colorcorrection.setFloat('customred', 0.18);
@@ -1106,7 +1259,7 @@ function onEvent(eventName, value1, value2) {
 						colorcorrection.setFloat('saturation', 0.20);
 						colorcorrection.setFloat('brightness', -0.2);
 						colorcorrection.setFloat('contrast', 1.0);
-						game.camGame.addShader(colorcorrection);
+						__dsCamAddShader(game.camGame, colorcorrection);
 					}
 						
 			case 'ending get real':
@@ -1123,16 +1276,16 @@ function onEvent(eventName, value1, value2) {
 					game.isCameraOnForcedPos = true;
 					game.camFollow.x = game.dad.x+460;
 					game.camFollow.y = game.dad.y+200;
-                    FlxTween.tween(game,{defaultCamZoom:1.1}, 5, {ease:FlxEase.quadIn});
-					FlxTween.tween(game.camHUD, {alpha: 0}, 3.5, {ease:FlxEase.quadIn});
+                    __dsTween(game,{defaultCamZoom:1.1}, 5, {ease:FlxEase.quadIn});
+					__dsTween(game.camHUD, {alpha: 0}, 3.5, {ease:FlxEase.quadIn});
             case 'song end':
 					game.camHUD.alpha = 1;
                     game.camHUD.fade(FlxColor.BLACK, 0.01);
 			}
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-function onGameOverStart() {
+function onGameOverStart() {try {
 	GameOverSubstate.characterName = 'mobian_bf-dead';
 
 	mighty_gameover = new FlxSprite();
@@ -1146,20 +1299,20 @@ function onGameOverStart() {
 
 	mighty_gameover.alpha = 0;
 
-	FlxTween.tween(FlxG.camera, {zoom: 0.6}, 1.3, {ease: FlxEase.quadOut});
-}
+	__dsTween(FlxG.camera, {zoom: 0.6}, 1.3, {ease: FlxEase.quadOut});
+} catch(__dsErr:Dynamic) { trace("__ds onGameOverStart error: " + __dsErr); }}
 
 
 function deathAnimStart() {
 	mighty_gameover.setPosition(GameOverSubstate.instance.boyfriend.x - 110, GameOverSubstate.instance.boyfriend.y - 500);
 
-	FlxTween.tween(mighty_gameover, {alpha: 1}, 1.2);
+	__dsTween(mighty_gameover, {alpha: 1}, 1.2);
 }
 
-function onGameOverConfirm() {
-	FlxTween.cancelTweensOf(mighty_gameover);
-	FlxTween.tween(mighty_gameover, {alpha: 0}, 0.7);
-}
+function onGameOverConfirm() {try {
+	__dsCancelTween(mighty_gameover);
+	__dsTween(mighty_gameover, {alpha: 0}, 0.7);
+} catch(__dsErr:Dynamic) { trace("__ds onGameOverConfirm error: " + __dsErr); }}
 
 function onGameOverPost() {
 	GameOverSubstate.instance.camFollow.y -= 200;

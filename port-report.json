@@ -1055,73 +1055,15 @@
   }
  ],
  "scriptWarnings": {
-  "stages/feddy_stage.hx": [
-   "line 55: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
-  ],
-  "stages/ifu.hx": [
-   "line 362: FunkinVideoSprite;"
-  ],
   "stages/manifest.hx": [
    "line 187: Bopper);"
-  ],
-  "stages/plane.hx": [
-   "line 38: Bopper;",
-   "line 39: Bopper;",
-   "line 60: Bopper"
-  ],
-  "stages/spaghetti.hx": [
-   "line 169: Bopper;"
-  ],
-  "stages/spookyEvil.hx": [
-   "line 45: FunkinVideoSprite;",
-   "line 46: FunkinVideoSprite;"
-  ],
-  "stages/starlight_zone.hx": [
-   "line 326: PlayField.characterSing(game.dad, note, false);"
-  ],
-  "stages/zanta.hx": [
-   "line 19: Bopper;",
-   "line 20: Bopper;"
-  ],
-  "data/execution/funnyquants.hx": [
-   "line 5: NoteUtil.quantDefaultColors.copy();",
-   "line 14: NoteUtil.quantDefaultColors = [",
-   "line 15: NoteUtil.defaultColors[3],             ",
-   "line 16: NoteUtil.defaultColors[1],               ",
-   "line 17: NoteUtil.defaultColors[0],                 ",
-   "line 18: NoteUtil.defaultColors[2],                ",
-   "line 19: NoteUtil.defaultColors[0],                 ",
-   "line 20: NoteUtil.defaultColors[0],                 ",
-   "line 21: NoteUtil.defaultColors[0],                 ",
-   "line 22: NoteUtil.defaultColors[0],                 ",
-   "line 23: NoteUtil.defaultColors[0],                 ",
-   "line 24: NoteUtil.defaultColors[0],                 ",
-   "line 25: NoteUtil.defaultColors[0]                  ",
-   "line 32: NoteUtil.quantDefaultColors = quants;",
-   "line 37: NoteUtil.quantDefaultColors = quants;",
-   "line 42: NoteUtil.colorToArray(splash.skin.colors[splash.data]));",
-   "line 53: NoteUtil.colorToArray(strum.skin.colors[strum.noteData]) : N",
-   "line 53: NoteUtil.getCurColors(strum.noteData, 0, player).getColors()"
-  ],
-  "data/milf/modchart.hx": [
-   "line 369: NoteUtil.defaultColors[choice].r;"
-  ],
-  "data/manifest/cutscene.hx": [
-   "line 15: Bopper;"
   ],
   "data/try-harder/Misc stuff.hx": [
    "line 116: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
    "line 117: DiscordClient.username;"
   ],
-  "data/tutorial/events.hx": [
-   "line 18: RGBSprite;",
-   "line 81: RGBSprite(380, 250).loadGraphic(Paths.image('UI/dsidesuparro"
-  ],
   "data/zanta/gameover.hx": [
    "line 74: openSubState(new GameOverSubstate(char));"
-  ],
-  "custom_notetypes/Ice Note.hx": [
-   "line 5: Bopper;"
   ]
  },
  "overrides": [
@@ -1219,12 +1161,12 @@
  ],
  "missingAssets": [],
  "buildFiles": 2013,
- "zipBytes": 1262724011,
+ "zipBytes": 1262841958,
  "counts": {
   "songs": 44,
   "weeks": 23,
   "convertedScripts": 85,
-  "scriptsWithLeftovers": 15,
+  "scriptsWithLeftovers": 3,
   "warnings": 8
  }
 }

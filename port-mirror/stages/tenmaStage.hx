@@ -29,6 +29,14 @@ var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
+function __dsAddBehind(obj) {
+	if (obj == null) return obj;
+	try {
+		if (game != null && game.gfGroup != null) game.addBehindGF(obj);
+		else if (game != null) game.add(obj);
+	} catch(e:Dynamic) { try { game.add(obj); } catch(e2:Dynamic) {} }
+	return obj;
+}
 function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
@@ -88,6 +96,151 @@ function __dsNewSound() {
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
 	return null;
+}
+
+function __dsNewBGSprite(image, ?x, ?y, ?sx, ?sy, ?anims, ?loop) {
+	try {
+		var c = Type.resolveClass("objects.BGSprite");
+		if (c != null) return Type.createInstance(c, [image, x == null ? 0 : x, y == null ? 0 : y, sx == null ? 1 : sx, sy == null ? 1 : sy, anims, loop == true]);
+	} catch(e:Dynamic) {}
+	var s = new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try {
+		if (anims != null) {
+			__dsSetFrames(s, Paths.getSparrowAtlas(image));
+			for (a in anims) s.animation.addByPrefix(a, a, 24, loop == true);
+			if (anims.length > 0) s.animation.play(anims[0]);
+		} else if (image != null) {
+			s.loadGraphic(Paths.image(image));
+		}
+	} catch(e2:Dynamic) {}
+	try { s.scrollFactor.set(sx == null ? 1 : sx, sy == null ? 1 : sy); } catch(e3:Dynamic) {}
+	return s;
+}
+
+function __dsNewDropShadow() {
+	try {
+		var c = Type.resolveClass("shaders.DropShadowShader");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewHSL() {
+	try {
+		var c = Type.resolveClass("shaders.ColorSwap");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewWiggle() {
+	try {
+		var c = Type.resolveClass("shaders.WiggleEffect");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { shader: s, effectType: 0, waveSpeed: 0, waveFrequency: 0, waveAmplitude: 0, update: function(a) {} };
+}
+
+function __dsFieldSet(obj, name, val) {
+	if (obj == null) return val;
+	try { Reflect.setField(obj, name, val); } catch(e:Dynamic) {}
+	return val;
+}
+
+function __dsHasProp(o, f) {
+	try { if (Reflect.hasField(o, f)) return true; } catch(e:Dynamic) {}
+	try { if (Reflect.hasProperty(o, f)) return true; } catch(e2:Dynamic) {}
+	try { if (Reflect.getProperty(o, f) != null) return true; } catch(e3:Dynamic) {}
+	return false;
+}
+
+function __dsTween(obj, values, duration, ?options) {
+	if (obj == null || values == null) return null;
+	var cleaned = null;
+	try {
+		var clean = {};
+		var any = false;
+		for (k in Reflect.fields(values)) {
+			var val = Reflect.field(values, k);
+			var keep = true;
+			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
+				keep = __dsHasProp(obj, k);
+			}
+			if (keep) {
+				Reflect.setField(clean, k, val);
+				any = true;
+			}
+		}
+		if (!any) return null;
+		cleaned = clean;
+	} catch(e:Dynamic) { cleaned = values; }
+	try {
+		if (options != null) return FlxTween.tween(obj, cleaned, duration, options);
+		return FlxTween.tween(obj, cleaned, duration);
+	} catch(e2:Dynamic) { return null; }
+}
+
+function __dsColor(obj, duration, from, to, ?options) {
+	if (obj == null) return null;
+	try {
+		if (options != null) return FlxTween.color(obj, duration, from, to, options);
+		return FlxTween.color(obj, duration, from, to);
+	} catch(e:Dynamic) { return null; }
+}
+
+function __dsCancelTween(obj, ?fields) {
+	if (obj == null) return;
+	try {
+		if (fields != null) FlxTween.cancelTweensOf(obj, fields);
+		else FlxTween.cancelTweensOf(obj);
+	} catch(e:Dynamic) {}
+}
+
+function __dsCamAddShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list == null) list = [];
+		list.push(new ShaderFilter(sh));
+		cam.filters = list;
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsCamRemoveShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list != null) {
+			var out = [];
+			for (f in list) {
+				try { if (f != null && f.shader != sh) out.push(f); } catch(e2:Dynamic) {}
+			}
+			cam.filters = out;
+		}
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsScriptPath(name) {
+	try { return Paths.modFolders(name + '.hx'); } catch(e:Dynamic) {}
+	return name;
+}
+
+function __dsScriptCall(n) { return null; }
+function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
+
+var __dsDefaultNoteColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+var __dsQuantColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+function __dsColorToArray(c) {
+	try { return [c.r, c.g, c.b]; } catch(e:Dynamic) {}
+	return [255, 255, 255];
+}
+function __dsCurNoteColors(a, b, c) {
+	return { getColors: function() { return [0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF]; } };
 }
 
 function __dsNewSpectogram(sound, color, size, thickness, dir) {
@@ -526,15 +679,15 @@ var camChar:FlxCamera;
 var dadReflection:FlxSprite;
 var boyfriendReflection:FlxSprite;
 var bg_string:String = 'backgrounds/exe/endless';
-var lilGuy1:BGSprite;
-var lilGuy2:BGSprite;
-var lilGuy3:BGSprite;
-var lilGuy45:BGSprite;
-var audience:BGSprite;
+var lilGuy1;
+var lilGuy2;
+var lilGuy3;
+var lilGuy45;
+var audience;
 var purp_a:Float = 0;
 var purple = __dsNewShader('blue');
 var purpleHUD = __dsNewShader('blue');
-var sat = new HSLColorSwap();
+var sat = __dsNewHSL();
 
 function makeSpr(x,y,anim,factor)
 {
@@ -574,51 +727,51 @@ function onCreate() {try {
 	}
 
 	var bg = makeSpr(-700,-740, 'endlesssky', [0.15, 0.15]);
-	add(bg);
+	__dsAddBehind(bg);
 	var city = makeSpr(-700,-550, 'endlesscity', [0.25, 0.25]);
-	add(city);
+	__dsAddBehind(city);
 
 	var cd = makeSpr(430, 1100, 'endlesscd', [1.0, 1.0]);
 
 	if(!ClientPrefs.data.lowQuality){
 		var thingyLeft = makeSpr(-380, 0, 'endlesstower1', [0.75, 1.0]);
-		add(thingyLeft);
+		__dsAddBehind(thingyLeft);
 
 		barLeft = makeSpr(-150, -200, 'endlessbuild2', [0.8, 1.0]);
 
-		lilGuy3 = new BGSprite(bg_string + '/tenmas', barLeft.x + 1070, barLeft.y + 310, 0.65, 1, ['Tenma3'], false);
+		lilGuy3 = __dsNewBGSprite(bg_string + '/tenmas', barLeft.x + 1070, barLeft.y + 310, 0.65, 1, ['Tenma3'], false);
 		lilGuy3.antialiasing = true;
 
-		add(lilGuy3);
-		add(barLeft);
+		__dsAddBehind(lilGuy3);
+		__dsAddBehind(barLeft);
 
-		lilGuy2 = new BGSprite(bg_string + '/tenmas', barLeft.x + 670, barLeft.y + 370, 0.8, 1, ['Tenma2'], false);
+		lilGuy2 = __dsNewBGSprite(bg_string + '/tenmas', barLeft.x + 670, barLeft.y + 370, 0.8, 1, ['Tenma2'], false);
 		lilGuy2.antialiasing = true;
-		add(lilGuy2);
+		__dsAddBehind(lilGuy2);
 
-		lilGuy1 = new BGSprite(bg_string + '/tenmas', barLeft.x + 270, barLeft.y + 530, 0.8, 1, ['Tenma1'], false);
+		lilGuy1 = __dsNewBGSprite(bg_string + '/tenmas', barLeft.x + 270, barLeft.y + 530, 0.8, 1, ['Tenma1'], false);
 		lilGuy1.antialiasing = true;
-		add(lilGuy1);
+		__dsAddBehind(lilGuy1);
 
 		barRight = makeSpr(1300,-200, 'endlessbuild1', [0.85, 1.0]);
-		add(barRight);
+		__dsAddBehind(barRight);
 
-		lilGuy45 = new BGSprite(bg_string + '/tenmas', barRight.x + 200, barRight.y + 410, 0.85, 1, ['Tenma4and5'], false);
+		lilGuy45 = __dsNewBGSprite(bg_string + '/tenmas', barRight.x + 200, barRight.y + 410, 0.85, 1, ['Tenma4and5'], false);
 		lilGuy45.antialiasing = true;
-		add(lilGuy45);
+		__dsAddBehind(lilGuy45);
 
 		thingyRight = makeSpr(2300,0,'endlesstower', [1.2, 1.0]);
 		__dsSetZ(thingyRight, 2);
-		add(thingyRight);
+		__dsAddBehind(thingyRight);
 
-		audience = new BGSprite(bg_string + '/tenmas', 0, 1200, 1.3, 1, ['AudienceTenmas'], false);
+		audience = __dsNewBGSprite(bg_string + '/tenmas', 0, 1200, 1.3, 1, ['AudienceTenmas'], false);
 		audience.antialiasing = true;
 		__dsSetZ(audience, 3);
-		add(audience);
+		__dsAddBehind(audience);
 
 		tenmalinebg = new FlxSprite(-300, 0).makeGraphic(2700, 2000, FlxColor.BLACK);
 		tenmalinebg.alpha = 0;
-		add(tenmalinebg);
+		__dsAddBehind(tenmalinebg);
 
 		tenmaline1 = __dsNewBackdrop(null, 0, 0, Std.int(134));
 		tenmaline1.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
@@ -627,7 +780,7 @@ function onCreate() {try {
 		tenmaline1.scale.set(2, 2);
 		tenmaline1.updateHitbox();
 		tenmaline1.alpha = 0;
-		add(tenmaline1);
+		__dsAddBehind(tenmaline1);
 
 		tenmaline2 = __dsNewBackdrop(null, 0, 0, Std.int(134));
 		tenmaline2.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
@@ -637,7 +790,7 @@ function onCreate() {try {
 		tenmaline2.updateHitbox();
 		tenmaline2.y += 134 * 2;
 		tenmaline2.alpha = 0;
-		add(tenmaline2);
+		__dsAddBehind(tenmaline2);
 
 		introTenma = new FlxSprite();
 		introTenma.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
@@ -648,15 +801,15 @@ function onCreate() {try {
 		introTenma.screenCenter();
 		introTenma.camera = game.camOther;
 		introTenma.visible = false;
-		add(introTenma);
+		__dsAddBehind(introTenma);
 
 		introText = new FlxTypeText(0, 450, 500, 'YOU NEVER STOOD A CHANCE');
 		introText.setFormat(Paths.font("rge.ttf"), 50, 0xFFda75ff, FlxTextAlign.CENTER);
 		__dsCenterX(introText);
 		introText.camera = game.camOther;
-		add(introText);
+		__dsAddBehind(introText);
 
-		add(cd);
+		__dsAddBehind(cd);
 
 		blend_bg = makeSpr(100,100,'endless_gradient', [0.15, 0.15]);
 		blend_bg.antialiasing = ClientPrefs.data.antialiasing;
@@ -664,13 +817,13 @@ function onCreate() {try {
 		blend_bg.scale.set(2.5, 2.5);
 		__dsSetZ(blend_bg, 9);
 		blend_bg.alpha = 0.4;
-		add(blend_bg);
+		__dsAddBehind(blend_bg);
 
 		for (i in [barLeft, barRight, lilGuy1, lilGuy2, lilGuy3, lilGuy45])
 			i.y -= 750;
 		audience.y += 500;
 	} else{
-		add(cd);
+		__dsAddBehind(cd);
 		game.defaultCamZoom = 1;
 		game.camGame.zoom = 1;
 	}
@@ -682,7 +835,7 @@ function onCreate() {try {
 var dropped:Bool = false;
 
 var tenmaline_amt:Int = ClientPrefs.data.flashing ? 10 : 5;
-function onUpdate(elapsed) {
+function onUpdate(elapsed) {try {
 	if(ClientPrefs.data.lowQuality) return;
 
 	tenmaline1.x -= tenmaline_amt * (60 * elapsed);
@@ -693,12 +846,12 @@ function onUpdate(elapsed) {
 		purple.setFloat('hueBlend', 0.5 + (purp_a * 0.5));
 
 	purp_a = FlxMath.lerp(purp_a, 0.1, FlxMath.bound(0, 1, elapsed * 4));
-}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
 var purpTimer = 99999;
 var purpLvl = 0;
 
-function onCreatePost() {
+function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/EXE');
 	__dsInitScript('data/scripts/achievements/Modcharts');
 
@@ -733,16 +886,16 @@ function onCreatePost() {
 	__dsModFuncOnce(143, (s, s2) -> {
 		purpLvl = 0.325;
 		purpTimer = 2;
-		FlxTween.tween(sat, {saturation: 0}, 1);
+		__dsTween(sat, {saturation: 0}, 1);
 
 		for (i in [barRight, lilGuy45])
-			FlxTween.tween(i, {y: i.y + 750}, 3, {startDelay: 0.5, ease: FlxEase.circOut});
+			__dsTween(i, {y: i.y + 750}, 3, {startDelay: 0.5, ease: FlxEase.circOut});
 
 		for (i in [barLeft, lilGuy1, lilGuy2])
-			FlxTween.tween(i, {y: i.y + 750}, 2.75, {ease: FlxEase.circOut});
+			__dsTween(i, {y: i.y + 750}, 2.75, {ease: FlxEase.circOut});
 
-		FlxTween.tween(lilGuy3, {y: lilGuy3.y + 750}, 2, {ease: FlxEase.circOut, startDelay: 1.5});
-		FlxTween.tween(audience, {y: audience.y - 500}, 1, {ease: FlxEase.circOut, startDelay: 0.75});
+		__dsTween(lilGuy3, {y: lilGuy3.y + 750}, 2, {ease: FlxEase.circOut, startDelay: 1.5});
+		__dsTween(audience, {y: audience.y - 500}, 1, {ease: FlxEase.circOut, startDelay: 0.75});
 	});
 	__dsModFuncOnce(911, (s, s2) -> {
 		drop(true);
@@ -750,21 +903,21 @@ function onCreatePost() {
 	__dsModFuncOnce(1167, (s, s2) -> {
 		drop(false);
 	});
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
 var blendbgtween:FlxTween;
 
-function onBeatHit() {
+function onBeatHit() {try {
 	if(ClientPrefs.data.lowQuality) return;
 
 	tenmas_dance();
 	if (curBeat % purpTimer == 0)
 		purp_a = (ClientPrefs.data.flashing ? purpLvl : purpLvl * 0.5);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-function onCountdownTick() {
+function onCountdownTick() {try {
 	tenmas_dance();
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCountdownTick error: " + __dsErr); }}
 
 function tenmas_dance() {
 	lilGuy1.animation.play('Tenma1', true);
@@ -785,7 +938,7 @@ function drop(dropping) {
 	purpTimer = dropping ? 1 : 4;
 
 	if (ClientPrefs.data.shaders) {
-		FlxTween.tween(sat, {saturation: dropping ? 0.5 : 0}, time);
+		__dsTween(sat, {saturation: dropping ? 0.5 : 0}, time);
 		FlxTween.num(dropping ? 0 : 0.75, dropping ? 0.75 : 0, time, {
 			onUpdate: (t) -> {
 				purpleHUD.setFloat('hueBlend', t.value);
@@ -800,16 +953,16 @@ function drop(dropping) {
 	}
 
 	for (i in [tenmaline1, tenmaline2, tenmalinebg])
-		FlxTween.tween(i, {alpha: dropping ? 1 : 0}, time);
+		__dsTween(i, {alpha: dropping ? 1 : 0}, time);
 	for (i in [audience, thingyRight])
-		FlxTween.tween(i, {alpha: dropping ? 0 : 1}, time);
+		__dsTween(i, {alpha: dropping ? 0 : 1}, time);
 
 	var y = ClientPrefs.data.downScroll ? -200 : 200;
 	for (i in [game.timeBar, game.timeTxt])
-		FlxTween.tween(i, {y: dropping ? i.y - y : i.y + y}, time * 0.75, {ease: dropping ? FlxEase.expoIn : FlxEase.expoOut});
+		__dsTween(i, {y: dropping ? i.y - y : i.y + y}, time * 0.75, {ease: dropping ? FlxEase.expoIn : FlxEase.expoOut});
 
 	for (i in [game.healthBar, game.iconP1, game.iconP2])
-		FlxTween.tween(i, {y: dropping ? i.y + y : i.y - y}, time * 0.75, {ease: dropping ? FlxEase.expoIn : FlxEase.expoOut});
+		__dsTween(i, {y: dropping ? i.y + y : i.y - y}, time * 0.75, {ease: dropping ? FlxEase.expoIn : FlxEase.expoOut});
 }
 
 function insertFlxCamera(idx:Int, camera:FlxCamera, defDraw:Bool = false) {

@@ -27,6 +27,14 @@ var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
+function __dsAddBehind(obj) {
+	if (obj == null) return obj;
+	try {
+		if (game != null && game.gfGroup != null) game.addBehindGF(obj);
+		else if (game != null) game.add(obj);
+	} catch(e:Dynamic) { try { game.add(obj); } catch(e2:Dynamic) {} }
+	return obj;
+}
 function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
@@ -86,6 +94,151 @@ function __dsNewSound() {
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
 	return null;
+}
+
+function __dsNewBGSprite(image, ?x, ?y, ?sx, ?sy, ?anims, ?loop) {
+	try {
+		var c = Type.resolveClass("objects.BGSprite");
+		if (c != null) return Type.createInstance(c, [image, x == null ? 0 : x, y == null ? 0 : y, sx == null ? 1 : sx, sy == null ? 1 : sy, anims, loop == true]);
+	} catch(e:Dynamic) {}
+	var s = new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try {
+		if (anims != null) {
+			__dsSetFrames(s, Paths.getSparrowAtlas(image));
+			for (a in anims) s.animation.addByPrefix(a, a, 24, loop == true);
+			if (anims.length > 0) s.animation.play(anims[0]);
+		} else if (image != null) {
+			s.loadGraphic(Paths.image(image));
+		}
+	} catch(e2:Dynamic) {}
+	try { s.scrollFactor.set(sx == null ? 1 : sx, sy == null ? 1 : sy); } catch(e3:Dynamic) {}
+	return s;
+}
+
+function __dsNewDropShadow() {
+	try {
+		var c = Type.resolveClass("shaders.DropShadowShader");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewHSL() {
+	try {
+		var c = Type.resolveClass("shaders.ColorSwap");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewWiggle() {
+	try {
+		var c = Type.resolveClass("shaders.WiggleEffect");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { shader: s, effectType: 0, waveSpeed: 0, waveFrequency: 0, waveAmplitude: 0, update: function(a) {} };
+}
+
+function __dsFieldSet(obj, name, val) {
+	if (obj == null) return val;
+	try { Reflect.setField(obj, name, val); } catch(e:Dynamic) {}
+	return val;
+}
+
+function __dsHasProp(o, f) {
+	try { if (Reflect.hasField(o, f)) return true; } catch(e:Dynamic) {}
+	try { if (Reflect.hasProperty(o, f)) return true; } catch(e2:Dynamic) {}
+	try { if (Reflect.getProperty(o, f) != null) return true; } catch(e3:Dynamic) {}
+	return false;
+}
+
+function __dsTween(obj, values, duration, ?options) {
+	if (obj == null || values == null) return null;
+	var cleaned = null;
+	try {
+		var clean = {};
+		var any = false;
+		for (k in Reflect.fields(values)) {
+			var val = Reflect.field(values, k);
+			var keep = true;
+			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
+				keep = __dsHasProp(obj, k);
+			}
+			if (keep) {
+				Reflect.setField(clean, k, val);
+				any = true;
+			}
+		}
+		if (!any) return null;
+		cleaned = clean;
+	} catch(e:Dynamic) { cleaned = values; }
+	try {
+		if (options != null) return FlxTween.tween(obj, cleaned, duration, options);
+		return FlxTween.tween(obj, cleaned, duration);
+	} catch(e2:Dynamic) { return null; }
+}
+
+function __dsColor(obj, duration, from, to, ?options) {
+	if (obj == null) return null;
+	try {
+		if (options != null) return FlxTween.color(obj, duration, from, to, options);
+		return FlxTween.color(obj, duration, from, to);
+	} catch(e:Dynamic) { return null; }
+}
+
+function __dsCancelTween(obj, ?fields) {
+	if (obj == null) return;
+	try {
+		if (fields != null) FlxTween.cancelTweensOf(obj, fields);
+		else FlxTween.cancelTweensOf(obj);
+	} catch(e:Dynamic) {}
+}
+
+function __dsCamAddShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list == null) list = [];
+		list.push(new ShaderFilter(sh));
+		cam.filters = list;
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsCamRemoveShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list != null) {
+			var out = [];
+			for (f in list) {
+				try { if (f != null && f.shader != sh) out.push(f); } catch(e2:Dynamic) {}
+			}
+			cam.filters = out;
+		}
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsScriptPath(name) {
+	try { return Paths.modFolders(name + '.hx'); } catch(e:Dynamic) {}
+	return name;
+}
+
+function __dsScriptCall(n) { return null; }
+function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
+
+var __dsDefaultNoteColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+var __dsQuantColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+function __dsColorToArray(c) {
+	try { return [c.r, c.g, c.b]; } catch(e:Dynamic) {}
+	return [255, 255, 255];
+}
+function __dsCurNoteColors(a, b, c) {
+	return { getColors: function() { return [0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF]; } };
 }
 
 function __dsNewSpectogram(sound, color, size, thickness, dir) {
@@ -524,17 +677,17 @@ var cutscene = PlayState.isStoryMode;
 function onCreate() {try {
 	var bg = new FlxSprite(-900, -300).loadGraphic(Paths.image(str + 'bg'));
 	bg.setScale(0.85, 0.85);
-	add(bg);
+	__dsAddBehind(bg);
 
 	family = new Character(2380, 580, 'spaghetti-people');
 	family.scale.set(1.3, 1.3);
 	family.updateHitbox();
 	__dsDance(family);
-	add(family);
+	__dsAddBehind(family);
 
 	var table = new FlxSprite(1820, 670).loadGraphic(Paths.image(str + 'table'));
 	table.setScale(0.85, 0.85);
-	add(table);
+	__dsAddBehind(table);
 
 	mario = new FlxSprite(-732, 463);
 	mario.frames = Paths.getSparrowAtlas(str + 'Mario');
@@ -543,51 +696,51 @@ function onCreate() {try {
 	mario.scrollFactor.set(1, 1);
 	mario.setGraphicSize(Std.int(mario.width * 1.14));
 	__dsSetZ(mario, 0);
-	add(mario);
+	__dsAddBehind(mario);
 
 	black = new FlxSprite().makeGraphic(3000, 3000, FlxColor.BLACK);
 	black.scrollFactor.set();
 	black.screenCenter();
 	black.alpha = 0.4;
 	__dsSetZ(black, 3);
-	add(black);
+	__dsAddBehind(black);
 
 	flash = new FlxSprite(-1150, -400).loadGraphic(Paths.image(str + 'truckGlow'));
 	                                    
 	flash.blend = 12;
 	flash.alpha = 0;
 	__dsSetZ(flash, 1);
-	add(flash);
+	__dsAddBehind(flash);
 
 	var truck = new FlxSprite(-490, 90).loadGraphic(Paths.image(str + 'truck'));
 	truck.setScale(0.85, 0.85);
 	__dsSetZ(truck, 2);
-	add(truck);
+	__dsAddBehind(truck);
 
 	var light = new FlxSprite().loadGraphic(Paths.image(str + 'spaget_light'));
 	light.scrollFactor.set(0.8, 1);
 	light.setScale(0.85, 0.85);
 	__dsSetZ(light, 3);
-	add(light);
+	__dsAddBehind(light);
 
 	peppino = new Character(-975, 730, 'spaghetti-people');
 	peppino.setScale(1.25, 1.25);
 	__dsPlayAnim(peppino, 'walk-right', true);
 	__dsSetZ(peppino, 3);
-	add(peppino);
+	__dsAddBehind(peppino);
 
 	dust = new FlxSprite(-550).loadGraphic(Paths.image(str + "DUSTFINAL"));
 	dust.velocity.x = 50;
 	dust.alpha = 0.95;
 	__dsSetZ(dust, 999);
-	add(dust);
+	__dsAddBehind(dust);
 
 	truckLights = new FlxSprite().loadGraphic(Paths.image(str + 'lights'));
 	truckLights.setPosition(truck.x + 150, truck.y + 565);
 	truckLights.setScale(.85, .85);
 	__dsSetZ(truckLights, __dsZ(black) + 1);
 	truckLights.blend = 0;
-	add(truckLights);
+	__dsAddBehind(truckLights);
 
 	__dsSetZ(game.dadGroup, 4);
 	__dsSetZ(game.gfGroup, 5);
@@ -601,18 +754,18 @@ function onCreate() {try {
 	banner.setScale(.225, .225);
 	banner.screenCenter();
 	banner.alpha = 0.00001;
-	add(banner);
+	__dsAddBehind(banner);
 
 	upnext = new FlxSprite().loadGraphic(Paths.image(str + 'upnext'));
 	upnext.camera = game.camOther;
 	upnext.setPosition(FlxG.width - upnext.width, FlxG.height - upnext.height);
 	upnext.alpha = 0.00001;
-	add(upnext);
+	__dsAddBehind(upnext);
 
 	countdownDelay = 1;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-function onCreatePost() {
+function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Modcharts');
 	__dsInitScript('data/scripts/achievements/Spaghetti');
 
@@ -620,7 +773,7 @@ function onCreatePost() {
 		intro();
 
 	__dsModFuncOnce(87, () -> {
-		FlxTween.tween(game.camFollow, {x: __dsCharCamPos(game.dad).x - 150}, 1.2, {ease: FlxEase.quadOut});
+		__dsTween(game.camFollow, {x: __dsCharCamPos(game.dad).x - 150}, 1.2, {ease: FlxEase.quadOut});
 		game.isCameraOnForcedPos = true;
 	});
 
@@ -629,19 +782,19 @@ function onCreatePost() {
 	});
 
 	__dsModFuncOnce(1330, () -> {
-		FlxTween.tween(peppino, {x: -300}, 2.5, {
+		__dsTween(peppino, {x: -300}, 2.5, {
 			onComplete: () -> {
 				__dsPlayAnim(peppino, 'shock', true);
 
 				__dsWatchAnim(peppino, true, () -> {
 					__dsPlayAnim(peppino, 'walk-left');
-					FlxTween.tween(peppino, {x: -1000}, 2.5);
+					__dsTween(peppino, {x: -1000}, 2.5);
 				});
 			}
 		});
 	});
 	__dsModFuncOnce(1436, end1);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
 function end1() {
 	game.camGame.fade(FlxColor.BLACK, 0.25);
@@ -651,16 +804,16 @@ function end1() {
 	banner.scale.set(.2, .2);
 	banner.alpha = 0.00001;
 
-	FlxTween.tween(banner.scale, {x: .225, y: .225}, 0.25, {ease: FlxEase.circOut});
-	FlxTween.tween(banner, {alpha: 1, angle: 0}, 0.25, {ease: FlxEase.circOut});
+	__dsTween(banner.scale, {x: .225, y: .225}, 0.25, {ease: FlxEase.circOut});
+	__dsTween(banner, {alpha: 1, angle: 0}, 0.25, {ease: FlxEase.circOut});
 
-	FlxTween.tween(banner, {y: banner.y + 75, angle: 5, alpha: 0.1}, 3.4, {startDelay: 0.65, ease: FlxEase.quartIn});
+	__dsTween(banner, {y: banner.y + 75, angle: 5, alpha: 0.1}, 3.4, {startDelay: 0.65, ease: FlxEase.quartIn});
 
 	FlxG.sound.play(Paths.sound('spaghetti/end1'), 0.4);
 }
 
 function end2() {
-	FlxTween.cancelTweensOf(banner);
+	__dsCancelTween(banner);
 	banner.alpha = 0.0;
 	upnext.alpha = 1.0;
 
@@ -670,10 +823,10 @@ function end2() {
 }
 
 var can = false;
-var scene:Bopper;
+var scene;
 var sounds = [];
 
-function onStartCountdown() {
+function onStartCountdown() {try {
 	if (!can && cutscene) {
 		skipTxt = __dsNewText(20);
 		skipTxt.setFormat(Paths.font('Pixim.otf'), 32, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
@@ -682,7 +835,7 @@ function onStartCountdown() {
 		skipTxt.borderSize = 3;
 		skipTxt.alpha = 0;
 		skipTxt.y = FlxG.height;
-		FlxTween.tween(skipTxt, {alpha: 1, y: FlxG.height - skipTxt.height - 10}, 2, {ease: FlxEase.quadOut});
+		__dsTween(skipTxt, {alpha: 1, y: FlxG.height - skipTxt.height - 10}, 2, {ease: FlxEase.quadOut});
 
 		scene = __dsLoadAtlas(new FlxSprite(), 'cutscenes/spaghetti');
 		scene.animation.addByPrefix('play', 'cutscene', 24, false);
@@ -691,15 +844,15 @@ function onStartCountdown() {
 		scene.screenCenter();
 		scene.x += 250;
 		scene.y -= 100;
-		add(scene);
+		__dsAddBehind(scene);
 
-		add(skipTxt);
+		__dsAddBehind(skipTxt);
 
 		game.camGame.visible = false;
 		game.camHUD.visible = false;
-		scene.animateAtlas.useRenderTexture = true;
+		__dsNoop();
 		scene.alpha = 0;
-		FlxTween.tween(scene, {alpha: 1}, 2);
+		__dsTween(scene, {alpha: 1}, 2);
 
 		__dsWatchAnim(scene, false, () -> {
 			__dsWait(0.5, () -> {
@@ -718,7 +871,7 @@ function onStartCountdown() {
 
 		return Function_Stop;
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onStartCountdown error: " + __dsErr); }}
 
 function endCutscene() {
 	cutscene = false;
@@ -736,8 +889,8 @@ function endCutscene() {
 	game.camHUD.visible = true;
 
 	if (skipTxt != null) {
-		FlxTween.cancelTweensOf(skipTxt);
-		FlxTween.tween(skipTxt, {y: FlxG.height}, 1, {ease: FlxEase.circIn});
+		__dsCancelTween(skipTxt);
+		__dsTween(skipTxt, {y: FlxG.height}, 1, {ease: FlxEase.circIn});
 	}
 }
 
@@ -749,10 +902,10 @@ function intro() {
 
 	game.camGame.zoom += 0.5;
 	game.camGame.flash(FlxColor.BLACK, 3);
-	FlxTween.tween(game.camGame, {zoom: 0.9}, 4, {ease: FlxEase.quartOut});
+	__dsTween(game.camGame, {zoom: 0.9}, 4, {ease: FlxEase.quartOut});
 
-	FlxTween.tween(black, {alpha: 0}, 6, {startDelay: 1});
-	FlxTween.tween(dust, {alpha: 0}, 6, {startDelay: 1});
+	__dsTween(black, {alpha: 0}, 6, {startDelay: 1});
+	__dsTween(dust, {alpha: 0}, 6, {startDelay: 1});
 
 	__dsWait(5, () -> {
 		game.defaultCamZoom = 0.675;
@@ -763,7 +916,7 @@ function intro() {
 	});
 
 	__dsWait(6, () -> {
-		FlxTween.tween(game.camHUD, {alpha: 1}, 1);
+		__dsTween(game.camHUD, {alpha: 1}, 1);
 	});
 
 	for (i in [game.gf, game.boyfriend]) {
@@ -782,14 +935,14 @@ var isDark = false;
 var isRapping = false;
 var bouncing = false;
 
-function onEvent(name, v1, v2) {
+function onEvent(name, v1, v2) {try {
 	switch (name) {
 		case 'Song Events':
 			switch (v1) {
 				case 'Fade':
 					isDark = !isDark;
 
-					FlxTween.tween(black, {alpha: isDark ? (isRapping ? 0.6 : 0.4) : 0}, (isRapping ? 1.5 : 0.5), {ease: FlxEase.quadOut});
+					__dsTween(black, {alpha: isDark ? (isRapping ? 0.6 : 0.4) : 0}, (isRapping ? 1.5 : 0.5), {ease: FlxEase.quadOut});
 				case 'Flashing':
 					isFlashing = !isFlashing;
 				case 'Rapping':
@@ -804,11 +957,11 @@ function onEvent(name, v1, v2) {
 					if (isRapping) {
 						final pos = __dsCharCamPos(game.boyfriend);
 
-						FlxTween.tween(game.camFollow, {x: pos.x, y: pos.y}, 2, {ease: FlxEase.quartOut});
-						FlxTween.tween(game, {defaultCamZoom: 0.8}, 3, {ease: FlxEase.quartOut});
+						__dsTween(game.camFollow, {x: pos.x, y: pos.y}, 2, {ease: FlxEase.quartOut});
+						__dsTween(game, {defaultCamZoom: 0.8}, 3, {ease: FlxEase.quartOut});
 
 						for (i in [game.healthBar, game.iconP1, game.iconP2])
-							FlxTween.tween(i, {alpha: 0}, 1.5, {ease: FlxEase.quadOut});
+							__dsTween(i, {alpha: 0}, 1.5, {ease: FlxEase.quadOut});
 
 						FlxTween.num(0, 1, 1.5, {
 							ease: FlxEase.quadOut,
@@ -818,7 +971,7 @@ function onEvent(name, v1, v2) {
 						});
 					} else {
 						for (i in [game.healthBar, game.iconP1, game.iconP2])
-							FlxTween.tween(i, {alpha: 1}, 1.5, {ease: FlxEase.quadOut});
+							__dsTween(i, {alpha: 1}, 1.5, {ease: FlxEase.quadOut});
 
 						FlxTween.num(1, 0, 1.5, {
 							ease: FlxEase.quadOut,
@@ -832,7 +985,7 @@ function onEvent(name, v1, v2) {
 					final stepTime = Conductor.stepCrotchet / 1000;
 					game.isCameraOnForcedPos = true;
 
-					FlxTween.cancelTweensOf(game.camFollow);
+					__dsCancelTween(game.camFollow);
 
 					var data = v2.split(', ');
 
@@ -842,15 +995,15 @@ function onEvent(name, v1, v2) {
 						case 'up':
 							__dsSnapCam(pos.x, pos.y - 150);
 
-							FlxTween.tween(game.camFollow, {y: pos.y}, whateverTime);
+							__dsTween(game.camFollow, {y: pos.y}, whateverTime);
 						case 'left':
 							__dsSnapCam(pos.x - 150, pos.y);
 
-							FlxTween.tween(game.camFollow, {x: pos.x}, whateverTime);
+							__dsTween(game.camFollow, {x: pos.x}, whateverTime);
 						case 'right':
 							__dsSnapCam(pos.x + 150, pos.y);
 
-							FlxTween.tween(game.camFollow, {x: pos.x}, whateverTime);
+							__dsTween(game.camFollow, {x: pos.x}, whateverTime);
 					}
 
 				case 'Rapping Bounce':
@@ -879,14 +1032,14 @@ function onEvent(name, v1, v2) {
 					}
 			}
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
 var colors = [0xFFC24B99, 0xFF00FFFF, 0xFF12FA05, 0xFFF9393F];
 var colorInd = -1;
 var dir = 1;
 var add = 0;
 
-function onBeatHit() {
+function onBeatHit() {try {
 	if (isFlashing) {
 		colorInd += 1;
 		if (colorInd > 3)
@@ -895,11 +1048,11 @@ function onBeatHit() {
 		flash.color = colors[colorInd];
 		flash.alpha = 1;
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
 var t = 0;
 
-function onUpdate(elapsed) {
+function onUpdate(elapsed) {try {
 	flash.alpha = FlxMath.lerp(flash.alpha, 0, FlxMath.bound(0, 1, elapsed * 2));
 	truckLights.alpha = FlxMath.lerp(flash.alpha, 0, FlxMath.bound(0, 1, elapsed * 5));
 
@@ -923,5 +1076,5 @@ function onUpdate(elapsed) {
 		game.camHUD.y = (Math.abs(Math.sin(t)) * -15);
 	} else
 		game.camHUD.y = 0;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 

@@ -28,6 +28,14 @@ var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
+function __dsAddBehind(obj) {
+	if (obj == null) return obj;
+	try {
+		if (game != null && game.gfGroup != null) game.addBehindGF(obj);
+		else if (game != null) game.add(obj);
+	} catch(e:Dynamic) { try { game.add(obj); } catch(e2:Dynamic) {} }
+	return obj;
+}
 function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
@@ -87,6 +95,151 @@ function __dsNewSound() {
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
 	return null;
+}
+
+function __dsNewBGSprite(image, ?x, ?y, ?sx, ?sy, ?anims, ?loop) {
+	try {
+		var c = Type.resolveClass("objects.BGSprite");
+		if (c != null) return Type.createInstance(c, [image, x == null ? 0 : x, y == null ? 0 : y, sx == null ? 1 : sx, sy == null ? 1 : sy, anims, loop == true]);
+	} catch(e:Dynamic) {}
+	var s = new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try {
+		if (anims != null) {
+			__dsSetFrames(s, Paths.getSparrowAtlas(image));
+			for (a in anims) s.animation.addByPrefix(a, a, 24, loop == true);
+			if (anims.length > 0) s.animation.play(anims[0]);
+		} else if (image != null) {
+			s.loadGraphic(Paths.image(image));
+		}
+	} catch(e2:Dynamic) {}
+	try { s.scrollFactor.set(sx == null ? 1 : sx, sy == null ? 1 : sy); } catch(e3:Dynamic) {}
+	return s;
+}
+
+function __dsNewDropShadow() {
+	try {
+		var c = Type.resolveClass("shaders.DropShadowShader");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewHSL() {
+	try {
+		var c = Type.resolveClass("shaders.ColorSwap");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewWiggle() {
+	try {
+		var c = Type.resolveClass("shaders.WiggleEffect");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { shader: s, effectType: 0, waveSpeed: 0, waveFrequency: 0, waveAmplitude: 0, update: function(a) {} };
+}
+
+function __dsFieldSet(obj, name, val) {
+	if (obj == null) return val;
+	try { Reflect.setField(obj, name, val); } catch(e:Dynamic) {}
+	return val;
+}
+
+function __dsHasProp(o, f) {
+	try { if (Reflect.hasField(o, f)) return true; } catch(e:Dynamic) {}
+	try { if (Reflect.hasProperty(o, f)) return true; } catch(e2:Dynamic) {}
+	try { if (Reflect.getProperty(o, f) != null) return true; } catch(e3:Dynamic) {}
+	return false;
+}
+
+function __dsTween(obj, values, duration, ?options) {
+	if (obj == null || values == null) return null;
+	var cleaned = null;
+	try {
+		var clean = {};
+		var any = false;
+		for (k in Reflect.fields(values)) {
+			var val = Reflect.field(values, k);
+			var keep = true;
+			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
+				keep = __dsHasProp(obj, k);
+			}
+			if (keep) {
+				Reflect.setField(clean, k, val);
+				any = true;
+			}
+		}
+		if (!any) return null;
+		cleaned = clean;
+	} catch(e:Dynamic) { cleaned = values; }
+	try {
+		if (options != null) return FlxTween.tween(obj, cleaned, duration, options);
+		return FlxTween.tween(obj, cleaned, duration);
+	} catch(e2:Dynamic) { return null; }
+}
+
+function __dsColor(obj, duration, from, to, ?options) {
+	if (obj == null) return null;
+	try {
+		if (options != null) return FlxTween.color(obj, duration, from, to, options);
+		return FlxTween.color(obj, duration, from, to);
+	} catch(e:Dynamic) { return null; }
+}
+
+function __dsCancelTween(obj, ?fields) {
+	if (obj == null) return;
+	try {
+		if (fields != null) FlxTween.cancelTweensOf(obj, fields);
+		else FlxTween.cancelTweensOf(obj);
+	} catch(e:Dynamic) {}
+}
+
+function __dsCamAddShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list == null) list = [];
+		list.push(new ShaderFilter(sh));
+		cam.filters = list;
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsCamRemoveShader(cam, sh) {
+	if (cam == null || sh == null) return sh;
+	try {
+		var list = cam.filters;
+		if (list != null) {
+			var out = [];
+			for (f in list) {
+				try { if (f != null && f.shader != sh) out.push(f); } catch(e2:Dynamic) {}
+			}
+			cam.filters = out;
+		}
+	} catch(e:Dynamic) {}
+	return sh;
+}
+
+function __dsScriptPath(name) {
+	try { return Paths.modFolders(name + '.hx'); } catch(e:Dynamic) {}
+	return name;
+}
+
+function __dsScriptCall(n) { return null; }
+function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
+
+var __dsDefaultNoteColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+var __dsQuantColors = [{ r: 0xFFC24B99 }, { r: 0xFF00FFFF }, { r: 0xFF12FA05 }, { r: 0xFFF9393F }];
+function __dsColorToArray(c) {
+	try { return [c.r, c.g, c.b]; } catch(e:Dynamic) {}
+	return [255, 255, 255];
+}
+function __dsCurNoteColors(a, b, c) {
+	return { getColors: function() { return [0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF, 0xFFFFFFFF]; } };
 }
 
 function __dsNewSpectogram(sound, color, size, thickness, dir) {
@@ -583,43 +736,43 @@ function onCreate() {try {
 	sky = new FlxSprite(-520, -400).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/sky'));
 	sky.scrollFactor.set(0.1, 0.1);
 	sky.setScale(1.1, 1.1);
-	add(sky);
+	__dsAddBehind(sky);
 
 	sun = new FlxSprite(-350, -400).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/sun'));
 	sun.scrollFactor.set(0.1125, 0.1125);
 	sun.setScale(1.1, 1.1);
-	add(sun);
+	__dsAddBehind(sun);
 
 	tower1 = new FlxSprite(-220, -140).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower1'));
 	tower1.scrollFactor.set(0.2, 0.2);
 	tower1.setScale(1.1, 1.1);
-	add(tower1);
+	__dsAddBehind(tower1);
 
 	bridge = new FlxSprite(-40, -50).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/bridge'));
 	bridge.scrollFactor.set(0.3, 0.3);
 	bridge.setScale(1.1, 1.1);
-	add(bridge);
+	__dsAddBehind(bridge);
 
 	tower2 = new FlxSprite(-150, 20).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower2'));
 	tower2.scrollFactor.set(0.33, 0.33);
 	tower2.setScale(1.3, 1.3);
-	add(tower2);
+	__dsAddBehind(tower2);
 
 	light = new FlxSprite(-480, 90).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/poop'));
 	light.scrollFactor.set(0.5, 0.5);
 	light.setScale(1.1, 1.1);
 	light.blend = 0;
 	light.alpha = intro ? 0.0001 : 1;
-	add(light);
+	__dsAddBehind(light);
 
 	tower3 = new FlxSprite(-350, -200).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower3'));
 	tower3.scrollFactor.set(0.4, 0.4);
 	tower3.setScale(1.1, 1.1);
-	add(tower3);
+	__dsAddBehind(tower3);
 
 	floor = new FlxSprite(-600, -290).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/stage'));
 	floor.setScale(1.25, 1.25);
-	add(floor);
+	__dsAddBehind(floor);
 
 	var spit = new FlxSprite();
 	setupSpit(spit);
@@ -627,7 +780,7 @@ function onCreate() {try {
 	spitGrp.add(spit);
 
 	__dsSetZ(spitGrp, 999);
-	add(spitGrp);
+	__dsAddBehind(spitGrp);
 
 	bgFuck = [bridge, tower2, tower3, floor];
 	for (i in bgFuck)
@@ -640,11 +793,11 @@ function onCreate() {try {
 	sky2 = new FlxSprite(-540, -550).loadGraphic(Paths.image('backgrounds/dusk/manifest/2/sky'));
 	sky2.scrollFactor.set(0.4, 0.4);
 	sky2.setScale(1.35, 1.35);
-	add(sky2);
+	__dsAddBehind(sky2);
 
 	ground = new FlxSprite(-720, -300).loadGraphic(Paths.image('backgrounds/dusk/manifest/2/debris'));
 	ground.setScale(1.4, 1.4);
-	add(ground);
+	__dsAddBehind(ground);
 
 	bg2 = [sky2, ground];
 	for (i in bg2)
@@ -658,17 +811,17 @@ function onCreate() {try {
 		yellow.blend = 2;
 		__dsSetZ(yellow, 999);
 		yellow.alpha = 0.001;
-		add(yellow);
+		__dsAddBehind(yellow);
 	}
 
 	black = new FlxSprite().makeGraphic(3000, 3000, FlxColor.BLACK);
 	black.alpha = 0.001;
 	black.scrollFactor.set();
 	black.screenCenter();
-	add(black);
+	__dsAddBehind(black);
 
 	if(ClientPrefs.data.shaders)
-		game.camGame.addShader(sat3);
+		__dsCamAddShader(game.camGame, sat3);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function setupSpit(spit) {
@@ -683,7 +836,7 @@ function setupSpit(spit) {
 
 final positions = [[-750, 130], [-140, 290], [-290, 100], [85, 190]];
 
-function opponentNoteHit(note) {
+function opponentNoteHit(note) {try {
 	if (note.isSustainNote || game.dad.curCharacter != 'mani2')
 		return;
 
@@ -695,19 +848,19 @@ function opponentNoteHit(note) {
 
 	__dsPlayAnim(spit, dir);
 	spit.setPosition(game.dad.x + positions[note.noteData][0], game.dad.y + positions[note.noteData][1]);
-}
+} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error: " + __dsErr); }}
 
 function onSpawnNotePost(note)
 	if (__dsLane(note) == 1)
 		note.setCustomColor([0xFFf8c617, FlxColor.WHITE, 0xFFd9940b]);
 
-function onSongStart() {
+function onSongStart() {try {
 	if (intro) {
 		if(ClientPrefs.data.shaders)
 		{
-			game.camGame.addShader(sat);
+			__dsCamAddShader(game.camGame, sat);
 
-			game.dad.useRenderTexture = game.boyfriend.useRenderTexture = true;
+			__dsNoop();
 			game.boyfriend.shader = game.dad.shader = game.gf.shader = goldShader;
 
 			goldShader.setFloat('uBlackMax', 0.3);
@@ -727,12 +880,12 @@ function onSongStart() {
 		for (i in bgFuck)
 			i.visible = false;
 
-		FlxTween.tween(game.camFollow, {y: -2250}, 13, {startDelay: 2, ease: FlxEase.quartInOut});
-		FlxTween.tween(game.camGame, {zoom: 0.7}, 18, {ease: FlxEase.quadInOut});
+		__dsTween(game.camFollow, {y: -2250}, 13, {startDelay: 2, ease: FlxEase.quartInOut});
+		__dsTween(game.camGame, {zoom: 0.7}, 18, {ease: FlxEase.quadInOut});
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-function onCreatePost() {
+function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Dusk');
 	__dsNoop('mani2', 1);
 
@@ -740,7 +893,7 @@ function onCreatePost() {
 	fuck.camera = game.camOther;
 	fuck.alpha = 0.0001;
 	fuck.blend = 0;
-	add(fuck);
+	__dsAddBehind(fuck);
 
 	if (intro) {
 		__dsModFuncOnce(124, () -> {
@@ -760,7 +913,7 @@ function onCreatePost() {
 			game.camGame.visible = true;
 			if(ClientPrefs.data.shaders)
 			{
-				game.camGame.removeShader(sat);
+				__dsCamRemoveShader(game.camGame, sat);
 
 				FlxTween.num(0, 1, 4, {
 					ease: FlxEase.quadOut,
@@ -770,7 +923,7 @@ function onCreatePost() {
 				});
 			}
 
-			FlxTween.tween(floor, {alpha: 1}, 6, {ease: FlxEase.quadOut});
+			__dsTween(floor, {alpha: 1}, 6, {ease: FlxEase.quadOut});
 
 			FlxTween.num(1.1, 0.8, 10, {
 				ease: FlxEase.quadOut,
@@ -779,25 +932,25 @@ function onCreatePost() {
 				}
 			});
 
-			FlxTween.cancelTweensOf(game.camGame);
-			FlxTween.cancelTweensOf(game.camFollow);
+			__dsCancelTween(game.camGame);
+			__dsCancelTween(game.camFollow);
 			__dsSnapCam(__dsCharCamPos(game.dad).x - 200, __dsCharCamPos(game.dad).y - 150, true);
 
 			game.dad.alpha = 0.7;
-			FlxTween.tween(game.dad, {alpha: 1}, 7);
+			__dsTween(game.dad, {alpha: 1}, 7);
 
-			FlxTween.tween(game.camFollow, {y: __dsCharCamPos(game.dad).y + 50}, 10, {ease: FlxEase.circOut});
+			__dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y + 50}, 10, {ease: FlxEase.circOut});
 		});
 
 		__dsModFuncOnce(192, () -> {
-			FlxTween.tween(tower3, {alpha: 1}, 8);
+			__dsTween(tower3, {alpha: 1}, 8);
 
-			FlxTween.tween(game.camHUD, {alpha: 1}, 5, {startDelay: 4});
+			__dsTween(game.camHUD, {alpha: 1}, 5, {startDelay: 4});
 		});
 
 		__dsModFuncOnce(256, () -> {
 			game.boyfriend.alpha = 0.7;
-			FlxTween.tween(game.boyfriend, {alpha: 1}, 7);
+			__dsTween(game.boyfriend, {alpha: 1}, 7);
 
 			FlxTween.num(0.8, 0.6, 10, {
 				ease: FlxEase.quadOut,
@@ -805,13 +958,13 @@ function onCreatePost() {
 					game.defaultCamZoom = t.value;
 				}
 			});
-			FlxTween.tween(game.camFollow, {x: __dsCharCamPos(game.boyfriend).x, y: __dsCharCamPos(game.boyfriend).y}, 10, {ease: FlxEase.quadInOut});
+			__dsTween(game.camFollow, {x: __dsCharCamPos(game.boyfriend).x, y: __dsCharCamPos(game.boyfriend).y}, 10, {ease: FlxEase.quadInOut});
 
-			FlxTween.tween(tower2, {alpha: 1}, 8);
+			__dsTween(tower2, {alpha: 1}, 8);
 		});
 
 		__dsModFuncOnce(320, () -> {
-			FlxTween.tween(bridge, {alpha: 1}, 8);
+			__dsTween(bridge, {alpha: 1}, 8);
 		});
 
 		__dsModFuncOnce(380, () -> {
@@ -831,7 +984,7 @@ function onCreatePost() {
 
 		__dsModFuncOnce(384, () -> {
 			fuck.alpha = 1;
-			FlxTween.tween(fuck, {alpha: 0}, 0.5);
+			__dsTween(fuck, {alpha: 0}, 0.5);
 
 			game.camGame.visible = true;
 			game.camGame.zoom += 0.8;
@@ -845,7 +998,7 @@ function onCreatePost() {
 	if(ClientPrefs.data.shaders)
 	{
 		__dsModFuncOnce(385, () -> {
-			game.camGame.addShader(sat2);
+			__dsCamAddShader(game.camGame, sat2);
 			sat2.setFloat('dist', 0.625);
 			sat2.setFloat('intensity', 0.0);
 			sat2.setFloat('red', 1.1);
@@ -893,10 +1046,10 @@ function onCreatePost() {
 
 	                                    
 	                                                                                  
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 var twns = [];
 
-function onEvent(name, v1, v2) {
+function onEvent(name, v1, v2) {try {
 	switch (name) {
 		case 'Play Animation':
 			if (v1 == 'gold' || v1 == 'freedom')
@@ -945,7 +1098,7 @@ function onEvent(name, v1, v2) {
 					game.camGame.flash(FlxColor.YELLOW, 2);
 					if(ClientPrefs.data.shaders)
 					{
-						game.camGame.removeShader(sat2);
+						__dsCamRemoveShader(game.camGame, sat2);
 
 						sat.setFloat('customred', 0.1);
 						sat.setFloat('customgreen', 0.1);
@@ -953,7 +1106,7 @@ function onEvent(name, v1, v2) {
 						sat.setFloat('brightness', 0);
 						sat.setFloat('contrast', 1.3);
 						sat.setFloat('saturation', 1.0);
-						game.camGame.addShader(sat);
+						__dsCamAddShader(game.camGame, sat);
 					}
 
 					game.opponentCameraOffset[0] = -40;
@@ -974,7 +1127,7 @@ function onEvent(name, v1, v2) {
 							}
 						});
 					}
-					FlxTween.tween(black, {alpha: Std.parseFloat(v2) * 0.5}, 0.4);
+					__dsTween(black, {alpha: Std.parseFloat(v2) * 0.5}, 0.4);
 
 				case 'intensity':
 					if(ClientPrefs.data.shaders)
@@ -982,16 +1135,16 @@ function onEvent(name, v1, v2) {
 						sat2.setFloat('intensity', Std.parseFloat(v2));
 						sat2Bg.setFloat('intensity', Std.parseFloat(v2));
 					}
-					game.camGame.scrollAngle = (Std.parseFloat(v2) != 0.0) ? (game.camGame.scrollAngle - 2) : 0;
+					game.camGame.angle = (Std.parseFloat(v2) != 0.0) ? (game.camGame.angle - 2) : 0;
 			}
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
 function onUpdate(e)
-{
+{try {
 	if(ClientPrefs.data.flashing)
 		yellow.alpha = MathUtil.fpsLerp(yellow.alpha, 0.001, e*12);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
 
 function tweenColorThing(variable, value, time)
