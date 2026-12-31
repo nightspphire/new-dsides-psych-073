@@ -1,0 +1,1259 @@
+{
+ "warnings": [
+  "character gemjak: using only first atlas 'characters/Crunchin/gemjak'",
+  "character bf-pixel was missing; cloned from bf",
+  "song bobos-chicken: normal chart missing, using hard",
+  "song bobos-chicken: easy chart missing, using normal",
+  "song bobos-chicken: no vocals; needsVoices=false",
+  "song performance: no vocals; needsVoices=false",
+  "song soretro: normal chart missing, using hard",
+  "song soretro: easy chart missing, using normal"
+ ],
+ "songs": {
+  "115-jammer": {
+   "folder": "115-jammer",
+   "song": "115-jammer",
+   "formatted": "115-jammer",
+   "stage": "jammer",
+   "player1": "bf",
+   "player2": "cutout",
+   "gfVersion": "gf",
+   "bpm": 120,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "accelerant": {
+   "folder": "accelerant",
+   "song": "Accelerant",
+   "formatted": "accelerant",
+   "stage": "accel",
+   "player1": "grunt_bf",
+   "player2": "hank",
+   "gfVersion": "grunt_gf_accel",
+   "bpm": 170,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "and": {
+   "folder": "and",
+   "song": "And",
+   "formatted": "and",
+   "stage": "and",
+   "player1": "buttfuck",
+   "player2": "spoinky",
+   "gfVersion": "gloobfloob",
+   "bpm": 140,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "awooga": {
+   "folder": "awooga",
+   "song": "Awooga",
+   "formatted": "awooga",
+   "stage": "plane",
+   "player1": "bf-plane",
+   "player2": "mom",
+   "gfVersion": "gf-plane",
+   "bpm": 85,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "blammed": {
+   "folder": "blammed",
+   "song": "Blammed",
+   "formatted": "blammed",
+   "stage": "philly",
+   "player1": "bf-dark",
+   "player2": "pico-dark",
+   "gfVersion": "gf-dark",
+   "bpm": 125,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "bobos-chicken": {
+   "folder": "bobos-chicken",
+   "song": "Bobos Chicken",
+   "formatted": "bobos-chicken",
+   "stage": "stage",
+   "player1": "bf-dark",
+   "player2": "dad-dark",
+   "gfVersion": "gf-dark",
+   "bpm": 201,
+   "audio": {
+    "inst": true,
+    "voices": false
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "boom-bash": {
+   "folder": "boom-bash",
+   "song": "Boom Bash",
+   "formatted": "boom-bash",
+   "stage": "beach",
+   "player1": "bf-beach",
+   "player2": "whitty",
+   "gfVersion": "gf-beach",
+   "bpm": 101,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "bopeebo": {
+   "folder": "bopeebo",
+   "song": "Bopeebo",
+   "formatted": "bopeebo",
+   "stage": "stage",
+   "player1": "bf",
+   "player2": "dad",
+   "gfVersion": "gf",
+   "bpm": 107,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "dad-battle": {
+   "folder": "dad-battle",
+   "song": "Dad Battle",
+   "formatted": "dad-battle",
+   "stage": "stage",
+   "player1": "bf-dark",
+   "player2": "dad-dark",
+   "gfVersion": "gf-dark",
+   "bpm": 210,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "darnell": {
+   "folder": "darnell",
+   "song": "Darnell",
+   "formatted": "darnell",
+   "stage": "philly_truck",
+   "player1": "pico-playable",
+   "player2": "darnell",
+   "gfVersion": "nene",
+   "bpm": 149,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "dguy": {
+   "folder": "dguy",
+   "song": "dguy",
+   "formatted": "dguy",
+   "stage": "feddy",
+   "player1": "dboy",
+   "player2": "vedMew",
+   "gfVersion": "dgf",
+   "bpm": 176,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "dusk": {
+   "folder": "dusk",
+   "song": "dusk",
+   "formatted": "dusk",
+   "stage": "dusk",
+   "player1": "bf",
+   "player2": "dusk",
+   "gfVersion": "gf-dusk",
+   "bpm": 130,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "endless": {
+   "folder": "endless",
+   "song": "Endless",
+   "formatted": "endless",
+   "stage": "tenmaStage",
+   "player1": "mobian_bf",
+   "player2": "Tenma",
+   "gfVersion": "mobian_gf",
+   "bpm": 162,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "execution": {
+   "folder": "execution",
+   "song": "Execution",
+   "formatted": "execution",
+   "stage": "launch_base",
+   "player1": "kinoBF",
+   "player2": "LordX_kino",
+   "gfVersion": "KinoGF",
+   "bpm": 150,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "firewall": {
+   "folder": "firewall",
+   "song": "Firewall",
+   "formatted": "firewall",
+   "stage": "computerfirewall",
+   "player1": "bf-troubleshoot",
+   "player2": "torrent",
+   "gfVersion": "gf-troubleshoot",
+   "bpm": 180,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "foolhardy": {
+   "folder": "foolhardy",
+   "song": "Foolhardy",
+   "formatted": "foolhardy",
+   "stage": "zardy",
+   "player1": "hardyKids",
+   "player2": "zardy",
+   "gfVersion": "lila",
+   "bpm": 215,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "fresh": {
+   "folder": "fresh",
+   "song": "Fresh",
+   "formatted": "fresh",
+   "stage": "stage",
+   "player1": "bf",
+   "player2": "dad",
+   "gfVersion": "gf",
+   "bpm": 91,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "ghastly": {
+   "folder": "ghastly",
+   "song": "Ghastly",
+   "formatted": "ghastly",
+   "stage": "spooky",
+   "player1": "bf-costume",
+   "player2": "spooky",
+   "gfVersion": "gf-costume",
+   "bpm": 184,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "grill-a-ton": {
+   "folder": "grill-a-ton",
+   "song": "Grill-a-ton",
+   "formatted": "grill-a-ton",
+   "stage": "choke",
+   "player1": "roach",
+   "player2": "grillguy",
+   "gfVersion": "cock",
+   "bpm": 100,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "high": {
+   "folder": "high",
+   "song": "High",
+   "formatted": "high",
+   "stage": "plane",
+   "player1": "bf-plane",
+   "player2": "mom",
+   "gfVersion": "gf-plane",
+   "bpm": 114,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "improbable-outset": {
+   "folder": "improbable-outset",
+   "song": "Improbable Outset",
+   "formatted": "improbable-outset",
+   "stage": "tricky",
+   "player1": "grunt_bf",
+   "player2": "tricky",
+   "gfVersion": "grunt_gf",
+   "bpm": 200,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "legacy": {
+   "folder": "legacy",
+   "song": "Legacy",
+   "formatted": "legacy",
+   "stage": "ifu",
+   "player1": "roach",
+   "player2": "gemjak",
+   "gfVersion": "ifu",
+   "bpm": 90,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "lockjaw": {
+   "folder": "lockjaw",
+   "song": "Lockjaw",
+   "formatted": "lockjaw",
+   "stage": "lock",
+   "player1": "grunt_bf_lockjaw",
+   "player2": "hank_lockjaw",
+   "gfVersion": "grunt_gf_lockjaw",
+   "bpm": 103,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "lore": {
+   "folder": "lore",
+   "song": "Lore",
+   "formatted": "lore",
+   "stage": "mack",
+   "player1": "vedplayable",
+   "player2": "mack",
+   "gfVersion": "policenew",
+   "bpm": 205,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "milf": {
+   "folder": "m.i.l.f",
+   "song": "M.I.L.F.",
+   "formatted": "milf",
+   "stage": "plane",
+   "player1": "bf-plane",
+   "player2": "mom",
+   "gfVersion": "gf-plane",
+   "bpm": 160,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "manifest": {
+   "folder": "manifest",
+   "song": "Manifest",
+   "formatted": "manifest",
+   "stage": "manifest",
+   "player1": "bf",
+   "player2": "mani1",
+   "gfVersion": "gf-golden",
+   "bpm": 167,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "milk": {
+   "folder": "milk",
+   "song": "Milk",
+   "formatted": "milk",
+   "stage": "sunkageStage",
+   "player1": "eggdick",
+   "player2": "sunk",
+   "gfVersion": "bf-pixel",
+   "bpm": 160,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "monster": {
+   "folder": "monster",
+   "song": "Monster",
+   "formatted": "monster",
+   "stage": "spookyEvil",
+   "player1": "bf-costume",
+   "player2": "monster",
+   "gfVersion": "gf-costume",
+   "bpm": 180,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "no-take-backs": {
+   "folder": "no-take-backs",
+   "song": "No Take Backs",
+   "formatted": "no-take-backs",
+   "stage": "foreverland",
+   "player1": "PlayerAmy",
+   "player2": "S0NIC",
+   "gfVersion": "gf",
+   "bpm": 140,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "overhead": {
+   "folder": "overhead",
+   "song": "Overhead",
+   "formatted": "overhead",
+   "stage": "beach",
+   "player1": "bf-beach",
+   "player2": "whitty",
+   "gfVersion": "gf-beach",
+   "bpm": 165,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "performance": {
+   "folder": "performance",
+   "song": "Performance",
+   "formatted": "performance",
+   "stage": "feddy_stage",
+   "player1": "fox",
+   "player2": "chica",
+   "gfVersion": "dgf",
+   "bpm": 160,
+   "audio": {
+    "inst": true,
+    "voices": false
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "philly-nice": {
+   "folder": "philly-nice",
+   "song": "Philly Nice",
+   "formatted": "philly-nice",
+   "stage": "philly",
+   "player1": "bf",
+   "player2": "pico",
+   "gfVersion": "gf",
+   "bpm": 175,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "pico": {
+   "folder": "pico",
+   "song": "Pico",
+   "formatted": "pico",
+   "stage": "philly",
+   "player1": "bf",
+   "player2": "pico",
+   "gfVersion": "gf",
+   "bpm": 170,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "satin-panties": {
+   "folder": "satin-panties",
+   "song": "Satin Panties",
+   "formatted": "satin-panties",
+   "stage": "plane",
+   "player1": "bf-plane",
+   "player2": "mom",
+   "gfVersion": "gf-plane",
+   "bpm": 115,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "soretro": {
+   "folder": "soretro",
+   "song": "soretro",
+   "formatted": "soretro",
+   "stage": "retros",
+   "player1": "bf_retros",
+   "player2": "dario",
+   "gfVersion": "gf",
+   "bpm": 165,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "south": {
+   "folder": "south",
+   "song": "South",
+   "formatted": "south",
+   "stage": "spooky",
+   "player1": "bf-costume",
+   "player2": "spooky",
+   "gfVersion": "gf-costume",
+   "bpm": 188,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "spaghetti": {
+   "folder": "spaghetti",
+   "song": "Spaghetti",
+   "formatted": "spaghetti",
+   "stage": "spaghetti",
+   "player1": "bf",
+   "player2": "chef",
+   "gfVersion": "gf-spag",
+   "bpm": 140,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "spookeez": {
+   "folder": "spookeez",
+   "song": "Spookeez",
+   "formatted": "spookeez",
+   "stage": "spooky",
+   "player1": "bf-costume",
+   "player2": "spooky",
+   "gfVersion": "gf-costume",
+   "bpm": 157,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "subzero": {
+   "folder": "subzero",
+   "song": "subzero",
+   "formatted": "subzero",
+   "stage": "computerpixel",
+   "player1": "bf-troubleshoot",
+   "player2": "torrent",
+   "gfVersion": "gf-troubleshoot",
+   "bpm": 132,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "titular": {
+   "folder": "titular",
+   "song": "Titular",
+   "formatted": "titular",
+   "stage": "stickmin",
+   "player1": "bf_stickmin",
+   "player2": "henry",
+   "gfVersion": "gf",
+   "bpm": 114,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "too-slow": {
+   "folder": "too-slow",
+   "song": "Too Slow",
+   "formatted": "too-slow",
+   "stage": "starlight_zone",
+   "player1": "modern_amy",
+   "player2": "xenophanes",
+   "gfVersion": "knuckles_bg",
+   "bpm": 110,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "try-harder": {
+   "folder": "try-harder",
+   "song": "Try Harder",
+   "formatted": "try-harder",
+   "stage": "try-harder",
+   "player1": "mobian_bf",
+   "player2": "mighty",
+   "gfVersion": "mobian_gf",
+   "bpm": 103,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "tutorial": {
+   "folder": "tutorial",
+   "song": "tutorial",
+   "formatted": "tutorial",
+   "stage": "stage",
+   "player1": "bf",
+   "player2": "cutout",
+   "gfVersion": "gf",
+   "bpm": 124,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  },
+  "zanta": {
+   "folder": "zanta",
+   "song": "Zanta",
+   "formatted": "zanta",
+   "stage": "zanta",
+   "player1": "edd",
+   "player2": "zanta",
+   "gfVersion": "gf",
+   "bpm": 213,
+   "audio": {
+    "inst": true,
+    "voices": true
+   },
+   "difficulties": [
+    "easy",
+    "normal",
+    "hard"
+   ]
+  }
+ },
+ "weeks": [
+  {
+   "id": "tutorial",
+   "label": "Tutorial",
+   "section": "STORY MODE",
+   "songs": [
+    "tutorial"
+   ]
+  },
+  {
+   "id": "week1",
+   "label": "Week1",
+   "section": "STORY MODE",
+   "songs": [
+    "bopeebo",
+    "fresh",
+    "dad-battle"
+   ]
+  },
+  {
+   "id": "week20",
+   "label": "Week20",
+   "section": "STORY MODE",
+   "songs": [
+    "spookeez",
+    "south",
+    "ghastly"
+   ]
+  },
+  {
+   "id": "week2monster",
+   "label": "Week2MONSTER",
+   "section": "STORY MODE",
+   "songs": [
+    "monster"
+   ]
+  },
+  {
+   "id": "week3",
+   "label": "Week3",
+   "section": "STORY MODE",
+   "songs": [
+    "pico",
+    "philly-nice",
+    "blammed"
+   ]
+  },
+  {
+   "id": "week4",
+   "label": "Week4",
+   "section": "STORY MODE",
+   "songs": [
+    "satin-panties",
+    "high",
+    "awooga",
+    "milf"
+   ]
+  },
+  {
+   "id": "weekend1",
+   "label": "Weekend1",
+   "section": "STORY MODE",
+   "songs": [
+    "darnell"
+   ]
+  },
+  {
+   "id": "shitstop",
+   "label": "Shitstop",
+   "section": "STORY MODE",
+   "songs": [
+    "spaghetti"
+   ]
+  },
+  {
+   "id": "tricky",
+   "label": "Tricky",
+   "section": "BONUS",
+   "songs": [
+    "improbable-outset"
+   ]
+  },
+  {
+   "id": "whitty",
+   "label": "Whitty",
+   "section": "BONUS",
+   "songs": [
+    "boom-bash",
+    "overhead"
+   ]
+  },
+  {
+   "id": "misc",
+   "label": "Misc",
+   "section": "BONUS",
+   "songs": [
+    "foolhardy",
+    "lockjaw",
+    "and",
+    "zanta"
+   ]
+  },
+  {
+   "id": "sky",
+   "label": "Sky",
+   "section": "BONUS",
+   "songs": [
+    "dusk",
+    "manifest"
+   ]
+  },
+  {
+   "id": "online",
+   "label": "Online",
+   "section": "BONUS",
+   "songs": [
+    "accelerant"
+   ]
+  },
+  {
+   "id": "crunchin",
+   "label": "Crunchin",
+   "section": "BONUS",
+   "songs": [
+    "grill-a-ton",
+    "legacy"
+   ]
+  },
+  {
+   "id": "troubleshootin",
+   "label": "Troubleshootin",
+   "section": "BONUS",
+   "songs": [
+    "subzero",
+    "firewall"
+   ]
+  },
+  {
+   "id": "impostor",
+   "label": "Impostor",
+   "section": "BONUS",
+   "songs": [
+    "titular"
+   ]
+  },
+  {
+   "id": "ourple",
+   "label": "Ourple",
+   "section": "BONUS",
+   "songs": [
+    "dguy",
+    "lore",
+    "performance"
+   ]
+  },
+  {
+   "id": "exe",
+   "label": "EXE",
+   "section": "BONUS",
+   "songs": [
+    "try-harder",
+    "endless",
+    "milk",
+    "too-slow"
+   ]
+  },
+  {
+   "id": "execution",
+   "label": "Execution",
+   "section": "BONUS",
+   "songs": [
+    "execution"
+   ]
+  },
+  {
+   "id": "roots",
+   "label": "Roots",
+   "section": "BONUS",
+   "songs": [
+    "no-take-backs"
+   ]
+  },
+  {
+   "id": "madness",
+   "label": "Madness",
+   "section": "BONUS",
+   "songs": [
+    "115-jammer"
+   ]
+  },
+  {
+   "id": "bobos",
+   "label": "Bobos",
+   "section": "BONUS",
+   "songs": [
+    "bobos-chicken"
+   ]
+  },
+  {
+   "id": "legacy",
+   "label": "Legacy",
+   "section": "BONUS",
+   "songs": [
+    "soretro"
+   ]
+  }
+ ],
+ "scriptWarnings": {
+  "stages/and.hx": [
+   "line 111: FunkinVideoSprite();"
+  ],
+  "stages/feddy_stage.hx": [
+   "line 46: modManager.setPercent(\"opponentSwap\", 100);",
+   "line 54: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
+  ],
+  "stages/foreverland.hx": [
+   "line 310: FunkinVideoSprite();",
+   "line 314: FunkinVideoSprite.muted]);",
+   "line 322: FunkinVideoSprite();",
+   "line 326: FunkinVideoSprite.muted]);"
+  ],
+  "stages/ifu.hx": [
+   "line 334: FunkinVideoSprite;",
+   "line 404: FunkinVideoSprite();",
+   "line 423: FunkinVideoSprite.muted]);"
+  ],
+  "stages/jammer.hx": [
+   "line 57: FunkinVideoSprite(-200,260);",
+   "line 61: FunkinVideoSprite.looping]);"
+  ],
+  "stages/launch_base.hx": [
+   "line 261: FunkinVideoSprite();"
+  ],
+  "stages/manifest.hx": [
+   "line 175: Bopper);"
+  ],
+  "stages/plane.hx": [
+   "line 16: Bopper;",
+   "line 17: Bopper;",
+   "line 38: Bopper"
+  ],
+  "stages/retros.hx": [
+   "line 52: FunkinVideoSprite(0, 0, false);"
+  ],
+  "stages/spaghetti.hx": [
+   "line 158: Bopper;"
+  ],
+  "stages/spookyEvil.hx": [
+   "line 33: FunkinVideoSprite;",
+   "line 34: FunkinVideoSprite;",
+   "line 247: FunkinVideoSprite();",
+   "line 253: FunkinVideoSprite.muted]);",
+   "line 259: FunkinVideoSprite();",
+   "line 265: FunkinVideoSprite.muted]);"
+  ],
+  "stages/starlight_zone.hx": [
+   "line 300: PlayField.characterSing(game.dad, note, false);"
+  ],
+  "stages/zanta.hx": [
+   "line 16: Bopper;",
+   "line 17: Bopper;"
+  ],
+  "data/execution/funnyquants.hx": [
+   "line 5: NoteUtil.quantDefaultColors.copy();",
+   "line 14: NoteUtil.quantDefaultColors = [",
+   "line 15: NoteUtil.defaultColors[3],             ",
+   "line 16: NoteUtil.defaultColors[1],               ",
+   "line 17: NoteUtil.defaultColors[0],                 ",
+   "line 18: NoteUtil.defaultColors[2],                ",
+   "line 19: NoteUtil.defaultColors[0],                 ",
+   "line 20: NoteUtil.defaultColors[0],                 ",
+   "line 21: NoteUtil.defaultColors[0],                 ",
+   "line 22: NoteUtil.defaultColors[0],                 ",
+   "line 23: NoteUtil.defaultColors[0],                 ",
+   "line 24: NoteUtil.defaultColors[0],                 ",
+   "line 25: NoteUtil.defaultColors[0]                  ",
+   "line 32: NoteUtil.quantDefaultColors = quants;",
+   "line 37: NoteUtil.quantDefaultColors = quants;",
+   "line 42: NoteUtil.colorToArray(splash.skin.colors[splash.data]));",
+   "line 53: NoteUtil.colorToArray(strum.skin.colors[strum.noteData]) : N",
+   "line 53: NoteUtil.getCurColors(strum.noteData, 0, player).getColors()"
+  ],
+  "data/milf/modchart.hx": [
+   "line 366: NoteUtil.defaultColors[choice].r;"
+  ],
+  "data/manifest/cutscene.hx": [
+   "line 6: Bopper;"
+  ],
+  "data/try-harder/Misc stuff.hx": [
+   "line 112: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
+   "line 113: DiscordClient.username;"
+  ],
+  "data/tutorial/events.hx": [
+   "line 12: RGBSprite;",
+   "line 75: RGBSprite(380, 250).loadGraphic(Paths.image('UI/dsidesuparro"
+  ],
+  "data/zanta/gameover.hx": [
+   "line 23: FunkinVideoSprite();",
+   "line 96: Controls.instance;",
+   "line 69: openSubState(new GameOverSubstate(char));"
+  ],
+  "custom_notetypes/Ice Note.hx": [
+   "line 8: Controls.instance;",
+   "line 5: Bopper;"
+  ]
+ },
+ "overrides": [
+  "scripts/ComposerIntro.hx",
+  "scripts/Events.hx",
+  "scripts/UI.hx",
+  "data/scripts/Lyrics.hx"
+ ],
+ "converted": [
+  "characters/S0NIC3.hx",
+  "characters/bf-dark.hx",
+  "characters/dad-dark.hx",
+  "characters/darnell.hx",
+  "characters/gf-dark.hx",
+  "characters/mobian_bf.hx",
+  "characters/nene.hx",
+  "characters/pico-dark.hx",
+  "stages/accel.hx",
+  "stages/and.hx",
+  "stages/beach.hx",
+  "stages/choke.hx",
+  "stages/computerfirewall.hx",
+  "stages/computerpixel.hx",
+  "stages/dusk.hx",
+  "stages/feddy.hx",
+  "stages/feddy_stage.hx",
+  "stages/foreverland.hx",
+  "stages/ifu.hx",
+  "stages/jammer.hx",
+  "stages/launch_base.hx",
+  "stages/lock.hx",
+  "stages/mack.hx",
+  "stages/manifest.hx",
+  "stages/philly.hx",
+  "stages/philly_truck.hx",
+  "stages/plane.hx",
+  "stages/retros.hx",
+  "stages/spaghetti.hx",
+  "stages/spooky.hx",
+  "stages/spookyEvil.hx",
+  "stages/stage.hx",
+  "stages/starlight_zone.hx",
+  "stages/stickmin.hx",
+  "stages/sunkageStage.hx",
+  "stages/tenmaStage.hx",
+  "stages/tricky.hx",
+  "stages/try-harder.hx",
+  "stages/zanta.hx",
+  "stages/zardy.hx",
+  "data/endless/modchart.hx",
+  "data/execution/funnyquants.hx",
+  "data/execution/ui.hx",
+  "data/grill-a-ton/events.hx",
+  "data/milf/modchart.hx",
+  "data/manifest/cutscene.hx",
+  "data/milk/achievements.hx",
+  "data/no-take-backs/ui.hx",
+  "data/satin-panties/modchart.hx",
+  "data/soretro/achievements.hx",
+  "data/spaghetti/modchart.hx",
+  "data/too-slow/Luis Engine.hx",
+  "data/try-harder/Misc stuff.hx",
+  "data/tutorial/achievements.hx",
+  "data/tutorial/events.hx",
+  "data/zanta/gameover.hx",
+  "data/zanta/taiko.hx",
+  "data/scripts/Lyrics.hx",
+  "data/scripts/NoteWarning.hx",
+  "data/scripts/SPUDMode.hx",
+  "data/scripts/achievements/Dusk.hx",
+  "data/scripts/achievements/EXE.hx",
+  "data/scripts/achievements/Madness.hx",
+  "data/scripts/achievements/Misc.hx",
+  "data/scripts/achievements/Modcharts.hx",
+  "data/scripts/achievements/Ourple.hx",
+  "data/scripts/achievements/Spaghetti.hx",
+  "data/scripts/achievements/Troubleshootin.hx",
+  "data/scripts/achievements/Week_1.hx",
+  "data/scripts/achievements/Week_2.hx",
+  "data/scripts/achievements/Week_3.hx",
+  "data/scripts/achievements/Week_4.hx",
+  "data/scripts/achievements/Whitty.hx",
+  "data/scripts/crunchin_hud.hx",
+  "data/scripts/exe_hud.hx",
+  "data/scripts/ourple_hud.hx",
+  "data/scripts/pixel_hud.hx",
+  "data/scripts/taiko.hx",
+  "custom_notetypes/Accelerant Gun.hx",
+  "custom_notetypes/AxeNote.hx",
+  "custom_notetypes/Egg Note.hx",
+  "custom_notetypes/Gum Note.hx",
+  "custom_notetypes/GunshotNote.hx",
+  "custom_notetypes/Ice Note.hx",
+  "custom_notetypes/ReloadNote.hx"
+ ],
+ "missingAssets": [],
+ "buildFiles": 1971,
+ "zipBytes": 1094541211,
+ "counts": {
+  "songs": 44,
+  "weeks": 23,
+  "convertedScripts": 85,
+  "scriptsWithLeftovers": 20,
+  "warnings": 8
+ }
+}

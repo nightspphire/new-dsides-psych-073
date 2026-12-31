@@ -1,0 +1,768 @@
+// Converted from NightmareVision HScript for Psych Engine 0.7.3
+import objects.Bopper;
+import scripts.ScriptedFlxRandom;
+import flixel.text.FlxText;
+import flixel.group.FlxSpriteGroup;
+import flixel.FlxObject;
+import flixel.math.FlxPoint;
+import flixel.math.FlxAngle;
+import openfl.display.BlendMode;
+using StringTools;
+
+// ===== D-Sides Psych 0.7.3 compatibility layer (generated) =====
+var __dsInitialZoom = game.defaultCamZoom;
+var __dsStore = getVar("__ds_store");
+if (__dsStore == null) {
+	__dsStore = { completed: [], missNames: [], missVals: [] };
+	setVar("__ds_store", __dsStore);
+}
+var __dsRestarting = false;
+var __dsModQueue = [];
+var __dsModTimer = null;
+var __dsAnimWatchers = [];
+var __dsAnimTimer = null;
+
+function __dsNoop() { return null; }
+function __dsLane(n) { return 0; }
+function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+function __dsDefaultZoom() { return __dsInitialZoom; }
+function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
+function __dsRatingGroup() { return { members: [] }; }
+
+function __dsWait(t, cb) {
+	new FlxTimer().start(t, function(tm) {
+		try { cb(tm, tm); } catch(e:Dynamic) {}
+	}, 1);
+}
+
+function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
+	if (s == null) return;
+	try { s.playAnim(name, force == true, rev == true, frame == null ? 0 : frame); }
+	catch(e:Dynamic) {
+		try { s.animation.play(name, force == true); } catch(e2:Dynamic) {}
+	}
+}
+
+function __dsPlayAnimForDuration(c, name, dur, ?force) {
+	if (c == null) return;
+	__dsPlayAnim(c, name, force == true);
+	try { c.specialAnim = true; } catch(e:Dynamic) {}
+	new FlxTimer().start(dur, function(t) {
+		if (c == null) return;
+		try { c.specialAnim = false; } catch(e2:Dynamic) {}
+		__dsDance(c);
+	}, 1);
+}
+
+function __dsDance(s, ?force) {
+	if (s == null) return;
+	try { s.dance(); } catch(e:Dynamic) {
+		try { s.animation.play("idle", true); } catch(e2:Dynamic) {}
+	}
+}
+
+function __dsCanDance(s) {
+	if (s == null) return false;
+	try { return !s.skipDance; } catch(e:Dynamic) { return true; }
+}
+
+function __dsAnimSuffix(c) { return ""; }
+
+function __dsCurFrame(c) {
+	if (c == null) return 0;
+	try { return c.animation.curAnim.curFrame; } catch(e:Dynamic) {}
+	try { return c.atlas.anim.curFrame; } catch(e2:Dynamic) {}
+	return 0;
+}
+
+function __dsAnimName(c) {
+	if (c == null) return "";
+	try { return c.getAnimationName(); } catch(e:Dynamic) {}
+	try { return c.animation.curAnim.name; } catch(e2:Dynamic) {}
+	return "";
+}
+
+function __dsHasAnim(c, n) {
+	if (c == null) return false;
+	try { return c.animOffsets.exists(n); } catch(e:Dynamic) {}
+	try { return c.animation.exists(n); } catch(e2:Dynamic) {}
+	return false;
+}
+
+function __dsAnimDone(c) {
+	if (c == null) return false;
+	try { if (c.isAnimationFinished()) return true; } catch(e:Dynamic) {}
+	try { if (c.animation != null && c.animation.finished) return true; } catch(e2:Dynamic) {}
+	return false;
+}
+
+function __dsEnsureAnimTimer() {
+	if (__dsAnimTimer == null) {
+		__dsAnimTimer = new FlxTimer().start(0.02, function(t) { __dsTickAnims(); }, 0);
+	}
+}
+
+function __dsTickAnims() {
+	try {
+		var remain = [];
+		var fire = [];
+		for (w in __dsAnimWatchers) {
+			if (w.c != null && __dsAnimDone(w.c)) fire.push(w); else remain.push(w);
+		}
+		__dsAnimWatchers = remain;
+		for (w in fire) {
+			try { w.cb(w.c, null); } catch(e:Dynamic) {}
+		}
+	} catch(e2:Dynamic) {}
+}
+
+function __dsWatchAnim(c, once, cb) {
+	__dsAnimWatchers.push({ c: c, once: once, cb: cb });
+	__dsEnsureAnimTimer();
+}
+
+function __dsClearWatch(c) {
+	var keep = [];
+	for (w in __dsAnimWatchers) { if (w.c != c) keep.push(w); }
+	__dsAnimWatchers = keep;
+}
+
+function __dsHealthColour(c) {
+	try {
+		var arr = c.healthColorArray;
+		if (arr != null && arr.length > 2) return FlxColor.fromRGB(arr[0], arr[1], arr[2]);
+	} catch(e:Dynamic) {}
+	return 0xFFFFFFFF;
+}
+
+function __dsSetHealthColour(c, v) {
+	try {
+		c.healthColorArray = [((v >> 16) & 255), ((v >> 8) & 255), (v & 255)];
+		game.reloadHealthBarColors();
+	} catch(e:Dynamic) {}
+}
+
+function __dsSetBGOffset(bar, x, y) { return bar; }
+
+function __dsFileGet(path) {
+	try { return File.getContent(path); } catch(e:Dynamic) { return null; }
+}
+
+function __dsFileExists(path) {
+	try { return FileSystem.exists(path); } catch(e:Dynamic) { return false; }
+}
+
+function __dsPlayMusic(name) {
+	try { FlxG.sound.playMusic(Paths.music(name), 1, true); } catch(e:Dynamic) {}
+}
+
+function __dsGetOption(name) {
+	if (name == "Jumpscares" || name == "jumpscares") return true;
+	return false;
+}
+
+function __dsInitScript(name) {
+	try {
+		if (StringTools.endsWith(name, ".hx")) name = name.substr(0, name.length - 3);
+		game.initHScript(Paths.modFolders(name + ".hx"));
+	} catch(e:Dynamic) {}
+}
+
+function __dsField(id) {
+	return { ID: id, inControl: true, playerControls: true, underlayAlphaMult: 1, owner: null, notes: [] };
+}
+
+function __dsCharCamPos(c) {
+	if (c == null) return { x: 640, y: 360 };
+	try {
+		var p = c.getMidpoint();
+		return { x: p.x, y: p.y - 100 };
+	} catch(e:Dynamic) {}
+	return { x: 640, y: 360 };
+}
+
+function __dsSnapCam(x, y, ?lock) {
+	try {
+		game.camFollow.setPosition(x, y);
+		FlxG.camera.snapToTarget();
+		if (lock == true) game.isCameraOnForcedPos = true;
+	} catch(e:Dynamic) {}
+}
+
+function __dsMoveCamSection() {
+	try { game.moveCameraSection(); } catch(e:Dynamic) {}
+}
+
+function __dsRefreshZ(g) {
+	try {
+		if (g == null) return;
+		var arr = g.members;
+		if (arr == null) arr = g;
+		arr.sort(function(a, b) {
+			var az = 0;
+			var bz = 0;
+			try { az = a.zIndex; } catch(e:Dynamic) {}
+			try { bz = b.zIndex; } catch(e2:Dynamic) {}
+			if (az == null) az = 0;
+			if (bz == null) bz = 0;
+			if (az < bz) return -1;
+			if (az > bz) return 1;
+			return 0;
+		});
+	} catch(e3:Dynamic) {}
+}
+
+function __dsHudAdd(spr) {
+	try { spr.cameras = [game.camHUD]; } catch(e:Dynamic) {}
+	try { game.add(spr); } catch(e2:Dynamic) {}
+	return spr;
+}
+
+function __dsHudRemove(spr) {
+	try { game.remove(spr); } catch(e:Dynamic) {}
+	return spr;
+}
+
+function __dsHudInsert(idx, spr) {
+	try { spr.cameras = [game.camHUD]; } catch(e:Dynamic) {}
+	try { game.insert(idx, spr); } catch(e2:Dynamic) { try { game.add(spr); } catch(e3:Dynamic) {} }
+	return spr;
+}
+
+function __dsNewShader(name) {
+	try {
+		var content = File.getContent(Paths.modFolders("shaders/" + name + ".frag"));
+		return new FlxRuntimeShader(content);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsLoadAtlas(spr, path) {
+	try {
+		var xml = Paths.modFolders("images/" + path + ".xml");
+		if (FileSystem.exists(xml)) spr.frames = Paths.getAtlas(path);
+		else spr.loadGraphic(Paths.image(path));
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
+function __dsSpriteAtlas(x, y, path) {
+	return __dsLoadAtlas(new FlxSprite(x, y), path);
+}
+
+function __dsSetFrames(s, f) {
+	try { s.frames = f; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsAddOffset(s, name, ox, oy) {
+	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsModEnsure() {
+	if (__dsModTimer == null) {
+		__dsModTimer = new FlxTimer().start(0.02, function(t) { __dsModTick(); }, 0);
+	}
+}
+
+function __dsModTick() {
+	try {
+		var cs = Conductor.getStep(Conductor.songPosition);
+		var keep = [];
+		var fire = [];
+		for (q in __dsModQueue) {
+			if (q.done) continue;
+			if (cs >= q.step) { q.done = true; fire.push(q); } else keep.push(q);
+		}
+		__dsModQueue = keep;
+		for (q in fire) {
+			try { q.cb(q.step, cs); } catch(e:Dynamic) {}
+		}
+	} catch(e2:Dynamic) {}
+}
+
+function __dsModFuncOnce(step, cb) {
+	__dsModQueue.push({ step: step, cb: cb, done: false });
+	__dsModEnsure();
+}
+
+function __dsModFunc(step, cb) { __dsModFuncOnce(step, cb); }
+function __dsModSetValue(name, value, ?duration) {}
+function __dsModSet(step, name, value, ?field) {}
+function __dsModSetP(step, name, value, ?field) {}
+function __dsModEase(s1, s2, name, value, ?ease, ?field) {}
+function __dsModEaseP(s1, s2, name, value, ?ease, ?field) {}
+function __dsModGetValue(name) { return 0; }
+
+function __dsStoreFind(list, key) {
+	for (i in 0...list.length) {
+		if (list[i] == key) return i;
+	}
+	return -1;
+}
+
+function __dsHasCompleted(song) { return __dsStoreFind(__dsStore.completed, song) != -1; }
+function __dsAddCompleted(song) { if (!__dsHasCompleted(song)) __dsStore.completed.push(song); }
+
+function __dsGetMiss(song) {
+	var i = __dsStoreFind(__dsStore.missNames, song);
+	if (i == -1) return 999;
+	return __dsStore.missVals[i];
+}
+
+function __dsSetMiss(song, misses) {
+	var i = __dsStoreFind(__dsStore.missNames, song);
+	if (i == -1) {
+		__dsStore.missNames.push(song);
+		__dsStore.missVals.push(misses);
+	} else {
+		__dsStore.missVals[i] = misses;
+	}
+}
+
+function __dsMakeCard(txt) {
+	try {
+		var t = new FlxText(20, FlxG.height, 0, "" + txt, 24);
+		t.color = FlxColor.WHITE;
+		t.antialiasing = true;
+		return t;
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsPluginCall(plugin, func, ?args) {
+	if (func == "loadJson") return null;
+	if (func == "get") return false;
+	if (func == "menuIntroCard") return __dsMakeCard("Game Over");
+	if (func == "makeCard") { try { return __dsMakeCard(args[0]); } catch(e:Dynamic) {} return null; }
+	if (func == "getP1Percent" || func == "getV1Percent") return 0;
+	return null;
+}
+// ===== end compatibility layer =====
+
+
+
+
+var lights = [];
+var screens = [];
+var pulse:Float = 0;
+var totalElapsed:Float = 0;
+var extraBopping = false;
+
+function onCreate() {
+	var bg = new FlxSprite(-1050, -400).loadGraphic(Paths.image('backgrounds/accel/bg'));
+	bg.setScale(1.125, 1.125);
+	bg.scrollFactor.set(0.7, 0.6);
+	add(bg);
+
+	speaker = new FlxSprite(75, 50)__dsLoadAtlas(new FlxSprite(75, 50), 'backgrounds/accel/GruntSpeakers');
+	speaker.animation.addByPrefix('idle', 'DJ Set', 24, false);
+	speaker.setScale(0.7, 0.7);
+	speaker.scrollFactor.set(0.7, 0.6);
+	add(speaker);
+
+	if (!ClientPrefs.data.lowQuality) {
+		var path = Paths.getSparrowAtlas('backgrounds/accel/AccelerantScreens');
+
+		var screen = new FlxSprite(-810, -205)__dsSetFrames(new FlxSprite(-810, -205), path);
+		screen.animation.addByPrefix('idle', 'ScreensLeftHank', 24, true);
+		screen.animation.addByPrefix('static', 'ScreensLeftStatic', 24, true);
+		screen.animation.addByPrefix('tricky', 'ScreensLeftTricky', 24, true);
+		screen__dsPlayAnim(screen, 'idle');
+		screen.scrollFactor.set(0.7, 0.6);
+		screen.setScale(1.125, 1.125);
+		screen.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
+		add(screen);
+
+		var screen2 = new FlxSprite(1235, -300)__dsSetFrames(new FlxSprite(1235, -300), path);
+		screen2.animation.addByPrefix('idle', 'ScreensRightHank', 24, true);
+		screen2.animation.addByPrefix('static', 'ScreensRightStatic', 24, true);
+		screen2.animation.addByPrefix('tricky', 'ScreensRightTricky', 24, true);
+		screen2__dsAddOffset(screen2, 'tricky', 32, -5);
+		screen2__dsAddOffset(screen2, 'static', -40, -52);
+		screen2__dsAddOffset(screen2, 'idle', -40, -60);
+		screen2__dsPlayAnim(screen2, 'idle');
+		screen2.scrollFactor.set(0.7, 0.6);
+		screen2.setScale(1.125, 1.125);
+		screen2.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
+		add(screen2);
+
+		screens = [screen, screen2];
+	}
+
+	girl = new Character(0, 0, 'grunt_gf_accel');
+	girl.scrollFactor.set(0.7, 0.6);
+	girl__dsPlayAnim(girl, 'dieTRICK-2');
+	add(girl);
+
+	if (!ClientPrefs.data.lowQuality) {
+		sanford = new Character(-240, 238, 'grunt_bonus');
+		sanford.idleSuffix = '-sanford';
+		sanford.recalculateDanceIdle();
+		sanford.scrollFactor.set(0.7, 0.6);
+		sanford.visible = false;
+		add(sanford);
+
+		gf2 = new Character(-240, 238, 'grunt_bonus');
+		gf2.idleSuffix = '-gf';
+		gf2.recalculateDanceIdle();
+		gf2.scrollFactor.set(0.7, 0.6);
+		gf2.visible = false;
+		add(gf2);
+
+		l5 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l5'));
+		l5.setScale(1.125, 1.125);
+		l5.scrollFactor.set(0.7, 0.6);
+		l5.blend = BlendMode.ADD;
+		add(l5);
+
+		l7 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l7'));
+		l7.setScale(1.125, 1.125);
+		l7.scrollFactor.set(0.7, 0.6);
+		l7.blend = BlendMode.ADD;
+		add(l7);
+
+		l6 = new FlxSprite(1164, 340).loadGraphic(Paths.image('backgrounds/accel/l6'));
+		l6.setScale(1.125, 1.125);
+		l6.scrollFactor.set(0.7, 0.6);
+		l6.blend = BlendMode.ADD;
+		add(l6);
+
+		l8 = new FlxSprite(850, 340).loadGraphic(Paths.image('backgrounds/accel/l8'));
+		l8.setScale(1.125, 1.125);
+		l8.scrollFactor.set(0.7, 0.6);
+		l8.blend = BlendMode.ADD;
+		add(l8);
+
+		bl = new FlxSprite().makeGraphic(4000, 2000, FlxColor.WHITE);
+		bl.alpha = 0;
+		bl.scrollFactor.set();
+		bl.screenCenter();
+		bl.blend = BlendMode.ADD;
+		add(bl);
+
+		redTricky = new FlxSprite(-1000, 340).loadGraphic(Paths.image('backgrounds/accel/stageGradient'));
+		                       
+		redTricky.blend = BlendMode.ADD;
+		redTricky.color = FlxColor = 0xffFF0000;
+		redTricky.setScale(2.25, 1.025);
+
+		redTricky.alpha = 0;
+		add(redTricky);
+
+		lightTricky1 = new FlxSprite(-400, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
+		                       
+		lightTricky1.blend = BlendMode.ADD;
+		lightTricky1.setScale(1.5, 1.5);
+		lightTricky1.alpha = 0;
+		lightTricky1.color = FlxColor = 0xffFF0000;
+		add(lightTricky1);
+
+		lightTricky2 = new FlxSprite(1200, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
+		                       
+		lightTricky2.blend = BlendMode.ADD;
+		lightTricky2.setScale(1.5, 1.5);
+		lightTricky2.alpha = 0;
+		lightTricky2.color = FlxColor = 0xffFF0000;
+		add(lightTricky2);
+
+		whit = new FlxSprite().makeGraphic(4000, 2000, 0xFF00FFFF);
+		whit.alpha = 0;
+		whit.blend = BlendMode.ADD;
+		whit.scrollFactor.set();
+		whit.screenCenter();
+		add(whit);
+	}
+
+	var floor = new FlxSprite(-650, 625).loadGraphic(Paths.image('backgrounds/accel/stage'));
+	floor.setScale(1.125, 1.125);
+	add(floor);
+
+	if (!ClientPrefs.data.lowQuality) {
+		l1 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l1'));
+		l1.setScale(1.125, 1.125);
+		l1.scrollFactor.set(0.7, 0.6);
+		l1.blend = BlendMode.ADD;
+		add(l1);
+
+		l3 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l3'));
+		l3.setScale(1.125, 1.125);
+		l3.scrollFactor.set(0.7, 0.6);
+		l3.blend = BlendMode.ADD;
+		add(l3);
+
+		l2 = new FlxSprite(1080, 500).loadGraphic(Paths.image('backgrounds/accel/l2'));
+		l2.setScale(1.125, 1.125);
+		l2.scrollFactor.set(0.7, 0.6);
+		l2.blend = BlendMode.ADD;
+		add(l2);
+
+		l4 = new FlxSprite(1460, 500).loadGraphic(Paths.image('backgrounds/accel/l4'));
+		l4.setScale(1.125, 1.125);
+		l4.scrollFactor.set(0.7, 0.6);
+		l4.blend = BlendMode.ADD;
+		add(l4);
+
+		for (i in [l1, l2, l3, l4, l5, l6, l7, l8]) {
+			i.alpha = 0;
+			lights.push(i);
+		}
+
+		fgGrunt = new Character(-950, 600, 'grunt_fg');
+		fgGrunt.scrollFactor.set(1.2, 1.1);
+		add(fgGrunt);
+
+		fgGrunt2 = new Character(1550, 600, 'grunt_fg');
+		fgGrunt2.scrollFactor.set(1.2, 1.1);
+		add(fgGrunt2);
+
+		jeebus = new FlxSprite(260, -800);
+		jeebus__dsLoadAtlas(jeebus, 'backgrounds/accel/ending');
+		jeebus.animation.addByPrefix('braaap', 'JebusFullEntrance', 24, false);
+		jeebus__dsPlayAnim(jeebus, 'braaap', true);
+		add(jeebus);
+
+		agent1 = new FlxSprite(1600, -800);
+		agent1__dsLoadAtlas(agent1, 'backgrounds/accel/ending');
+		agent1.animation.addByPrefix('braaap', 'Agent1Cameo', 24, false);
+		agent1__dsPlayAnim(agent1, 'braaap', true);
+		agent1.scrollFactor.set(0.7, 0.6);
+		add(agent1);
+
+		scrape = new FlxSprite(-750, -1060);
+		scrape__dsLoadAtlas(scrape, 'backgrounds/accel/ending');
+		scrape.animation.addByPrefix('braaap', 'ScrapefaceCameo', 24, false);
+		scrape__dsPlayAnim(scrape, 'braaap', true);
+		scrape.scrollFactor.set(0.7, 0.6);
+		add(scrape);
+
+		for (i in [jeebus, agent1, scrape]) {
+			i.visible = false;
+		}
+	}
+
+	yellow_sub = new FlxSprite().makeGraphic(1280, 720, 0xFFb26e0d);
+	yellow_sub.camera = game.camHUD;
+	yellow_sub.blend = BlendMode.SUBTRACT;
+	yellow_sub.alpha = 0.1;
+	add(yellow_sub);
+
+	if (!ClientPrefs.data.lowQuality) {
+		speaker.zIndex = 1;
+		girl.zIndex = 2;
+		sanford.zIndex = 2;
+		gf2.zIndex = 2;
+		for (i in [l1, l2, l3, l4, l5, l6, l7, l8])
+			i.zIndex = 3;
+		redTricky.zIndex = 4;
+		lightTricky1.zIndex = 4;
+		lightTricky2.zIndex = 4;
+		agent1.zIndex = 4;
+		scrape.zIndex = 4;
+		floor.zIndex = 4;
+		game.boyfriendGroup.zIndex = 5;
+		jeebus.zIndex = 5;
+		game.dadGroup.zIndex = 6;
+		whit.zIndex = 999;
+		fgGrunt2.zIndex = 999;
+		fgGrunt.zIndex = 999;
+	} else {
+		speaker.zIndex = 1;
+		girl.zIndex = 2;
+		game.boyfriendGroup.zIndex = 5;
+		game.dadGroup.zIndex = 6;
+	}
+}
+
+var canMoveLeft = true;
+var canMoveRight = true;
+
+function triggerFGGrunt(dir:String) {
+	var grunt = dir == 'left' ? fgGrunt : fgGrunt2;
+	var enemy = dir == 'left' ? sanford : gf2;
+	var enemyAnim = dir == 'left' ? 'sanford' : 'gf';
+
+	__dsClearWatch(grunt);
+
+	grunt__dsPlayAnim(grunt, 'enter-' + dir, true);
+	grunt.visible = true;
+
+	__dsWatchAnim(grunt, true, () -> {
+		__dsWait(0.2, () -> {
+			enemy.skipDance = true;
+			enemy__dsPlayAnim(enemy, enemyAnim + 'gun', true);
+			grunt__dsPlayAnim(grunt, 'die-' + dir, true);
+			__dsWatchAnim(grunt, true, () -> {
+				grunt.visible = false;
+				enemy.skipDance = false;
+				__dsClearWatch(grunt);
+			});
+		});
+	});
+}
+
+function onCreatePost() {
+	__dsInitScript('data/scripts/achievements/Madness');
+	__dsInitScript('data/scripts/NoteWarning');
+
+	__dsSnapCam(__dsCharCamPos(game.gf).x, __dsCharCamPos(game.gf).y);
+
+	game.gfGroup.scrollFactor.set(0.7, 0.6);
+	girl.setPosition(game.gf.x - 140, game.gf.y);
+	girl.visible = false;
+
+	__dsModFuncOnce(528, () -> {
+		FlxTween.tween(game.camHUD, {alpha: 0.4}, 2);
+
+		game.isCameraOnForcedPos = true;
+		game.camFollow.setPosition(__dsCharCamPos(game.gf).x, __dsCharCamPos(game.gf).y + 215);
+
+		boyfriend__dsPlayAnim(game.boyfriend, 'scene', true);
+		game.boyfriend.specialAnim = true;
+
+		gf__dsPlayAnim(game.gf, 'scene', true);
+		game.gf.specialAnim = true;
+		game.gf.idleSuffix = '-tricky';
+		game.gf.recalculateDanceIdle();
+	});
+}
+
+function onEvent(name, v1, v2) {
+	if (name == 'Song Events') {
+		switch (v1) {
+			case 'end':
+				if (!ClientPrefs.data.lowQuality) {
+					for (i in [agent1, scrape]) {
+						i__dsPlayAnim(i, 'braaap', true);
+						i.visible = true;
+					}
+				}
+
+				canMoveLeft = canMoveRight = false;
+
+				boyfriend__dsPlayAnim(game.boyfriend, 'end', true);
+				game.boyfriend.specialAnim = true;
+				game.boyfriend.skipDance = true;
+
+				game.dad.skipDance = true;
+				__dsWatchAnim(game.dad, true, () -> {
+					dad__dsPlayAnim(game.dad, 'End', true);
+					game.dad.specialAnim = true;
+
+					if (!ClientPrefs.data.lowQuality) {
+						jeebus__dsPlayAnim(jeebus, 'braaap', true);
+						jeebus.visible = true;
+					}
+				});
+			case 'screen':
+				for (i in screens)
+					i__dsPlayAnim(i, v2, true);
+			case 'tricky die':
+				girl.visible = true;
+				girl__dsPlayAnim(girl, 'dieTRICK-2', true);
+				girl.specialAnim = true;
+
+				if (!ClientPrefs.data.lowQuality) {
+					__dsWait(1, () -> {
+						sanford.visible = true;
+						sanford__dsPlayAnim(sanford, 'entrance', true);
+						__dsWatchAnim(sanford, true, () -> {
+							sanford__dsDance(sanford);
+							gf2__dsDance(gf2);
+							gf2.visible = true;
+
+							extraBopping = true;
+						});
+					});
+				}
+
+			case 'gf die':
+				girl.visible = true;
+				girl__dsPlayAnim(girl, 'dieGF', true);
+				girl.specialAnim = true;
+		}
+		__dsWatchAnim(girl, false, () -> {
+			girl.visible = false;
+		});
+	}
+}
+
+var colors = [FlxColor.RED, FlxColor.GREEN, FlxColor.BLUE, FlxColor.PURPLE, FlxColor.ORANGE];
+
+function onSectionHit() {
+	if (ClientPrefs.data.lowQuality)
+		return Function_Continue;
+
+	var poop = [];
+	for (i in 0...4) {
+		poop.push(FlxG.random.int(0, 7), [poop]);
+		           
+	}
+
+	var prevColors = [];
+	for (i in poop) {
+		var col = FlxG.random.int(0, 4, prevColors);
+		prevColors.push(col);
+
+		lights[i].color = colors[col];
+		lights[i].alpha = 1;
+		FlxTween.tween(lights[i], {alpha: 0}, 1);
+	}
+}
+
+function opponentNoteHit(note) {
+	if (!note.isSustainNote && note.noteType == 'Accelerant Gun' && !ClientPrefs.data.lowQuality && ClientPrefs.data.flashing) {
+		FlxTween.cancelTweensOf(whit);
+		whit.alpha = 0.3;
+		FlxTween.tween(whit, {alpha: 0}, 0.4);
+
+		FlxTween.cancelTweensOf(bl);
+		bl.alpha = 0.1;
+		FlxTween.tween(bl, {alpha: 0}, 0.4);
+	}
+}
+
+function onBeatHit() {
+	speaker__dsDance(speaker, true);
+
+	if (ClientPrefs.data.lowQuality)
+		return Function_Continue;
+
+	if (extraBopping) {
+		sanford__dsDance(sanford);
+		gf2__dsDance(gf2);
+
+		if (FlxG.random.bool(20)) {
+			var choice = ['left', 'right'][FlxG.random.int(0, 1)];
+			var can = (choice == 1 ? canMoveLeft : canMoveRight);
+
+			if (can) {
+				can = false;
+				triggerFGGrunt(choice);
+				                         
+				                  
+				      
+			}
+		}
+	}
+
+	switch (curBeat) {
+		case 164:
+			for (i in [lightTricky1, lightTricky2]) {
+				i.angle = -10;
+				FlxTween.tween(i, {alpha: 1}, 1 - (FlxG.random.float(0, 5) * 0.2), {type: 4, ease: FlxEase.cubeInOut});
+				FlxTween.tween(i, {angle: 10}, 2.8 - (FlxG.random.float(0, 5) * 0.2), {type: 4, ease: FlxEase.quartInOut});
+			}
+		case 236:
+			fadeActive = true;
+			FlxTween.cancelTweensOf(lightTricky1);
+			FlxTween.cancelTweensOf(lightTricky2);
+
+			for (i in [lightTricky1, lightTricky2])
+				FlxTween.tween(i, {alpha: 0}, 2, {ease: FlxEase.cubeInOut});
+
+			FlxTween.tween(redTricky, {alpha: 1}, 4, {type: 4});
+	}
+}
+
