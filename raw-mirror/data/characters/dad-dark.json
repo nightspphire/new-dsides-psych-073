@@ -1,0 +1,227 @@
+{
+	"animations": [
+		{
+			"offsets": [
+				480,
+				110
+			],
+			"cameraOffset": [
+				0,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "idle",
+			"indices": [],
+			"name": "Dad/DadIdle"
+		},
+		{
+			"offsets": [
+				615,
+				101
+			],
+			"cameraOffset": [
+				-30,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "Dad/DadLeft"
+		},
+		{
+			"offsets": [
+				476,
+				61
+			],
+			"cameraOffset": [
+				0,
+				30
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "Dad/DadDown"
+		},
+		{
+			"offsets": [
+				562,
+				166
+			],
+			"cameraOffset": [
+				0,
+				-30
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "Dad/DadUp"
+		},
+		{
+			"offsets": [
+				470,
+				93
+			],
+			"cameraOffset": [
+				30,
+				0
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "Dad/DadRight"
+		},
+		{
+			"loop": true,
+			"flipY": false,
+			"offsets": [
+				556,
+				167
+			],
+			"anim": "ending-loop",
+			"fps": 24,
+			"name": "Dad/DadTomato",
+			"indices": [
+				54,
+				55
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				556,
+				167
+			],
+			"anim": "ending",
+			"fps": 24,
+			"name": "Dad/DadTomato",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19,
+				20,
+				21,
+				45,
+				46,
+				47,
+				48,
+				49,
+				50,
+				51,
+				52,
+				53
+			],
+			"flipX": false
+		},
+		{
+			"offsets": [
+				562,
+				166
+			],
+			"indices": [
+				1,
+				2
+			],
+			"fps": 12,
+			"flipX": false,
+			"flipY": false,
+			"anim": "singUP-hold",
+			"loop": true,
+			"name": "Dad/DadUp"
+		},
+		{
+			"offsets": [
+				470,
+				93
+			],
+			"indices": [
+				1,
+				2
+			],
+			"fps": 12,
+			"flipX": false,
+			"flipY": false,
+			"anim": "singRIGHT-hold",
+			"loop": true,
+			"name": "Dad/DadRight"
+		},
+		{
+			"offsets": [
+				615,
+				101
+			],
+			"indices": [
+				1,
+				2
+			],
+			"fps": 12,
+			"flipX": false,
+			"flipY": false,
+			"anim": "singLEFT-hold",
+			"loop": true,
+			"name": "Dad/DadLeft"
+		},
+		{
+			"offsets": [
+				476,
+				61
+			],
+			"indices": [
+				1,
+				2
+			],
+			"fps": 12,
+			"flipX": false,
+			"flipY": false,
+			"anim": "singDOWN-hold",
+			"loop": true,
+			"name": "Dad/DadDown"
+		}
+	],
+	"no_antialiasing": false,
+	"image": "characters/dad/atlas",
+	"position": [
+		450,
+		10
+	],
+	"dance_every": 2,
+	"gameover_intial_sound": null,
+	"scalableOffsets": false,
+	"gameover_confirm_sound": null,
+	"healthicon": "dad",
+	"gameover_character": null,
+	"vslice_sustains": false,
+	"flip_x": false,
+	"healthbar_colour": -5766860,
+	"camera_position": [
+		-548,
+		-183
+	],
+	"gameover_loop_sound": null,
+	"sing_duration": 6.1,
+	"scale": 1,
+	"_editor_isPlayer": false
+}

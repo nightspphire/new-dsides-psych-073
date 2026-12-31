@@ -1,0 +1,4 @@
+Thank you legacy
+
+Value 1: Zoom, Duration
+Value 2: Ease

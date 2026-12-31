@@ -1,0 +1,359 @@
+{
+	"animations": [
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				-12,
+				355
+			],
+			"anim": "danceRight",
+			"fps": 24,
+			"name": "Idle",
+			"indices": [
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16,
+				17,
+				18,
+				19
+			],
+			"flipX": false
+		},
+		{
+			"offsets": [
+				-12,
+				355
+			],
+			"flipY": false,
+			"loop": false,
+			"fps": 24,
+			"anim": "danceLeft",
+			"flipX": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9
+			],
+			"name": "Idle"
+		},
+		{
+			"offsets": [
+				32,
+				292
+			],
+			"flipY": false,
+			"loop": false,
+			"fps": 24,
+			"anim": "hey",
+			"flipX": false,
+			"indices": [],
+			"name": "Yeah"
+		},
+		{
+			"offsets": [
+				-88,
+				307
+			],
+			"flipY": false,
+			"loop": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"flipX": false,
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"name": "Right"
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				-88,
+				307
+			],
+			"anim": "singRIGHT-return",
+			"fps": 24,
+			"name": "Right",
+			"indices": [
+				15,
+				16,
+				17,
+				18,
+				19
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				-118,
+				296
+			],
+			"anim": "singRIGHTmiss",
+			"fps": 24,
+			"name": "MISSRight",
+			"indices": [],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				292,
+				298
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"name": "Left",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				89,
+				535
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"name": "Up",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				129,
+				155
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"name": "Down",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				89,
+				535
+			],
+			"anim": "singUP-return",
+			"fps": 24,
+			"name": "Up",
+			"indices": [
+				15,
+				16,
+				17,
+				18,
+				19
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				292,
+				298
+			],
+			"anim": "singLEFT-return",
+			"fps": 24,
+			"name": "Left",
+			"indices": [
+				15,
+				16,
+				17,
+				18,
+				19
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				129,
+				155
+			],
+			"anim": "singDOWN-return",
+			"fps": 24,
+			"name": "Down",
+			"indices": [
+				15,
+				16,
+				17,
+				18,
+				19
+			],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				65,
+				536
+			],
+			"anim": "singUPmiss",
+			"fps": 24,
+			"name": "MISSUp",
+			"indices": [],
+			"flipX": false
+		},
+		{
+			"offsets": [
+				292,
+				298
+			],
+			"flipY": false,
+			"loop": false,
+			"fps": 24,
+			"anim": "singLEFTmiss",
+			"flipX": false,
+			"indices": [],
+			"name": "MISSLeft"
+		},
+		{
+			"offsets": [
+				131,
+				121
+			],
+			"flipY": false,
+			"loop": false,
+			"fps": 24,
+			"anim": "singDOWNmiss",
+			"flipX": false,
+			"indices": [],
+			"name": "MISSDown"
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				128,
+				431
+			],
+			"anim": "scared",
+			"fps": 24,
+			"name": "ScaredAHHHH",
+			"indices": [],
+			"flipX": false
+		},
+		{
+			"loop": false,
+			"flipY": false,
+			"offsets": [
+				64,
+				427
+			],
+			"anim": "dialogue",
+			"fps": 24,
+			"name": "Dialogue",
+			"indices": [],
+			"flipX": false
+		}
+	],
+	"no_antialiasing": false,
+	"ghosts_enabled": false,
+	"image": "characters/exe/amy",
+	"position": [
+		50,
+		420
+	],
+	"dance_every": 1,
+	"gameover_intial_sound": "tooslow_death",
+	"scalableOffsets": true,
+	"gameover_confirm_sound": null,
+	"healthicon": "damy",
+	"gameover_character": "modern_amy_die",
+	"vslice_sustains": true,
+	"flip_x": true,
+	"healthbar_colour": -7807772,
+	"camera_position": [
+		326,
+		-400
+	],
+	"gameover_loop_sound": null,
+	"sing_duration": 5,
+	"scale": 0.9,
+	"_editor_isPlayer": true
+}

@@ -1,0 +1,485 @@
+{
+    "data": [
+        {
+            "name": "Tutorial",
+            "icon": "gf",
+            "section": "STORY MODE",
+            "bpm": 124,
+            "label": "Tutorial"
+        },
+        {
+            "name": "Bopeebo",
+            "icon": "dd",
+            "section": "STORY MODE",
+            "bpm": 107,
+            "label": "Week1"
+        },
+        {
+            "name": "Fresh",
+            "icon": "dd",
+            "section": "STORY MODE",
+            "bpm": 91,
+            "label": "Week1"
+        },
+        {
+            "name": "Dad Battle",
+            "icon": "dd",
+            "section": "STORY MODE",
+            "bpm": 105,
+            "label": "Week1"
+        },
+        {
+            "name": "Spookeez",
+            "icon": "spookies",
+            "section": "STORY MODE",
+            "bpm": 157,
+            "label": "Week20"
+        },
+        {
+            "name": "South",
+            "icon": "spookies",
+            "section": "STORY MODE",
+            "bpm": 94.5,
+            "label": "Week20"
+        },
+        {
+            "name": "Ghastly",
+            "icon": "spookies",
+            "section": "STORY MODE",
+            "bpm": 92,
+            "label": "Week20"
+        },
+        {
+            "name": "Monster",
+            "icon": "chester",
+            "section": "STORY MODE",
+            "bpm": 90,
+            "label": "Week2MONSTER"
+        },
+        {
+            "name": "Pico",
+            "icon": "pico",
+            "section": "STORY MODE",
+            "bpm": 85,
+            "label": "Week3"
+        },
+        {
+            "name": "Philly Nice",
+            "icon": "pico",
+            "section": "STORY MODE",
+            "bpm": 87.5,
+            "label": "Week3"
+        },
+        {
+            "name": "Blammed",
+            "icon": "pico",
+            "section": "STORY MODE",
+            "bpm": 125,
+            "label": "Week3"
+        },
+        {
+            "name": "Satin Panties",
+            "icon": "mm",
+            "section": "STORY MODE",
+            "bpm": 99,
+            "label": "Week4"
+        },
+        {
+            "name": "High",
+            "icon": "mm",
+            "section": "STORY MODE",
+            "bpm": 114,
+            "label": "Week4"
+        },
+        {
+            "name": "Awooga",
+            "icon": "mm",
+            "section": "STORY MODE",
+            "bpm": 85,
+            "label": "Week4"
+        },
+        {
+            "name": "M.I.L.F.",
+            "icon": "mm",
+            "section": "STORY MODE",
+            "bpm": 160,
+            "label": "Week4"
+        },
+        {
+            "name": "Darnell",
+            "icon": "darnell",
+            "section": "STORY MODE",
+            "bpm": 74.5,
+            "label": "Weekend1"
+        },
+        {
+            "name": "Spaghetti",
+            "icon": "spag",
+            "section": "STORY MODE",
+            "bpm": 140,
+            "label": "Shitstop"
+        },
+        {
+            "name": "Improbable Outset",
+            "icon": "tricky",
+            "section": "BONUS",
+            "bpm": 100,
+            "label": "Tricky"
+        },
+        {
+            "name": "Boom Bash",
+            "icon": "whitty",
+            "section": "BONUS",
+            "bpm": 101,
+            "label": "Whitty"
+        },
+        {
+            "name": "Overhead",
+            "icon": "whitty",
+            "section": "BONUS",
+            "bpm": 101,
+            "label": "Whitty"
+        },
+        {
+            "name": "Foolhardy",
+            "icon": "zardy",
+            "section": "BONUS",
+            "bpm": 107.5,
+            "label": "Misc"
+        },
+        {
+            "name": "Dusk",
+            "icon": "dusk",
+            "section": "BONUS",
+            "bpm": 130,
+            "label": "Sky"
+        },
+        {
+            "name": "Manifest",
+            "icon": "mani",
+            "section": "BONUS",
+            "bpm": 167,
+            "label": "Sky"
+        },
+        {
+            "name": "Accelerant",
+            "icon": "hank",
+            "section": "BONUS",
+            "bpm": 130,
+            "label": "Online"
+        },
+        {
+            "name": "Lockjaw",
+            "icon": "hank",
+            "section": "BONUS",
+            "bpm": 130,
+            "label": "Misc"
+        },
+        {
+            "name": "and",
+            "icon": "spoinky",
+            "section": "BONUS",
+            "bpm": 140,
+            "label": "Misc"
+        },
+        {
+            "name": "Grill-a-Ton",
+            "icon": "grill",
+            "section": "BONUS",
+            "bpm": 169,
+            "label": "Crunchin"
+        },
+        {
+            "name": "Legacy",
+            "icon": "ifu",
+            "section": "BONUS",
+            "bpm": 90,
+            "label": "Crunchin"
+        },
+        {
+            "name": "Subzero",
+            "icon": "torrent",
+            "section": "BONUS",
+            "bpm": 213,
+            "label": "Troubleshootin"
+        },
+        {
+            "name": "Firewall",
+            "icon": "torrent",
+            "section": "BONUS",
+            "bpm": 213,
+            "label": "Troubleshootin"
+        },
+        {
+            "name": "Titular",
+            "icon": "henry",
+            "section": "BONUS",
+            "bpm": 114,
+            "label": "Impostor"
+        },
+        {
+            "name": "Zanta",
+            "icon": "zanta",
+            "section": "BONUS",
+            "bpm": 213,
+            "label": "Misc"
+        },
+        {
+            "name": "dguy",
+            "icon": "ved",
+            "section": "BONUS",
+            "bpm": 88,
+            "label": "Ourple"
+        },
+        {
+            "name": "Lore",
+            "icon": "mack",
+            "section": "BONUS",
+            "bpm": 102.5,
+            "label": "Ourple"
+        },
+        {
+            "name": "Performance",
+            "icon": "chica",
+            "section": "BONUS",
+            "bpm": 80,
+            "label": "Ourple"
+        },
+        {
+            "name": "Try Harder",
+            "icon": "mighty",
+            "section": "BONUS",
+            "bpm": 93,
+            "label": "EXE"
+        },
+        {
+            "name": "Endless",
+            "icon": "tenma",
+            "section": "BONUS",
+            "bpm": 81,
+            "label": "EXE"
+        },
+        {
+            "name": "Milk",
+            "icon": "sunky",
+            "section": "BONUS",
+            "bpm": 80,
+            "label": "EXE"
+        },
+        {
+            "name": "Execution",
+            "icon": "lordx",
+            "section": "BONUS",
+            "bpm": 150,
+            "label": "Execution"
+        },
+        {
+            "name": "Too Slow",
+            "icon": "xeno",
+            "section": "BONUS",
+            "bpm": 80,
+            "label": "EXE"
+        },
+        {
+            "name": "No Take Backs",
+            "icon": "ntb",
+            "section": "BONUS",
+            "bpm": 80,
+            "label": "Roots"
+        }
+    ],
+    "og": [
+        {
+            "name": "Test",
+            "icon": "test",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Smash",
+            "icon": "test",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Ridge",
+            "icon": "test",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Tutorial",
+            "icon": "gf",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Bopeebo",
+            "icon": "dd",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Fresh",
+            "icon": "dd",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Dad Battle",
+            "icon": "dd",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Spookeez",
+            "icon": "spookies",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "South",
+            "icon": "spookies",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Ghastly",
+            "icon": "spookies",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Monster",
+            "icon": "chester",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Pico",
+            "icon": "pico",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Philly Nice",
+            "icon": "pico",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Blammed",
+            "icon": "pico",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Satin Panties",
+            "icon": "mm",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "High",
+            "icon": "mm",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Awooga",
+            "icon": "mm",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "MILF",
+            "icon": "mm",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Green Eggs",
+            "icon": "Easter",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Ham",
+            "icon": "Easter",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Feaster",
+            "icon": "chester",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Sensei",
+            "icon": "sensei",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Roses",
+            "icon": "sensei",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Thorns",
+            "icon": "sensei",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Pricked",
+            "icon": "dwayne",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Ugh",
+            "icon": "john",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Improbable Outset",
+            "icon": "tricky",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Foolhardy",
+            "icon": "zardy",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Too Slow",
+            "icon": "mighty",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Endless",
+            "icon": "tenma",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "Cycles",
+            "icon": "zeus",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        },
+        {
+            "name": "God Feast",
+            "icon": "feast",
+            "section": "ORIGINAL",
+            "label": "Legacy"
+        }
+    ]
+}
