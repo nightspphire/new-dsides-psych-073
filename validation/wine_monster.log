@@ -30,11 +30,21 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-shitstop.png)
 source/states/LoadingState.hx:159: Setting asset folder to shared
 source/backend/Conductor.hx:124: new BPM map BUDDY []
+mods/new-dsides/scripts/Diag.hx:2: DIAG start
+mods/new-dsides/scripts/Diag.hx:3: DIAG typedGroupClass=true
+mods/new-dsides/scripts/Diag.hx:4: DIAG spriteGroupClass=false
+mods/new-dsides/scripts/Diag.hx:5: DIAG getClass=true
+mods/new-dsides/scripts/Diag.hx:10: DIAG create2=true
+mods/new-dsides/scripts/Diag.hx:17: DIAG create0=true
+mods/new-dsides/scripts/Diag.hx:22: DIAG clone=true
+mods/new-dsides/scripts/Diag.hx:25: DIAG clear ok members=0
+mods/new-dsides/scripts/Diag.hx:28: DIAG animClass=true
+mods/new-dsides/scripts/Diag.hx:33: DIAG animCreate=true
+mods/new-dsides/scripts/Diag.hx:34: DIAG animObj x=5 y=6 hasAnim=true
+mods/new-dsides/scripts/Diag.hx:37: DIAG shader=true
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 mods/new-dsides/stages/spookyEvil.hx:37: __ds onCreate error: Null Function Pointer
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/spookyEvil.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Modcharts.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_2.hx
-mods/new-dsides/stages/spookyEvil.hx:37: __ds onCreatePost error: mods/new-dsides/stages/spookyEvil.hx:994: Unknown variable: FlxTextAlign
-mods/new-dsides/stages/spookyEvil.hx:37: __ds onUpdate error: mods/new-dsides/stages/spookyEvil.hx:1629: Unknown variable: playFields

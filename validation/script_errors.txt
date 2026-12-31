@@ -1,6 +1,4 @@
 mods/new-dsides/stages/spookyEvil.hx:37: __ds onCreate error: Null Function Pointer
-mods/new-dsides/stages/spookyEvil.hx:37: __ds onCreatePost error: mods/new-dsides/stages/spookyEvil.hx:994: Unknown variable: FlxTextAlign
-mods/new-dsides/stages/spookyEvil.hx:37: __ds onUpdate error: mods/new-dsides/stages/spookyEvil.hx:1629: Unknown variable: playFields
 mods/new-dsides/stages/plane.hx:35: __ds onCreate error: Null Function Pointer
-mods/new-dsides/stages/plane.hx:35: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1341: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:35: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1286: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:35: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1391: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:35: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1336: Tried to access a null variable y
