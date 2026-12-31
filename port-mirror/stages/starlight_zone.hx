@@ -726,6 +726,16 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var stageDirection = null;
+var didy = null;
+var skew = null;
+var colorcorrection = null;
+var camFollowPos = null;
+var totalElapsed = null;
+var staticCounter = null;
+var intro = null;
+var black = null;
+var opp = null;
 var songStartCallback = null;
 var blackOverlay = null;
 var mountain = null;
@@ -757,15 +767,15 @@ var introDone = null;
 
 
 
-final stageDirection:String = 'backgrounds/exe/too-slow/';
-var didy = __dsNewShader('heat');
-var skew = __dsNewShader('3D Floor');
-var colorcorrection = __dsNewShader('colorcorrection');
-var camFollowPos:Float;
-var totalElapsed:Float = 0;
-var staticCounter:Bool = false;
-var intro:Bool = true;
-var black:FlxSprite;
+stageDirection = 'backgrounds/exe/too-slow/';
+didy = __dsNewShader('heat');
+skew = __dsNewShader('3D Floor');
+colorcorrection = __dsNewShader('colorcorrection');
+
+totalElapsed = 0;
+staticCounter = false;
+intro = true;
+
 
 function onCreate()
 {try {
@@ -1013,7 +1023,7 @@ function onUpdate(elapsed)
 
 } catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-var opp;
+
 
 function onCreatePost()
 {try {

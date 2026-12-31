@@ -724,10 +724,12 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var pizza = null;
+var flipped = null;
 var pizza1 = null;
 var pizza2 = null;
-var pizza;
-var flipped:Bool = false;
+
+flipped = false;
 
 function onCreate() {try {
 	game.introSoundsSuffix = '-ourple';

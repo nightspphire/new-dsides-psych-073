@@ -725,6 +725,9 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var timebarNTB = null;
+var healthbarNTB = null;
+var bgOffset = null;
 var holdSubdivisions = null;
 var underlay = null;
 var didy = null;
@@ -736,8 +739,8 @@ var yeah = null;
 
 
 
-var timebarNTB;
-var healthbarNTB;
+
+
 
 function onCreate() {try {
 	holdSubdivisions = ClientPrefs.data.lowQuality ? 1 : 2;
@@ -930,7 +933,7 @@ function numericForInterval(start, end, interval, func) {
 	}
 }
 
-var bgOffset = [0, 0];
+bgOffset = [0, 0];
 
 function onUpdate() {try {
 	if (healthbarNTB != null) {

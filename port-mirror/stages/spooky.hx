@@ -726,6 +726,20 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bf_dark = null;
+var gf_dark = null;
+var kids_dark = null;
+var bgdark = null;
+var bgFaces = null;
+var dark = null;
+var fuck = null;
+var blue = null;
+var shaders = null;
+var nextStrike = null;
+var automatedStrikes = null;
+var lightning_array = null;
+var lightning_timer = null;
+var gameovervoiceline = null;
 var window = null;
 var eyeball = null;
 var songStartCallback = null;
@@ -735,16 +749,16 @@ var beatsPerZoom = null;
 
 
 
-var bf_dark:Character;
-var gf_dark:Character;
-var kids_dark:Character;
-var bgdark:FlxSprite;
-var bgFaces:FlxSprite;
-var dark = (PlayState.SONG.song.toLowerCase() == 'south') || (PlayState.SONG.song.toLowerCase() == 'ghastly');
-var fuck;
-var blue;
 
-var shaders = (!ClientPrefs.data.lowQuality) && ClientPrefs.data.shaders;
+
+
+
+
+dark = (PlayState.SONG.song.toLowerCase() == 'south') || (PlayState.SONG.song.toLowerCase() == 'ghastly');
+
+
+
+shaders = (!ClientPrefs.data.lowQuality) && ClientPrefs.data.shaders;
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -796,8 +810,8 @@ function onCreate() {try {
 		songStartCallback = delay_start_4_spookeez;		
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var nextStrike:Int;
-var automatedStrikes = true;
+
+automatedStrikes = true;
 
 function delay_start_4_spookeez(){		
 	__dsWait(0.9, () -> {
@@ -910,7 +924,7 @@ function onSongStart()
 
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var lightning_array:Array<Character> = [bf_dark, gf_dark, kids_dark];
+lightning_array = [bf_dark, gf_dark, kids_dark];
 
 function onUpdate(elapsed) {try {
 	if(ClientPrefs.data.lowQuality) return;
@@ -953,7 +967,7 @@ function onBeatHit() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-var lightning_timer:Float = 0.9;
+lightning_timer = 0.9;
 
 function strike_lightning() {
 	if(ClientPrefs.data.lowQuality) return;
@@ -1058,7 +1072,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var gameovervoiceline;
+
 
 function deathAnimStart() {
 	__dsTween(FlxG.sound.music, {volume: 0.5}, 0.2);

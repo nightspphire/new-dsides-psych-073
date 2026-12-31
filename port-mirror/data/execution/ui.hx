@@ -726,6 +726,22 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var kadeEngineWatermark = null;
+var scoreText = null;
+var originalX = null;
+var diff = null;
+var displacementx = null;
+var displacementy = null;
+var displacementcam = null;
+var bro = null;
+var totalElapsed = null;
+var fucked_up = null;
+var fucked_up_icons = null;
+var illegal = null;
+var cameraState = null;
+var iconScale = null;
+var cam_focussing_on = null;
+var rating = null;
 var songStartCallback = null;
 var cameraSpeed = null;
 var executionBG = null;
@@ -739,20 +755,20 @@ var illegaltext = null;
 
 
 
-var kadeEngineWatermark:FlxText;
-var scoreText:FlxText;
-var originalX:Float;
-var diff = ['easy', 'normal', 'hard'];
-var displacementx:Float;
-var displacementy:Float;
-var displacementcam:Float;
-var bro:Float;
-var totalElapsed:Float = 0;
-var fucked_up:Bool = true;
-var fucked_up_icons:Bool = true;
 
-var illegal:FlxSprite;
-var cameraState:Int = 0;
+
+
+diff = ['easy', 'normal', 'hard'];
+
+
+
+
+totalElapsed = 0;
+fucked_up = true;
+fucked_up_icons = true;
+
+
+cameraState = 0;
 
 function onCreate() {try {
 	fucked_up = true;
@@ -996,7 +1012,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var iconScale:Float = 1;
+iconScale = 1;
 
 function onUpdate(elapsed) {try {
 	if (!fucked_up) {
@@ -1073,7 +1089,7 @@ function onUpdatePost(elapsed)
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error: " + __dsErr); }}
 
-var cam_focussing_on:String = '';
+cam_focussing_on = '';
 
 function onMoveCamera(focus) {
 	switch (cameraState) {
@@ -1147,7 +1163,7 @@ function otherLetterRating(acc) {
 	return rating;
 }
 
-var rating = 'N/A';
+rating = 'N/A';
 
 function calcR(score, misses) {
 	var acc = MathUtil.floorDecimal(game.ratingPercent * 100, 2);

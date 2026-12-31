@@ -727,6 +727,32 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var megaphone = null;
+var building_back = null;
+var building_middle = null;
+var building_front = null;
+var buildings_y = null;
+var AnimateSprite = null;
+var rainIntensity = null;
+var rainShader = null;
+var rainTime = null;
+var rain2 = null;
+var pico_intro_anim = null;
+var can = null;
+var cutsceneSounds = null;
+var cutscene = null;
+var cutsceneSong = null;
+var eventTimer = null;
+var weirdTween = null;
+var weirdTween2 = null;
+var skipTxt = null;
+var nene_readytokill = null;
+var inTunnel = null;
+var rt2 = null;
+var ad = null;
+var previous_combo = null;
+var middle_cam = null;
+var confirmed = null;
 var sign = null;
 var light_back = null;
 var street = null;
@@ -752,19 +778,19 @@ var death_retry = null;
 
 
 
-var megaphone:FlxSprite;
-var building_back;
-var building_middle;
-var building_front;
-var buildings_y:Int = -40;
-var AnimateSprite:FlxAnimate;
-var rainIntensity:Float = 0;
-var rainShader;                
-var rainTime:Float = 0;
-var rain2 = __dsNewShader('rain2');
-var pico_intro_anim;
-var can = true;
-var cutsceneSounds = [];
+
+
+
+
+buildings_y = -40;
+
+rainIntensity = 0;
+
+rainTime = 0;
+rain2 = __dsNewShader('rain2');
+
+can = true;
+cutsceneSounds = [];
 
 function onStartCountdown() {try {
 	if (ClientPrefs.data.lowQuality)
@@ -944,12 +970,12 @@ function onCreatePost() {try {
 	__dsAddBehind(transition2);
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var cutscene = false;
-var cutsceneSong;
-var eventTimer:FlxTimer;
-var weirdTween:FlxTween;
-var weirdTween2:FlxTween;
-var skipTxt:FlxText;
+cutscene = false;
+
+
+
+
+
 
 function playCutscene() {
 	if (ClientPrefs.data.lowQuality)
@@ -1109,9 +1135,9 @@ function endCutscene(skip) {
 	game.startCountdown();
 }
 
-var nene_readytokill:Bool = false;
-var inTunnel:Bool = false;
-var rt2 = 0;
+nene_readytokill = false;
+inTunnel = false;
+rt2 = 0;
 
 function onUpdate(elapsed) {try {
 	building_back.x = FlxMath.lerp(building_back.x, building_back.x - 21, FlxMath.bound(elapsed * 9, 0, 1));
@@ -1170,7 +1196,7 @@ function onUpdatePost(elapsed) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error: " + __dsErr); }}
 
-var ad:Bool = false;
+ad = false;
 
 function reload_sign() {
 	sign.x = 2000;
@@ -1179,7 +1205,7 @@ function reload_sign() {
 	sign.animation.play((ad ? 'ad' : 'sign') + FlxG.random.int(1, 6), true);
 }
 
-var previous_combo:Int;
+
 
 function goodNoteHit(note) {try {
 	previous_combo = combo;
@@ -1198,7 +1224,7 @@ function noteMiss(note) {try {
 	previous_combo = combo;
 } catch(__dsErr:Dynamic) { trace("__ds noteMiss error: " + __dsErr); }}
 
-var middle_cam:Bool = false;
+middle_cam = false;
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1264,7 +1290,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var confirmed:Bool = false;
+confirmed = false;
 
 function onGameOverStart() {try {
 	if(cutsceneSong != null)

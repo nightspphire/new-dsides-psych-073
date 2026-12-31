@@ -724,6 +724,11 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var deathSubtitles = null;
+var path = null;
+var intro = null;
+var shader = null;
+var automatedScreens = null;
 var screen = null;
 var bgPlatforms = null;
 var gfPlatform = null;
@@ -735,7 +740,7 @@ var subtitleTxt = null;
 
 
 
-var deathSubtitles:Map<Int,String> = [
+deathSubtitles = [
 1 => 'LUL'
 2 => 'Get hacked idiot!'
 3 => 'Man, there\'s nothing even good on your computer!'
@@ -748,10 +753,10 @@ var deathSubtitles:Map<Int,String> = [
 10 => 'What a sucker. Oh and your girl is ugly too.'
 ];
 
-final path = 'backgrounds/troubleshootin/subzero/';
-final intro = true;
+path = 'backgrounds/troubleshootin/subzero/';
+intro = true;
 
-var shader = __dsNewShader('sonic_trans');
+shader = __dsNewShader('sonic_trans');
 shader.setFloat('percent', 1);
 __dsCamAddShader(game.camGame, shader);
    
@@ -803,7 +808,7 @@ function onCreate()
     __dsAddBehind(bfPlatform);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var automatedScreens = false;
+automatedScreens = false;
 
 function onCreatePost()
 {try {

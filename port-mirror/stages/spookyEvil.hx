@@ -727,6 +727,21 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var skipIntro = null;
+var black = null;
+var grayscale = null;
+var wave = null;
+var high_effectiveness = null;
+var geeked = null;
+var highamnt = null;
+var high = null;
+var bgCam = null;
+var bambino = null;
+var cutscene = null;
+var cutscene2 = null;
+var f = null;
+var timer = null;
+var gameovervoiceline = null;
 var bgOld = null;
 var bg = null;
 var creatureFeature = null;
@@ -751,26 +766,26 @@ var beatsPerZoom = null;
 
 
 
-var skipIntro:Bool = ClientPrefs.data.lowQuality;
+skipIntro = ClientPrefs.data.lowQuality;
                         
-var black:FlxSprite;
-var grayscale = __dsNewHSL();
+
+grayscale = __dsNewHSL();
 grayscale.saturation = -0.5;
-var wave = __dsNewWiggle();
+wave = __dsNewWiggle();
 wave.waveSpeed = 1.5;
 if (!skipIntro) {
 	wave.waveFrequency = 8;
 	wave.waveAmplitude = 0.06125 * 1.25;
 }
 __dsNoop();
-var high_effectiveness:Float = 0;
-var geeked:Bool = false;
-var highamnt = 0.425;
-var high = __dsNewShader('high');
-var bgCam = FlxCamera;
-var bambino:Character;
-var cutscene;
-var cutscene2;
+high_effectiveness = 0;
+geeked = false;
+highamnt = 0.425;
+high = __dsNewShader('high');
+bgCam = FlxCamera;
+
+
+
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -1448,7 +1463,7 @@ function onSongStart() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var f = 1;
+f = 1;
 
 function onBeatHit() {try {
 	if (skipIntro)
@@ -1469,7 +1484,7 @@ function onBeatHit() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-var timer = 0;
+timer = 0;
 
 function onUpdate(elapsed) {try {
 	if (warningTxt.alpha > 0 && warningTxt != null) {
@@ -1540,7 +1555,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var gameovervoiceline;
+
 
 function deathAnimStart() {
 	__dsTween(FlxG.sound.music, {volume: 0.5}, 0.2);

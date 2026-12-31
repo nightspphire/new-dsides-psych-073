@@ -724,6 +724,16 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var holeMilk = null;
+var windowMilk = null;
+var windowMilk2 = null;
+var milkWall = null;
+var eggDick = null;
+var isMitee = null;
+var painting_x = null;
+var current_painting = null;
+var sunky_spin = null;
+var can = null;
 var bg = null;
 var hole = null;
 var cum = null;
@@ -739,14 +749,14 @@ var isDead = null;
 var volumeMult = null;
 
 
-var holeMilk:FlxSprite;
-var windowMilk:FlxSprite;
-var windowMilk2:FlxSprite;
-var milkWall:FlxSprite;
-var eggDick:FlxSprite;
-var isMitee:Bool = false;
-var painting_x:Int = 1930;
-var current_painting:Int = 0;
+
+
+
+
+
+isMitee = false;
+painting_x = 1930;
+current_painting = 0;
 
 function makeSpr(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -881,7 +891,7 @@ function onCreatePost() {try {
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var sunky_spin:Bool = false;
+sunky_spin = false;
 
 function onUpdate(elapsed) {try {
 	if (sunky_spin)
@@ -1083,7 +1093,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var can = true;
+can = true;
 
 function onGameOver() {
 	if (can) {

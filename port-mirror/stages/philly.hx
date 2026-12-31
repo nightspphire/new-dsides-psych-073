@@ -726,6 +726,21 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgX = null;
+var bgY = null;
+var bg_size = null;
+var bg_string = null;
+var dark = null;
+var high_shader = null;
+var contrast = null;
+var blammed_lights = null;
+var high_timer = null;
+var high_effectiveness = null;
+var car_beat_to_drive_on = null;
+var car_sound = null;
+var canDrive = null;
+var cT = null;
+var gameovervoiceline = null;
 var lights = null;
 var overlay3 = null;
 var cyclops = null;
@@ -742,11 +757,11 @@ var blur = null;
 
 
 
-var bgX:Int = -800;
-var bgY:Int = -500;
-var bg_size:Float = 1.4;
-var bg_string:String = 'backgrounds/week3/week3';
-var dark = PlayState.SONG.song.toLowerCase() == 'blammed';
+bgX = -800;
+bgY = -500;
+bg_size = 1.4;
+bg_string = 'backgrounds/week3/week3';
+dark = PlayState.SONG.song.toLowerCase() == 'blammed';
 
 function makeStageSprite(x, y, name, path) {
 	var sprite = new FlxSprite(x, y);
@@ -887,8 +902,8 @@ function onCreate() {try {
 
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var high_shader = null;
-var contrast = null;
+high_shader = null;
+contrast = null;
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/NoteWarning');
@@ -969,9 +984,9 @@ function onCreatePost() {try {
 
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var blammed_lights:Bool = false;
-var high_timer:Float = 0;
-var high_effectiveness:Float = 0;
+blammed_lights = false;
+high_timer = 0;
+high_effectiveness = 0;
 
 function onUpdate(elapsed) {try {
 	if (ClientPrefs.data.lowQuality)
@@ -1028,9 +1043,9 @@ function endCutscene() {
 
 }
 
-var car_beat_to_drive_on:Int = FlxG.random.int(16, 26);
-var car_sound;
-var canDrive:Bool = true;
+car_beat_to_drive_on = FlxG.random.int(16, 26);
+
+canDrive = true;
 
 function car_drive(local_curBeat) {
 	if (ClientPrefs.data.lowQuality)
@@ -1135,7 +1150,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var cT:FlxTween = null;
+cT = null;
 function blammed_light() {
 	if (overlay3 == null)
 		return;
@@ -1160,7 +1175,7 @@ function blammed_light() {
 	}
 }
 
-var gameovervoiceline;
+
 
 function deathAnimStart() {
 	__dsTween(FlxG.sound.music, {volume: 0.5}, 0.2);

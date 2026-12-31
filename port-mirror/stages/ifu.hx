@@ -724,6 +724,19 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var platform = null;
+var lava = null;
+var lavaShader = null;
+var teleporters = null;
+var circles = null;
+var bg2 = null;
+var doIntro = null;
+var silhouette = null;
+var cutscene = null;
+var fade = null;
+var shakeTime = null;
+var shakeAmount = null;
+var e = null;
 var ifuCore = null;
 var bgIfu = null;
 var pillar1 = null;
@@ -755,20 +768,20 @@ var cameraSpeed = null;
 
 
 
-var platform:FlxSprite;
-var lava:FlxSprite;
 
-var lavaShader = __dsNewShader('heat');
+
+
+lavaShader = __dsNewShader('heat');
 lavaShader.setFloat('force', 0.4);
 
-var teleporters = [];
-var circles = [];
-var bg2 = [];
+teleporters = [];
+circles = [];
+bg2 = [];
 
-final doIntro = true;
+doIntro = true;
 game.skipCountdown = true;
 
-var silhouette = __dsNewShader('silhouette');
+silhouette = __dsNewShader('silhouette');
 
 function onCreate()
 {try {
@@ -1083,7 +1096,7 @@ function onCreate()
 	__dsNoop();
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var cutscene;
+
 
 function onCreatePost()
 {try {
@@ -1545,16 +1558,16 @@ function zoomTwn(zoom:Float, time:Float, ease:FlxEase, complete:Void->Void = nul
 	});
 }
 
-final fade = 0.1;
-var shakeTime:Float = 0;
-var shakeAmount:Float = 0;
+fade = 0.1;
+shakeTime = 0;
+shakeAmount = 0;
 
 function shake(amnt:Float, time:Float) {
 	shakeTime = time;
 	shakeAmount = amnt;
 }
 
-var e = 0;
+e = 0;
 function onUpdate(elapsed)
 {try {
 	e += elapsed;

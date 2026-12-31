@@ -1056,14 +1056,14 @@
  ],
  "scriptWarnings": {
   "stages/manifest.hx": [
-   "line 187: Bopper);"
+   "line 201: Bopper);"
   ],
   "data/try-harder/Misc stuff.hx": [
-   "line 116: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
-   "line 117: DiscordClient.username;"
+   "line 127: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
+   "line 128: DiscordClient.username;"
   ],
   "data/zanta/gameover.hx": [
-   "line 74: openSubState(new GameOverSubstate(char));"
+   "line 77: openSubState(new GameOverSubstate(char));"
   ]
  },
  "overrides": [
@@ -1161,7 +1161,7 @@
  ],
  "missingAssets": [],
  "buildFiles": 2013,
- "zipBytes": 1262879730,
+ "zipBytes": 1262864614,
  "counts": {
   "songs": 44,
   "weeks": 23,

@@ -724,6 +724,15 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var deathSubtitles = null;
+var path = null;
+var intro = null;
+var chance = null;
+var popupSpam = null;
+var spamPopups = null;
+var notSpamPopups = null;
+var shader = null;
+var poopFartShit = null;
 var screen = null;
 var bgPlatforms = null;
 var gfPlatform = null;
@@ -736,7 +745,7 @@ var subtitleTxt = null;
 
 
 
-var deathSubtitles:Map<Int,String> = [
+deathSubtitles = [
 1 => 'LUL'
 2 => 'Get hacked idiot!'
 3 => 'Man, there\'s nothing even good on your computer!'
@@ -749,19 +758,19 @@ var deathSubtitles:Map<Int,String> = [
 10 => 'What a sucker. Oh and your girl is ugly too.'
 ];
 
-final path = 'backgrounds/troubleshootin/firewall/';
-final intro = true;
+path = 'backgrounds/troubleshootin/firewall/';
+intro = true;
 
-var chance:Float = 0;
-var popupSpam:Bool = false;
+chance = 0;
+popupSpam = false;
 
-var spamPopups = [];
-var notSpamPopups = [];
-var shader = __dsNewShader('sonic_trans');
+spamPopups = [];
+notSpamPopups = [];
+shader = __dsNewShader('sonic_trans');
 shader.setFloat('percent', 1);
 __dsCamAddShader(game.camGame, shader);
 
-var poopFartShit:Bool = true;
+poopFartShit = true;
 
 
 function onCreate()

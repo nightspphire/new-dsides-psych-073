@@ -724,11 +724,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var frameloop = null;
+var framebool = null;
+var yeah = null;
 var hand = null;
 
-var frameloop: Float = 0;
-var framebool: Bool = false;
-var yeah:Float;
+frameloop = 0;
+framebool = false;
+
 
 function onCreate(){try {
     hand = new FlxSprite(0, 0);

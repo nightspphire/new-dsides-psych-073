@@ -724,6 +724,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg_string = null;
+var bgX = null;
+var bgY = null;
+var poop = null;
+var isRed = null;
+var gTween = null;
+var bTween = null;
+var aTween = null;
 var errSky = null;
 var bg_fog = null;
 var dark_overlay = null;
@@ -733,9 +741,9 @@ var redB = null;
 var countdownDelay = null;
 
 
-var bg_string:String = 'backgrounds/tricky/';
-var bgX:Int = -300;
-var bgY:Int = -620;
+bg_string = 'backgrounds/tricky/';
+bgX = -300;
+bgY = -620;
 
 function onCreate() {try {
 	var sky:FlxSprite = new FlxSprite(bgX - 100, bgY + 500);
@@ -881,7 +889,7 @@ function onSongStart() {try {
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var poop = 0.01;
+poop = 0.01;
 function onUpdate(elapsed) {try {
 	bg_fog.x = FlxMath.lerp(bg_fog.x, bg_fog.x - 21, FlxMath.bound(elapsed * 9, 0, 1));
 
@@ -900,10 +908,10 @@ function onUpdate(elapsed) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-var isRed = false;
-var gTween;
-var bTween;
-var aTween;
+isRed = false;
+
+
+
 
 function opponentNoteHit(note) {try {
 	if(ClientPrefs.data.lowQuality) return;

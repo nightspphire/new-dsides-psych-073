@@ -726,6 +726,18 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgFuck = null;
+var pix = null;
+var intAngle = null;
+var isPink = null;
+var vig = null;
+var isBumpVig = null;
+var poo2 = null;
+var bfShader = null;
+var gfShader = null;
+var duskShader = null;
+var bgShader = null;
+var shaders = null;
 var purple2 = null;
 var uber = null;
 var black = null;
@@ -738,12 +750,12 @@ var mosaic = null;
 
 
 
-var bgFuck = [];
-var pix:Float = 0;
-var intAngle:Float = 0;
-var isPink:Bool = false;
-var vig:FlxSprite;
-var isBumpVig:Bool = false;
+bgFuck = [];
+pix = 0;
+intAngle = 0;
+isPink = false;
+
+isBumpVig = false;
 
 function onCreate() {try {
 	var sky = __dsLoadFromSheet(new FlxSprite(-520, -400), 'backgrounds/dusk/dusk', 'skysky');
@@ -808,7 +820,7 @@ function onCreate() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var poo2 = -1;
+poo2 = -1;
 
 function onBeatHit() {try {
 	if (curBeat % 2 == 0)
@@ -835,11 +847,11 @@ function onBeatHit() {try {
 
 game.skipCountdown = true;
 countdownDelay = 0.8;
-var bfShader = __dsNewShader('color-replace');
-var gfShader = __dsNewShader('color-replace');
-var duskShader = __dsNewShader('color-replace');
-var bgShader = __dsNewShader('color-replace');
-var shaders = [bfShader, gfShader, duskShader, bgShader];
+bfShader = __dsNewShader('color-replace');
+gfShader = __dsNewShader('color-replace');
+duskShader = __dsNewShader('color-replace');
+bgShader = __dsNewShader('color-replace');
+shaders = [bfShader, gfShader, duskShader, bgShader];
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Dusk');

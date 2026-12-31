@@ -724,6 +724,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var gfNote = null;
+var hue = null;
+var high = null;
+var rainbow = null;
+var high_effectiveness = null;
+var anims = null;
+var fuck = null;
+var e = null;
 var glow = null;
 var speakers = null;
 var speaker1 = null;
@@ -739,11 +747,11 @@ var crowdChart = null;
 
 
 
-var gfNote;
-var hue = null;
-var high = null;
-var rainbow = false;
-var high_effectiveness:Float = 0;
+
+hue = null;
+high = null;
+rainbow = false;
+high_effectiveness = 0;
 
                 
                 
@@ -794,7 +802,7 @@ function doNoteShit(data) {
 	});
 }
 
-var anims:Array<Anim> = [];
+anims = [];
 
 function onCreatePost() {try {
 	__dsField(1).owner = game.gf;
@@ -955,8 +963,8 @@ function onCreatePost() {try {
 	game.iconP2.changeIcon(game.gf.healthIcon);
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var fuck = 0;
-var e = 0;
+fuck = 0;
+e = 0;
 
 function onUpdate(elapsed) {try {
 	game.gf.alpha = 1;

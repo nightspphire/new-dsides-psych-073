@@ -725,6 +725,20 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var str = null;
+var cutscene = null;
+var can = null;
+var scene = null;
+var sounds = null;
+var isFlashing = null;
+var isDark = null;
+var isRapping = null;
+var bouncing = null;
+var colors = null;
+var colorInd = null;
+var dir = null;
+var add = null;
+var t = null;
 var family = null;
 var mario = null;
 var black = null;
@@ -739,8 +753,8 @@ var skipTxt = null;
 
 
 
-var str = 'backgrounds/spag/';
-var cutscene = PlayState.isStoryMode;
+str = 'backgrounds/spag/';
+cutscene = PlayState.isStoryMode;
 
 function onCreate() {try {
 	var bg = new FlxSprite(-900, -300).loadGraphic(Paths.image(str + 'bg'));
@@ -890,9 +904,9 @@ function end2() {
 	__dsWait(5, __dsEndSongCb);
 }
 
-var can = false;
-var scene;
-var sounds = [];
+can = false;
+
+sounds = [];
 
 function onStartCountdown() {try {
 	if (!can && cutscene) {
@@ -998,10 +1012,10 @@ function intro() {
 	}
 }
 
-var isFlashing = false;
-var isDark = false;
-var isRapping = false;
-var bouncing = false;
+isFlashing = false;
+isDark = false;
+isRapping = false;
+bouncing = false;
 
 function onEvent(name, v1, v2) {try {
 	switch (name) {
@@ -1102,10 +1116,10 @@ function onEvent(name, v1, v2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var colors = [0xFFC24B99, 0xFF00FFFF, 0xFF12FA05, 0xFFF9393F];
-var colorInd = -1;
-var dir = 1;
-var add = 0;
+colors = [0xFFC24B99, 0xFF00FFFF, 0xFF12FA05, 0xFFF9393F];
+colorInd = -1;
+dir = 1;
+add = 0;
 
 function onBeatHit() {try {
 	if (isFlashing) {
@@ -1118,7 +1132,7 @@ function onBeatHit() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-var t = 0;
+t = 0;
 
 function onUpdate(elapsed) {try {
 	flash.alpha = FlxMath.lerp(flash.alpha, 0, FlxMath.bound(0, 1, elapsed * 2));

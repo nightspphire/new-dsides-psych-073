@@ -724,16 +724,25 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var hasNormal = null;
+var hasFC = null;
+var song = null;
+var normalAC = null;
+var FCAC = null;
+var curSong = null;
+var list = null;
+var accCheck = null;
+var done = null;
 
 
-var hasNormal:Bool = false;
-var hasFC:Bool = false;
+hasNormal = false;
+hasFC = false;
 
-var song = "soretro";
-final normalAC = "Dude.. hes so..";
-final FCAC = "Total Annihilation";
+song = "soretro";
+normalAC = "Dude.. hes so..";
+FCAC = "Total Annihilation";
 
-final curSong = __dsSanitize(PlayState.SONG.song);
+curSong = __dsSanitize(PlayState.SONG.song);
 
 function onCreate()
 {try {
@@ -741,9 +750,9 @@ function onCreate()
     hasFC = __dsPluginCall('AchievementManager', 'get', [FCAC]);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var list = [];
-var accCheck = false;
-var done = false;
+list = [];
+accCheck = false;
+done = false;
 function onEndSong()
 {try {
     if (!done)

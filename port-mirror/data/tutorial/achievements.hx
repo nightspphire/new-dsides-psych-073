@@ -724,10 +724,15 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var hasNormal = null;
+var hasFC = null;
+var list = null;
+var accCheck = null;
+var done = null;
 
 
-var hasNormal:Bool = false;
-var hasFC:Bool = false;
+hasNormal = false;
+hasFC = false;
 
 function onCreate()
 {try {
@@ -735,9 +740,9 @@ function onCreate()
                                                                                                             
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var list = [];
-var accCheck = false;
-var done = false;
+list = [];
+accCheck = false;
+done = false;
 function onEndSong()
 {try {
     if(!done)

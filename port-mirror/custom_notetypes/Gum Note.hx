@@ -724,10 +724,12 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var accCheck = null;
+var gumCount = null;
 var gumGrp = null;
 
 
-final accCheck = !__dsPluginCall('AchievementManager', 'get', ["Stimulate your Senses"]);
+accCheck = !__dsPluginCall('AchievementManager', 'get', ["Stimulate your Senses"]);
 
 function onCreate() {try {
 	gumGrp = __dsNewGroup();
@@ -757,7 +759,7 @@ function postSpawnNote(note)
 	note.rgbEnabled = false;
 }
 
-var gumCount = 0;
+gumCount = 0;
 
 function onUpdate(elapsed) {try {
 	if (gumCount >= 3)

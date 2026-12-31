@@ -724,11 +724,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var intro = null;
+var what = null;
 var red = null;
 var overlay = null;
 
 
-final intro = true;
+intro = true;
 
 function onCreate()
 {try {
@@ -999,7 +1001,7 @@ function onSongStart()
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var what = 1;
+what = 1;
 function flash()
 {
 	what *= -1;

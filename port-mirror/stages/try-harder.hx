@@ -726,6 +726,38 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var evilness = null;
+var blackFG = null;
+var totalElapsed = null;
+var colorcorrection = null;
+var introcc = null;
+var fogshader = null;
+var cloud_shader = null;
+var cooleffect = null;
+var fogtuah = null;
+var melt = null;
+var snow = null;
+var intro = null;
+var intro_camera = null;
+var pov = null;
+var snowStorm = null;
+var bg = null;
+var ice = null;
+var fog = null;
+var snow3 = null;
+var ground = null;
+var snow2 = null;
+var snow1 = null;
+var fgIce = null;
+var orgh = null;
+var fog1 = null;
+var fog2 = null;
+var bust = null;
+var snowAtlas = null;
+var current_focus = null;
+var cam_time = null;
+var newZoom = null;
+var hueval = null;
 var p1 = null;
 var bg2 = null;
 var iceback = null;
@@ -739,44 +771,44 @@ var mighty_gameover = null;
 
 
 
-var evilness:FlxSprite;
-var blackFG:FlxSprite;
 
-var totalElapsed:Float = 0;
-var colorcorrection = __dsNewShader('colorcorrection');
-var introcc = __dsNewShader('colorcorrection');
 
-var fogshader = __dsNewShader('fog epic');
-var cloud_shader = __dsNewShader('cloud');
-var cooleffect:FlxSprite;
-var fogtuah:FlxSprite;
-var melt = __dsNewShader('melt');
 
-var snow = __dsNewShader('snowfall');
+totalElapsed = 0;
+colorcorrection = __dsNewShader('colorcorrection');
+introcc = __dsNewShader('colorcorrection');
+
+fogshader = __dsNewShader('fog epic');
+cloud_shader = __dsNewShader('cloud');
+
+
+melt = __dsNewShader('melt');
+
+snow = __dsNewShader('snowfall');
 
                           
-var intro = true;
-var intro_camera:Bool = false;
-var pov = false;
+intro = true;
+intro_camera = false;
+pov = false;
 
-var snowStorm:Float = 0;
+snowStorm = 0;
 
-var bg;
-var ice;
-var fog;
-var snow3;
-var ground;
-var snow2;
-var evilness;
-var snow1;
-var fgIce;
-var blackFG;
-var orgh;
-var fog1;
-var fog2;
 
-var bust;
-var snowAtlas;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 function makeSpr(x, y, name, folder) {
 	var sprite = new FlxSprite(x, y);
@@ -1029,9 +1061,9 @@ function onCreatePost() {try {
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var current_focus:String = '';
-var cam_time:Float = 3;
-var newZoom:Float = 0;
+current_focus = '';
+cam_time = 3;
+newZoom = 0;
 
 function onSectionHit() {try {
 	var play = PlayState.SONG.notes[curSection].mustHitSection;
@@ -1056,7 +1088,7 @@ function onMoveCamera(focus) {
 	}
 }
 
-var hueval:Float = 0;
+hueval = 0;
 
 function onUpdate(elapsed) {try {
 	if (!ClientPrefs.data.shaders || ClientPrefs.data.lowQuality)

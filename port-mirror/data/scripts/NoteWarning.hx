@@ -725,15 +725,22 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var noteWarning = null;
+var warning = null;
+var decoyNote = null;
+var char = null;
+var note = null;
+var sSize = null;
+var delay = null;
 
 
-var noteWarning;
-var warning;
-var decoyNote;
-var char = 'pico';
-var note = 'bullet/NOTE_assets';
-var sSize = Conductor.stepCrotchet / 1000;
-var delay = 1;
+
+
+
+char = 'pico';
+note = 'bullet/NOTE_assets';
+sSize = Conductor.stepCrotchet / 1000;
+delay = 1;
 
 function onCreatePost() {try {
 	if(!true)

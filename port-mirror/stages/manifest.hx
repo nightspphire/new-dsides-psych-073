@@ -726,6 +726,20 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgFuck = null;
+var bg1 = null;
+var bg2 = null;
+var black = null;
+var intro = null;
+var sat = null;
+var sat2 = null;
+var sat3 = null;
+var sat2Bg = null;
+var goldShader = null;
+var directions = null;
+var spitGrp = null;
+var positions = null;
+var twns = null;
 var sky = null;
 var sun = null;
 var tower1 = null;
@@ -743,17 +757,17 @@ var fuck = null;
 
 
 
-var bgFuck = [];
-var bg1 = [];
-var bg2 = [];
-var black;
-var intro = true;
+bgFuck = [];
+bg1 = [];
+bg2 = [];
 
-var sat = null;
-var sat2 = null;
-var sat3 = null;
-var sat2Bg = null;
-var goldShader = null;
+intro = true;
+
+sat = null;
+sat2 = null;
+sat3 = null;
+sat2Bg = null;
+goldShader = null;
 
 function setupShaders()
 {
@@ -793,8 +807,8 @@ function setupShaders()
 	goldShader.setFloat('uAlpha', 0.0);
 }
 
-final directions = ['left', 'down', 'up', 'right'];
-var spitGrp = __dsNewTypedGroup();
+directions = ['left', 'down', 'up', 'right'];
+spitGrp = __dsNewTypedGroup();
 
 function onCreate() {try {
 	if(ClientPrefs.data.shaders)
@@ -902,7 +916,7 @@ function setupSpit(spit) {
 	});
 }
 
-final positions = [[-750, 130], [-140, 290], [-290, 100], [85, 190]];
+positions = [[-750, 130], [-140, 290], [-290, 100], [85, 190]];
 
 function opponentNoteHit(note) {try {
 	if (note.isSustainNote || game.dad.curCharacter != 'mani2')
@@ -1115,7 +1129,7 @@ function onCreatePost() {try {
 	                                    
 	                                                                                  
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
-var twns = [];
+twns = [];
 
 function onEvent(name, v1, v2) {try {
 	switch (name) {

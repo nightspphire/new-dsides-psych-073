@@ -726,6 +726,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var maxMem = null;
+var fps = null;
+var fps2 = null;
+var mem1 = null;
+var mem2 = null;
+var grp = null;
+var fakeshit = null;
 var watermark = null;
 var i = null;
 
@@ -734,12 +741,12 @@ var i = null;
 
 
 
-var maxMem = 0;
-var fps:FlxText;
-var fps2:FlxText;
-var mem1:FlxText;
-var mem2:FlxText;
-var grp = [];
+maxMem = 0;
+
+
+
+
+grp = [];
 
 function onCreate() {try {
 	fps = cnTxt(9, 8, '60', 19);
@@ -769,7 +776,7 @@ function fuckyou() {
 	return FlxG.random.float(100000, 1000000);
 }
 
-var fakeshit = 0;
+fakeshit = 0;
 
 function onUpdate(e) {try {
 	DebugDisplay.instance.visible = DebugDisplay.instance.canUpdate = false;

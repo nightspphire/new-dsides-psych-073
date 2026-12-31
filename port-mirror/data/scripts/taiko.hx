@@ -725,13 +725,17 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var SweatedNotes = null;
+var can = null;
+var lastPress = null;
+var SLAM_WINDOW = null;
 var skipArrowStartTween = null;
 
 
 
 
 
-var SweatedNotes = __dsNewTypedGroup();
+SweatedNotes = __dsNewTypedGroup();
 
 function onCreate(){try {
     skipArrowStartTween = true;
@@ -838,7 +842,7 @@ function getDupe(noteData:Int):Int {
         
     
 
-var can = true;
+can = true;
 function onInputRelease(input)
 {
     if (can)
@@ -912,9 +916,9 @@ function goodNoteHit(note){try {
     }
 } catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error: " + __dsErr); }}
 
-var can = true;
-var lastPress = [-9999.0, -9999.0, -9999.0, -9999.0];
-var SLAM_WINDOW = 50;      
+can = true;
+lastPress = [-9999.0, -9999.0, -9999.0, -9999.0];
+SLAM_WINDOW = 50;
 
 function onInputPress(input)
 {

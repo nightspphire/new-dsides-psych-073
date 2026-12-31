@@ -727,6 +727,17 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var iconY = null;
+var textevil = null;
+var screen = null;
+var displacementx = null;
+var displacementy = null;
+var displacementcam = null;
+var snowStorm = null;
+var totalElapsed = null;
+var colorcorrection = null;
+var hasFrostbite = null;
+var count = null;
 var bg = null;
 var transition = null;
 var snowOverlay = null;
@@ -738,17 +749,17 @@ var addepic = null;
 
 
 
-var iconY:Float = 0;
-var textevil = __dsNewText();
-var screen:Array<FlxSprite> = [];
-var displacementx:Float;
-var displacementy:Float;
-var displacementcam:Float;
-var snowStorm:Float = 0;
-var totalElapsed:Float = 0;
-var colorcorrection = __dsNewShader('colorcorrection');
+iconY = 0;
+textevil = __dsNewText();
+screen = [];
 
-var hasFrostbite:Bool = false;
+
+
+snowStorm = 0;
+totalElapsed = 0;
+colorcorrection = __dsNewShader('colorcorrection');
+
+hasFrostbite = false;
 
 function onCreate() {try {
     hasFrostbite = __dsPluginCall('AchievementManager', 'get', ['Frostbite']);
@@ -914,7 +925,7 @@ function onStepHit() {try {
 	iconY = FlxG.random.float(-2, 2);
 } catch(__dsErr:Dynamic) { trace("__ds onStepHit error: " + __dsErr); }}
 
-var count = 0;
+count = 0;
 function goodNoteHit(note)
 {try {
 	if(note.noteType != 'Ice Note')

@@ -725,6 +725,16 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var chud_shader = null;
+var cloud_shader = null;
+var glitch = null;
+var illegaleffect = null;
+var hudGlitch = null;
+var stageshit = null;
+var totalElapsed = null;
+var fakebg = null;
+var realbg = null;
+var can = null;
 var bg1 = null;
 var bg2 = null;
 var meat1 = null;
@@ -756,15 +766,15 @@ var volumeMult = null;
 
 
 
-var chud_shader = __dsNewShader('colorcorrection');
-var cloud_shader = __dsNewShader('cloud');
-var glitch = __dsNewShader('glitch');
-var illegaleffect = __dsNewShader('illegal');
-var hudGlitch = __dsNewShader('glitch');
-var stageshit:Int = 0;
-var totalElapsed:Float = 0;
-var fakebg:Array<FlxSprite> = [];
-var realbg:Array<FlxSprite> = [];
+chud_shader = __dsNewShader('colorcorrection');
+cloud_shader = __dsNewShader('cloud');
+glitch = __dsNewShader('glitch');
+illegaleffect = __dsNewShader('illegal');
+hudGlitch = __dsNewShader('glitch');
+stageshit = 0;
+totalElapsed = 0;
+fakebg = [];
+realbg = [];
 
 function onCreate() {try {
 	          
@@ -1154,7 +1164,7 @@ function onDestroy() {try {
 	FlxG.game.setFilters([]);
 } catch(__dsErr:Dynamic) { trace("__ds onDestroy error: " + __dsErr); }}
 
-var can = true;
+can = true;
 
 function onGameOver() {
 	if (can) {

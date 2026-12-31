@@ -724,6 +724,12 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var colorcorrection = null;
+var mesmer = null;
+var purpleHUD = null;
+var can = null;
+var fuck = null;
+var totalElapsed = null;
 var bg = null;
 var mountains = null;
 var fence = null;
@@ -736,8 +742,8 @@ var volumeMult = null;
 
 
 
-var colorcorrection = __dsNewShader('colorcorrection');
-var mesmer = __dsNewShader('mesmerize');
+colorcorrection = __dsNewShader('colorcorrection');
+mesmer = __dsNewShader('mesmerize');
 
 mesmer.setFloat('u_alpha', 0);
 function makeSpr(x, y, anim) {
@@ -749,7 +755,7 @@ function makeSpr(x, y, anim) {
 	return spr;
 }
 
-var purpleHUD = null;
+purpleHUD = null;
 
 function onCreate() {try {
 	bg = makeSpr(-600, -500, 'zardysky');
@@ -942,8 +948,8 @@ function goodNoteHit(note) {try {
 	game.reloadHealthBarColors();
 } catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error: " + __dsErr); }}
 
-var can = true;
-var fuck = false;
+can = true;
+fuck = false;
 
 function onGameOver() {
 	if (can) {
@@ -963,7 +969,7 @@ function onGameOver() {
 	return Function_Stop;
 }
 
-var totalElapsed = 0;
+totalElapsed = 0;
 
 function onUpdate(elapsed) {try {
 	if (ClientPrefs.data.shaders) {

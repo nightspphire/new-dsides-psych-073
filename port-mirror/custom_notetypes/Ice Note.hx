@@ -724,22 +724,37 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
-
-
-var snowgrave;
-var iceReceptors:Array<FlxSprite> = [];
-var frozenCounter = 0;
+var snowgrave = null;
+var iceReceptors = null;
+var frozenCounter = null;
 var controls = null;
-var iceshake:Int = 0;
-var randomx:Int = 0;
-var boyx:Int = 0;
-var chunkY:Int = 0;
-var keycooldown:Int = 0;
-var icechunks;
-var floor:FlxSprite;
-var black;
-var leftReceptor;
-var rightReceptor;
+var iceshake = null;
+var randomx = null;
+var boyx = null;
+var chunkY = null;
+var keycooldown = null;
+var icechunks = null;
+var floor = null;
+var black = null;
+var leftReceptor = null;
+var rightReceptor = null;
+var isFrozen = null;
+
+
+
+iceReceptors = [];
+frozenCounter = 0;
+controls = null;
+iceshake = 0;
+randomx = 0;
+boyx = 0;
+chunkY = 0;
+keycooldown = 0;
+
+
+
+
+
 
 function onCreatePost() {try {
 	floor = new FlxSprite(-2000, (game.boyfriend.y + game.boyfriend.height) + 15).makeGraphic(5000, 500, FlxColor.RED);
@@ -806,7 +821,7 @@ function postSpawnNote(note) {
 	note.rgbEnabled = false;
 }
 
-var isFrozen = false;
+isFrozen = false;
 
 function goodNoteHit(note) {try {
 	if (note.noteType == 'Ice Note' && !isFrozen) {

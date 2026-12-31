@@ -724,6 +724,9 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var canInput = null;
+var can = null;
+var controls = null;
 var banner = null;
 var logo = null;
 var buffer = null;
@@ -734,7 +737,7 @@ var paused = null;
 
 
 
-var canInput = false;
+canInput = false;
 
 function onCreate() {try {
 	banner = new FlxSprite().loadGraphic(Paths.image("backgrounds/zanta/thumb"));
@@ -776,7 +779,7 @@ function onCreate() {try {
 	buffer.pause();
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var can = true;
+can = true;
 
 function onGameOver() {
 	if (can) {
@@ -822,7 +825,7 @@ function onGameOverStart() {try {
 function onGameOverConfirm()
 	return Function_Stop;
 
-var controls = null;
+controls = null;
 
 function onUpdate(e) {try {try {
 	if (canInput) {

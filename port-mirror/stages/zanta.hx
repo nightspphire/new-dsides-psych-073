@@ -724,6 +724,15 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var doIntro = null;
+var matt = null;
+var tom = null;
+var santa = null;
+var boppers = null;
+var suffixes = null;
+var intro = null;
+var cage = null;
+var screens = null;
 var gunshot = null;
 var rocks = null;
 var black = null;
@@ -731,19 +740,19 @@ var black = null;
 
 
 
-final doIntro = true;
-var matt:Character;
-var tom:Character;
-var santa:Character;
-var boppers = [];
-var suffixes = __dsNewStringMap();
+doIntro = true;
+
+
+
+boppers = [];
+suffixes = __dsNewStringMap();
 suffixes.set('tom', '-eyes');
 suffixes.set('matt', '');
 suffixes.set('edd', '');
-var intro;
-var cage;
 
-var screens = [];
+
+
+screens = [];
 function makeScreen(anim:String)
 {
 	var screen = new FlxSprite();

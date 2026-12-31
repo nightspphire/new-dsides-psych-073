@@ -724,6 +724,7 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var anims = null;
 var crowdChart = null;
 
 
@@ -733,7 +734,7 @@ var crowdChart = null;
                 
  
 
-var anims:Array<Anim> = [];
+anims = [];
 
 function onCreatePost() {try {
 	crowdChart = Chart.fromPath(Paths.json('spaghetti/data/extra'));

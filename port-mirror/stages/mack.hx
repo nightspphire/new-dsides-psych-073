@@ -724,6 +724,8 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var can = null;
+var fuck = null;
 var bgWindowColor = null;
 var bgWindowNormal = null;
 var bgWindowBroken = null;
@@ -840,8 +842,8 @@ function onSpawnSustainSplash(splash) {
 	splash.animOffsets.set('end' + splash.data, [0, 0]);
 }
 
-var can = true;
-var fuck = false;
+can = true;
+fuck = false;
 
 function onGameOver() {
 	if (can) {

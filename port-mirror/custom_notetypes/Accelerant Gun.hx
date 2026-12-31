@@ -725,11 +725,17 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var sSize = null;
+var accCheck = null;
+var game = null;
+var missCounter = null;
+var dodge_notes = null;
+var poop = null;
 
 
 
-var sSize = Conductor.stepCrotchet / 1000;
-final accCheck = !__dsPluginCall('AchievementManager', 'get', ["Swiss Cheese"]);
+sSize = Conductor.stepCrotchet / 1000;
+accCheck = !__dsPluginCall('AchievementManager', 'get', ["Swiss Cheese"]);
 
 function setupNote(note) {
 	if (true) {
@@ -744,8 +750,8 @@ function postSpawnNote(note) {
 	note.rgbEnabled = false;
 }
 
-var game = PlayState.instance;
-var missCounter:Int = 0;
+game = PlayState.instance;
+missCounter = 0;
 function noteMiss(note) {try {
 	if (note.noteType == 'Accelerant Gun' && true)
 	{
@@ -765,7 +771,7 @@ function noteMiss(note) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds noteMiss error: " + __dsErr); }}
 
-var dodge_notes:Array<String> = ['sing_dodgeLEFT', 'sing_dodgeDOWN', 'sing_dodgeUP', 'sing_dodgeRIGHT'];
+dodge_notes = ['sing_dodgeLEFT', 'sing_dodgeDOWN', 'sing_dodgeUP', 'sing_dodgeRIGHT'];
 
 function goodNoteHit(note) {try {
 	if (note.noteType == 'Accelerant Gun') {
@@ -787,7 +793,7 @@ function opponentNoteHit(note) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error: " + __dsErr); }}
 
-var poop = 1;
+poop = 1;
 
 function shoot() {
 	__dsCancelTween(game.camGame, ['scrollAngle']);

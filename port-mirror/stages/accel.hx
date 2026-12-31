@@ -724,6 +724,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var lights = null;
+var screens = null;
+var pulse = null;
+var totalElapsed = null;
+var extraBopping = null;
+var canMoveLeft = null;
+var canMoveRight = null;
+var colors = null;
 var speaker = null;
 var girl = null;
 var sanford = null;
@@ -751,11 +759,11 @@ var fadeActive = null;
 
 
 
-var lights = [];
-var screens = [];
-var pulse:Float = 0;
-var totalElapsed:Float = 0;
-var extraBopping = false;
+lights = [];
+screens = [];
+pulse = 0;
+totalElapsed = 0;
+extraBopping = false;
 
 function onCreate() {try {
 	var bg = new FlxSprite(-1050, -400).loadGraphic(Paths.image('backgrounds/accel/bg'));
@@ -982,8 +990,8 @@ function onCreate() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var canMoveLeft = true;
-var canMoveRight = true;
+canMoveLeft = true;
+canMoveRight = true;
 
 function triggerFGGrunt(dir:String) {
 	var grunt = dir == 'left' ? fgGrunt : fgGrunt2;
@@ -1095,7 +1103,7 @@ function onEvent(name, v1, v2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var colors = [FlxColor.RED, FlxColor.GREEN, FlxColor.BLUE, FlxColor.PURPLE, FlxColor.ORANGE];
+colors = [FlxColor.RED, FlxColor.GREEN, FlxColor.BLUE, FlxColor.PURPLE, FlxColor.ORANGE];
 
 function onSectionHit() {try {
 	if (ClientPrefs.data.lowQuality)

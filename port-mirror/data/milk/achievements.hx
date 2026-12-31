@@ -724,18 +724,22 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var hasGum = null;
+var hasDick = null;
+var count = null;
+var dick = null;
 
 
-var hasGum:Bool = false;
-var hasDick:Bool = false;
+hasGum = false;
+hasDick = false;
 
 function onCreate() {try {
 	hasGum = __dsPluginCall('AchievementManager', 'get', ['Stimulate your Senses']);
 	hasDick = __dsPluginCall('AchievementManager', 'get', ['Eat a dick.']);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var count = 0;
-var dick = 0;
+count = 0;
+dick = 0;
 
 function goodNoteHit(note) {try {
 	if (note.noteType != 'Gum Note')

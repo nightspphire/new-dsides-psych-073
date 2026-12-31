@@ -724,6 +724,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var shitcumfartbg = null;
+var anims = null;
+var zooming = null;
+var p2 = null;
+var ohmygodstop = null;
+var singAnimations = null;
+var can = null;
 var sky = null;
 var stones = null;
 var cum = null;
@@ -739,7 +746,7 @@ var death = null;
 var volumeMult = null;
 
 
-var shitcumfartbg:FlxSprite;
+
 
                 
                 
@@ -747,10 +754,10 @@ var shitcumfartbg:FlxSprite;
                 
  
 
-var anims:Array<Anim> = [];
-var zooming = false;
-var p2 = [];
-var ohmygodstop = true;
+anims = [];
+zooming = false;
+p2 = [];
+ohmygodstop = true;
 
 function makeSpr(x, y, anim) {
 	var spr = __dsSetFrames(new FlxSprite(x, y), Paths.getSparrowAtlas('backgrounds/and'));
@@ -940,7 +947,7 @@ function onBeatHit() {try {
 		__dsDance(skrinkly);
 } catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-var singAnimations:Array<String> = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
+singAnimations = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
 
 function onUpdate(elapsed) {try {
 	if (ClientPrefs.data.lowQuality)
@@ -970,7 +977,7 @@ function onMoveCamera(focus) {
 	}
 }
 
-var can = true;
+can = true;
 
 function onGameOver() {
 	if (can) {

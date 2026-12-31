@@ -726,6 +726,43 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg_pos = null;
+var bg_string = null;
+var eb1 = null;
+var eb2 = null;
+var lcd = null;
+var heat = null;
+var distort = null;
+var screenshader = null;
+var glitch = null;
+var chroma = null;
+var angel = null;
+var bgScreenshader = null;
+var didy = null;
+var dies = null;
+var FULLSHADERS = null;
+var popupcounter = null;
+var bgCam = null;
+var diddyPoses = null;
+var computer = null;
+var atem = null;
+var effectdidy = null;
+var hudCameraThing = null;
+var glitchvalue = null;
+var glitchvalue2 = null;
+var yeah = null;
+var epic = null;
+var camrotation = null;
+var bgpoop = null;
+var housepoop = null;
+var eyespoop = null;
+var isEnding = null;
+var glitch_ending = null;
+var sonicColor = null;
+var amyColor = null;
+var cols = null;
+var counter = null;
+var e = null;
 var bgCam2 = null;
 var bgCam3 = null;
 var bgCam4 = null;
@@ -780,23 +817,23 @@ var defaultHudZoom = null;
 
 
 
-var bg_pos:Array<Float> = [-630, -270];
-var bg_string:String = "backgrounds/week1";
+bg_pos = [-630, -270];
+bg_string = "backgrounds/week1";
 
-var eb1 = null;
-var eb2 = null;
-var lcd = null;
-var heat = null;
-var distort = null;
-var screenshader = null;
-var glitch = null;
-var chroma = null;
-var angel = null;
-var bgScreenshader = null;
-var didy = null;
-var dies = null;
+eb1 = null;
+eb2 = null;
+lcd = null;
+heat = null;
+distort = null;
+screenshader = null;
+glitch = null;
+chroma = null;
+angel = null;
+bgScreenshader = null;
+didy = null;
+dies = null;
 
-final FULLSHADERS = !ClientPrefs.data.lowQuality && ClientPrefs.data.shaders;
+FULLSHADERS = !ClientPrefs.data.lowQuality && ClientPrefs.data.shaders;
 
 
 function setupShaders()
@@ -836,25 +873,25 @@ function setupShaders()
 	}
 }
 
-var popupcounter: Float = 1;
+popupcounter = 1;
 
-var bgCam = FlxCamera;
-var diddyPoses = FlxString = "-ALT";
-var computer = FlxSprite;
-var atem = FlxSprite;
-var effectdidy:Float = 0;
-var hudCameraThing:Float = 0.85;
-var glitchvalue:Float;
-var glitchvalue2:Float;
-var yeah:Float;
-var epic:Bool = false;
-var camrotation:Bool = true;
-var bgpoop:Array<FlxSprite> = [];
-var housepoop:Array<FlxSprite> = [];
-var eyespoop:Array<FlxSprite> = [];
+bgCam = FlxCamera;
+diddyPoses = FlxString = "-ALT";
+computer = FlxSprite;
+atem = FlxSprite;
+effectdidy = 0;
+hudCameraThing = 0.85;
 
-var isEnding: Bool = false;
-var glitch_ending: Float = 0.1;
+
+
+epic = false;
+camrotation = true;
+bgpoop = [];
+housepoop = [];
+eyespoop = [];
+
+isEnding = false;
+glitch_ending = 0.1;
 
 function onCreate()
 {try {
@@ -1367,10 +1404,10 @@ function onCreatePost()
 	overlayCam.zoom = 0.8;
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-final sonicColor = [137 / 255, 0, 137 / 255];
-final amyColor = [55 / 255, 89 / 255, 150 / 255];
-var cols = [sonicColor, amyColor];
-var counter = 1;
+sonicColor = [137 / 255, 0, 137 / 255];
+amyColor = [55 / 255, 89 / 255, 150 / 255];
+cols = [sonicColor, amyColor];
+counter = 1;
 
 function swapColors()
 {
@@ -1726,7 +1763,7 @@ function onEvent(eventName, value1, value2)
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var e = 0;
+e = 0;
 
 function onUpdate(elapsed)
 {try {

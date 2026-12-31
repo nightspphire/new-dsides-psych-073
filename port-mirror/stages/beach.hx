@@ -725,29 +725,43 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var curSong = null;
+var skew = null;
+var sand = null;
+var bgCameos = null;
+var camBeach = null;
+var camSkew = null;
+var boom_bash_cameos = null;
+var overhead_cameos = null;
+var ys = null;
+var canMoveBack = null;
+var prevBacks = null;
+var canMoveFront = null;
+var prevFronts = null;
+var camFollowPos = null;
 var frontCameos = null;
 
 
 
-final curSong = __dsSanitize(PlayState.SONG.song);
+curSong = __dsSanitize(PlayState.SONG.song);
 
-var skew = __dsNewShader('3D Floor');
-var sand:FlxSprite;
-var bgCameos;
-var camBeach;
-var camSkew;
+skew = __dsNewShader('3D Floor');
 
-var boom_bash_cameos:Array<Array<String>> = [
+
+
+
+
+boom_bash_cameos = [
 	['MattandShaggy', 'Jim', 'licorice', 'niblet', 'nikku'],              
 	['DadnMe', 'SMCharacters', 'SkarletandMora', 'alienhominid', 'enaandfroggy']              
 ];
 
-var overhead_cameos:Array<Array<String>> = [
+overhead_cameos = [
 	['Blockhead', 'CarolandSunday', 'FancyPantsandMeatBoy', 'MMandDD', 'MaroonAndBlue'],             
 	['BoyAndGirl', 'DroopyandGoosebumps', 'GarcelloAndAnnie', 'NeneAndDarnell', 'QT']             
 ];
 
-var ys = [485, 425, 540, 590, 480];
+ys = [485, 425, 540, 590, 480];
 
 function onCreate() {try {
 	game.camGame.bgColor = 0x0;
@@ -936,8 +950,8 @@ function onStepHit(){try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onStepHit error: " + __dsErr); }}
 
-var canMoveBack:Bool = true;
-var prevBacks = [1];
+canMoveBack = true;
+prevBacks = [1];
 
 function moveBackChar(id) {
 	canMoveBack = false;
@@ -964,8 +978,8 @@ function moveBackChar(id) {
 	});
 }
 
-var canMoveFront = true;
-var prevFronts = [0, 1];
+canMoveFront = true;
+prevFronts = [0, 1];
 
 function moveFrontChar(id) {
 	canMoveFront = false;
@@ -991,7 +1005,7 @@ function moveFrontChar(id) {
 	});
 }
 
-var camFollowPos:Float;
+
 
 function onUpdatePost(elapsed) {try {
 	for (i in [game.dad, game.gf, game.boyfriend])

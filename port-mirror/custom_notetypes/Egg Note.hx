@@ -727,6 +727,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var level = null;
+var levelLerp = null;
+var mechanicActive = null;
+var blend = null;
 var eggCam = null;
 var gradientDiddy = null;
 var layer3up = null;
@@ -742,10 +746,10 @@ var bar1 = null;
 
 
 
-var level:Float = 100;
-var levelLerp:Float = level;
-var mechanicActive:Bool = false;
-var blend:FlxSprite;
+level = 100;
+levelLerp = level;
+mechanicActive = false;
+
                              
 
 function setupNote(note) {

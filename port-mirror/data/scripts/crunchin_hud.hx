@@ -724,6 +724,8 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var can = null;
+var fuck = null;
 var black_bg = null;
 var die = null;
 var volumeMult = null;
@@ -749,8 +751,8 @@ function onCreate() {try {
 
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var can = true;
-var fuck = false;
+can = true;
+fuck = false;
 
 function onGameOver() {
 	if (can) {

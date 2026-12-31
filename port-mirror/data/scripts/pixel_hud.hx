@@ -724,9 +724,11 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
-final yAdjust = -50;
+var yAdjust = null;
+var last = null;
+yAdjust = -50;
 
-var last = 0;
+last = 0;
 function onSpawnNoteSplash(splash) {
 	final rand = FlxG.random.int(1, 3, [last]);
 	last = rand;

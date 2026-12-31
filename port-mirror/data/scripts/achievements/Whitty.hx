@@ -724,14 +724,24 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var hasNormal = null;
+var hasFC = null;
+var songs = null;
+var normalAC = null;
+var FCAC = null;
+var curSong = null;
+var botplayCheck = null;
+var list = null;
+var accCheck = null;
+var done = null;
 
 
-var hasNormal:Bool = false;
-var hasFC:Bool = false;
-var songs = ["boom-bash", "overhead"];
-final normalAC = "Lit Fuse";
-final FCAC = "Climaxing";
-final curSong = __dsSanitize(PlayState.SONG.song);
+hasNormal = false;
+hasFC = false;
+songs = ["boom-bash", "overhead"];
+normalAC = "Lit Fuse";
+FCAC = "Climaxing";
+curSong = __dsSanitize(PlayState.SONG.song);
 
 function onCreate() {try {
 	hasNormal = __dsPluginCall('AchievementManager', 'get', [normalAC]);
@@ -739,16 +749,16 @@ function onCreate() {try {
 	songs[songs.indexOf(curSong)] = null;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var botplayCheck:Bool = false;
+botplayCheck = false;
 
 function onUpdate(e) {try {
 	if (cpuControlled)
 		botplayCheck = true;
 } catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-var list = [];
-var accCheck = false;
-var done = false;
+list = [];
+accCheck = false;
+done = false;
 
 function onEndSong() {try {
 	if (!done) {

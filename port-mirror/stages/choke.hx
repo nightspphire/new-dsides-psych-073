@@ -724,6 +724,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var pref = null;
+var heat = null;
+var curPanel = null;
+var panel_count = null;
+var can_next_panel = null;
+var _e = null;
+var heatAmnt = null;
 var blackBG = null;
 var grill = null;
 var welldone = null;
@@ -736,9 +743,9 @@ var hud_mouse = null;
 var songStartCallback = null;
 
 
-final pref = 'backgrounds/crunchin/choke/';
+pref = 'backgrounds/crunchin/choke/';
 
-final heat = __dsNewShader('heat');
+heat = __dsNewShader('heat');
 heat.setFloat('iTime', 0);
 
 function onCreate() {try {
@@ -832,9 +839,9 @@ function onCreate() {try {
 	songStartCallback = intro_stuff;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var curPanel = -1;
-var panel_count = 2;
-var can_next_panel:Bool = false;
+curPanel = -1;
+panel_count = 2;
+can_next_panel = false;
 
 function intro_stuff(){
 	FlxG.sound.playMusic(Paths.music('crunchin_comic'));
@@ -874,8 +881,8 @@ function onCreatePost()
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var _e = 0;
-var heatAmnt = 0;
+_e = 0;
+heatAmnt = 0;
 function onUpdate(elapsed)
 {try {
 	hud_mouse.setPosition(FlxG.mouse.gameX, FlxG.mouse.gameY);

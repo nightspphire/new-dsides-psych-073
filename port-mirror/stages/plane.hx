@@ -725,6 +725,31 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgDoods = null;
+var colorcorrection = null;
+var distort = null;
+var totalElapsed = null;
+var rim = null;
+var henchmenIntro = null;
+var henchmen = null;
+var bgHenchmen = null;
+var henchmenMoving = null;
+var moveEase = null;
+var frontDoods = null;
+var frontPlane = null;
+var clouds = null;
+var fireworks = null;
+var canFirework = null;
+var rims = null;
+var bgbros = null;
+var curSong = null;
+var dark = null;
+var darkPrefix = null;
+var offsetDancers = null;
+var OVERLAYCOLORS = null;
+var FADE_TIME = null;
+var gameovervoiceline = null;
+var voiceline_stuff = null;
 var sky = null;
 var cloudSky = null;
 var cloudBack = null;
@@ -754,33 +779,33 @@ var cloudFrontDupe = null;
 
 
 
-var bgDoods = [];
-var colorcorrection = __dsNewShader('colorcorrection');
-var distort = __dsNewShader('distortion');
-var totalElapsed:Float = 0;
-var rim = __dsNewDropShadow();
+bgDoods = [];
+colorcorrection = __dsNewShader('colorcorrection');
+distort = __dsNewShader('distortion');
+totalElapsed = 0;
+rim = __dsNewDropShadow();
 
-var henchmenIntro;
-var henchmen;
-var bgHenchmen;
-var henchmenMoving:Bool = curSong != 'satin-panties';
-var moveEase:Float = 1;
 
-var frontDoods = new FlxSprite();
-var frontPlane:FlxSprite;
-var clouds = [];
-var fireworks = [];
-var canFirework = true;
-var rims = [];
-var bgbros = [];
 
-final curSong = __dsSanitize(PlayState.SONG.song);
 
-final dark = curSong == 'm.i.l.f';
+henchmenMoving = curSong != 'satin-panties';
+moveEase = 1;
+
+frontDoods = new FlxSprite();
+
+clouds = [];
+fireworks = [];
+canFirework = true;
+rims = [];
+bgbros = [];
+
+curSong = __dsSanitize(PlayState.SONG.song);
+
+dark = curSong == 'm.i.l.f';
                      
-final darkPrefix = dark ? 'dark/' : 'light/';
-final offsetDancers = curSong == 'awooga' || curSong == 'satin-panties';
-final OVERLAYCOLORS = [FlxColor.fromRGB(248, 69, 88, 0.3), FlxColor.fromRGB(94, 71, 197, 0.3)];
+darkPrefix = dark ? 'dark/' : 'light/';
+offsetDancers = curSong == 'awooga' || curSong == 'satin-panties';
+OVERLAYCOLORS = [FlxColor.fromRGB(248, 69, 88, 0.3), FlxColor.fromRGB(94, 71, 197, 0.3)];
 
 function fromHenchmen()
 {
@@ -1402,7 +1427,7 @@ function onCreatePost()
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-final FADE_TIME = 100;
+FADE_TIME = 100;
 
 function awoogaSunset()
 {
@@ -1477,9 +1502,9 @@ function makeDupe(copy)
 	return spr;
 }
 
-var gameovervoiceline;
 
-var voiceline_stuff:Array<Array<Dynamic>> = [
+
+voiceline_stuff = [
 	["kick'n'scratch", 'ks_line_', 7],
 	["kick'n'scratch", 'ks_line_', 7]
 ];

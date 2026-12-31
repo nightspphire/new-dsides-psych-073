@@ -724,15 +724,34 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var col = null;
+var colors = null;
+var colorHUD = null;
+var glitch = null;
+var glitch2 = null;
+var chroma = null;
+var mosaic = null;
+var pix = null;
+var black = null;
+var charCam = null;
+var starCam = null;
+var stars = null;
+var bitchMode = null;
+var STOPIT = null;
+var e = null;
+var lastFirework = null;
+var scale_amnt = null;
+var fuck = null;
+var flip = null;
 var cameraSpeed = null;
 var canFirework = null;
 var firework = null;
 
 
 
-final col = [255, 50, 230];
+col = [255, 50, 230];
 
-var colors = __dsNewShader('color-BLACK');
+colors = __dsNewShader('color-BLACK');
 colors.setFloat('dist', 0.125);
 colors.setFloat('intensity', 1.0);
 colors.setFloat('red', 0.0);
@@ -742,11 +761,11 @@ colors.setFloat('red2', col[0] / 255);
 colors.setFloat('green2', col[1] / 255);
 colors.setFloat('blue2', col[2] / 255);
 
-var colorHUD = null;
-var glitch = null;
-var glitch2 = null;
-var chroma = null;
-var mosaic = null;
+colorHUD = null;
+glitch = null;
+glitch2 = null;
+chroma = null;
+mosaic = null;
 
 function setupShaders()
 {
@@ -768,14 +787,14 @@ function setupShaders()
 	mosaic.setFloatArray('uBlocksize', [15, 15]);
 }
 
-var pix:Float = 1;
+pix = 1;
 
-var black:FlxSprite;
-var charCam:FlxCamera;
-var starCam:FlxCamera;
-var stars;
-var bitchMode:Bool = false;
-var STOPIT = false;
+
+
+
+
+bitchMode = false;
+STOPIT = false;
 
 function onCreatePost() {try {
 	if(true) loadModchart();
@@ -1039,7 +1058,7 @@ function bitch(val) {
 	}
 }
 
-var e = 0;
+e = 0;
 
 function onUpdate(elapsed) {try {
 	if(ClientPrefs.data.lowQuality) return;
@@ -1068,7 +1087,7 @@ function onUpdate(elapsed) {try {
 	charCam.angle = game.camGame.angle;
 } catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-var lastFirework = 0;
+lastFirework = 0;
 function onBeatHit() {try {
 	if(ClientPrefs.data.lowQuality) return;
 	if (bitchMode) {
@@ -1484,8 +1503,8 @@ function loadModchart() {
 	__dsModEase(2096, 2100, "alpha", 1);
 }
 
-final scale_amnt = 0.7;
-var fuck = 1;
+scale_amnt = 0.7;
+fuck = 1;
 
 function bang(step) {
 	fuck *= -1;
@@ -1540,7 +1559,7 @@ function bang(step) {
 	}
 }
 
-var flip = 1;
+flip = 1;
 
 function bounce(step) {
 	flip *= -1;

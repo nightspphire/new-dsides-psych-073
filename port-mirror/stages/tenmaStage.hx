@@ -727,6 +727,25 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var camTenma = null;
+var camChar = null;
+var dadReflection = null;
+var boyfriendReflection = null;
+var bg_string = null;
+var lilGuy1 = null;
+var lilGuy2 = null;
+var lilGuy3 = null;
+var lilGuy45 = null;
+var audience = null;
+var purp_a = null;
+var purple = null;
+var purpleHUD = null;
+var sat = null;
+var dropped = null;
+var tenmaline_amt = null;
+var purpTimer = null;
+var purpLvl = null;
+var blendbgtween = null;
 var barLeft = null;
 var barRight = null;
 var thingyRight = null;
@@ -742,20 +761,20 @@ var countdownDelay = null;
 
 
 
-var camTenma:FlxCamera;
-var camChar:FlxCamera;
-var dadReflection:FlxSprite;
-var boyfriendReflection:FlxSprite;
-var bg_string:String = 'backgrounds/exe/endless';
-var lilGuy1;
-var lilGuy2;
-var lilGuy3;
-var lilGuy45;
-var audience;
-var purp_a:Float = 0;
-var purple = __dsNewShader('blue');
-var purpleHUD = __dsNewShader('blue');
-var sat = __dsNewHSL();
+
+
+
+
+bg_string = 'backgrounds/exe/endless';
+
+
+
+
+
+purp_a = 0;
+purple = __dsNewShader('blue');
+purpleHUD = __dsNewShader('blue');
+sat = __dsNewHSL();
 
 function makeSpr(x,y,anim,factor)
 {
@@ -900,9 +919,9 @@ function onCreate() {try {
 	countdownDelay = 1;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var dropped:Bool = false;
+dropped = false;
 
-var tenmaline_amt:Int = ClientPrefs.data.flashing ? 10 : 5;
+tenmaline_amt = ClientPrefs.data.flashing ? 10 : 5;
 function onUpdate(elapsed) {try {
 	if(ClientPrefs.data.lowQuality) return;
 
@@ -916,8 +935,8 @@ function onUpdate(elapsed) {try {
 	purp_a = FlxMath.lerp(purp_a, 0.1, FlxMath.bound(0, 1, elapsed * 4));
 } catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
 
-var purpTimer = 99999;
-var purpLvl = 0;
+purpTimer = 99999;
+purpLvl = 0;
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/EXE');
@@ -973,7 +992,7 @@ function onCreatePost() {try {
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var blendbgtween:FlxTween;
+
 
 function onBeatHit() {try {
 	if(ClientPrefs.data.lowQuality) return;

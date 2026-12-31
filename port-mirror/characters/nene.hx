@@ -724,6 +724,7 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var inTunnel = null;
 var abot = null;
 var a_bot_screen = null;
 var a_bot = null;
@@ -806,7 +807,7 @@ function onSongStart(){try {
     purp.visible = false;
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var inTunnel = false;
+inTunnel = false;
 
 function onUpdate(elapsed){try {
     inTunnel = game.dad.curCharacter == 'darnell-tunnel';

@@ -724,6 +724,9 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var cutscene = null;
+var scene = null;
+var introSound = null;
 var sky = null;
 var back = null;
 var floor = null;
@@ -735,9 +738,9 @@ var skipTxt = null;
 var cameraSpeed = null;
 
 
-var cutscene:Bool = !ClientPrefs.data.lowQuality;
-var scene;
-var introSound = null;
+cutscene = !ClientPrefs.data.lowQuality;
+
+introSound = null;
 
 function onCreatePost() {try {
 	if (!cutscene)

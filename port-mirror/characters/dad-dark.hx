@@ -724,9 +724,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var i = null;
 
 
-var i = game.dad;
+i = game.dad;
 
 function onCreate()
 {try {

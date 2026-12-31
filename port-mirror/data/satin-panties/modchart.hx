@@ -724,6 +724,8 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var c = null;
+var d = null;
 
 
 function numericForInterval(start, end, interval, func) {
@@ -734,8 +736,8 @@ function numericForInterval(start, end, interval, func) {
 	}
 }
 
-var c = 1;
-var d = 1;
+c = 1;
+d = 1;
 
 function snare(step) {
 	c *= -1;

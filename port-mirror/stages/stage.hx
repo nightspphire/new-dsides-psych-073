@@ -725,6 +725,26 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var audience = null;
+var audienceCheer = null;
+var darkLights = null;
+var audienceX = null;
+var audienceY = null;
+var bg_pos = null;
+var bg_string = null;
+var whosTurn = null;
+var dark = null;
+var high_during_fresh = null;
+var high_effectiveness = null;
+var high_shader = null;
+var trippy_shader = null;
+var shrooms_amt = null;
+var dadbattle_chorus = null;
+var beatboxing_on = null;
+var high_timer = null;
+var lock_camfollow = null;
+var middle_cam = null;
+var gameovervoiceline = null;
 var bg = null;
 var bright_lighting = null;
 var dark_lighting = null;
@@ -732,15 +752,15 @@ var orange_lighting = null;
 
 
 
-var audience:FlxSprite;
-var audienceCheer:Bool = false;
-var darkLights:Bool = false;
-var audienceX:Int = -300;
-var audienceY:Int = 730;
-var bg_pos:Array<Float> = [-630, -270];
-var bg_string:String = "backgrounds/week1";
-var whosTurn = 'dad';
-var dark = (PlayState.SONG.song.toLowerCase() == 'dad battle') || (PlayState.SONG.song.toLowerCase() == 'bobos chicken');
+
+audienceCheer = false;
+darkLights = false;
+audienceX = -300;
+audienceY = 730;
+bg_pos = [-630, -270];
+bg_string = "backgrounds/week1";
+whosTurn = 'dad';
+dark = (PlayState.SONG.song.toLowerCase() == 'dad battle') || (PlayState.SONG.song.toLowerCase() == 'bobos chicken');
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -786,12 +806,12 @@ function onCreate() {try {
 	game.skipCountdown = dark;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
-var high_during_fresh:Bool = false;
-var high_effectiveness:Float = 0;
-var high_shader = __dsNewShader('high');
-var trippy_shader = __dsNewShader('trippy');
-var shrooms_amt:Float = 0;
-var dadbattle_chorus:Bool = false;
+high_during_fresh = false;
+high_effectiveness = 0;
+high_shader = __dsNewShader('high');
+trippy_shader = __dsNewShader('trippy');
+shrooms_amt = 0;
+dadbattle_chorus = false;
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Week_1');
@@ -868,9 +888,9 @@ function onCreatePost() {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
 
-var beatboxing_on:Bool = false;
-var high_timer:Float = 0;
-var lock_camfollow:Bool = false;
+beatboxing_on = false;
+high_timer = 0;
+lock_camfollow = false;
 
 function onUpdate(elapsed) {try {
 	if (lock_camfollow)
@@ -995,7 +1015,7 @@ function eventEarlyTrigger(name, value1, value2) {
 		return 500;
 }
 
-var middle_cam:Bool = false;
+middle_cam = false;
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1086,7 +1106,7 @@ function onEvent(eventName, value1, value2) {try {
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
-var gameovervoiceline;
+
 
 function deathAnimStart() {
 	if (PlayState.SONG.song.toLowerCase() == "tutorial") {

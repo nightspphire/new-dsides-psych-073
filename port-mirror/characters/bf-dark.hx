@@ -724,9 +724,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var i = null;
 
 
-var i = game.boyfriend;
+i = game.boyfriend;
 
 function onCreate() {try {
 	i.color = getColor(__dsSanitize(PlayState.SONG.song));

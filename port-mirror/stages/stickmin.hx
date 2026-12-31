@@ -726,6 +726,18 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg_pos = null;
+var bg_string = null;
+var bg = null;
+var turbines = null;
+var speaker = null;
+var ropes = null;
+var overlay = null;
+var colorcorrection = null;
+var overlayShader = null;
+var can_restart = null;
+var totalElapsed = null;
+var can = null;
 var sky_backdrop = null;
 var camHenry = null;
 var charles_crash = null;
@@ -778,8 +790,8 @@ var paused = null;
 
 
 
-var bg_pos:Array<Float> = [-1230, -1270];
-var bg_string:String = "backgrounds/stickmin";
+bg_pos = [-1230, -1270];
+bg_string = "backgrounds/stickmin";
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -812,11 +824,11 @@ function makeIntroPiece(x, y, anim_name) {
 }
 
 
-var bg:FlxSprite;
-var turbines:FlxSprite;
-var speaker:FlxSprite;
-var ropes:FlxSprite;
-var overlay:FlxSprite;
+
+
+
+
+
 
 function onCreate() {try {
 	sky_backdrop = makeStageSprite(bg_pos[0] + 1480, bg_pos[1] + 1000, 'skybackdrop');
@@ -910,8 +922,8 @@ function numericForInterval(start, end, interval, func) {
 	}
 }
 
-var colorcorrection = __dsNewShader('colorcorrection');
-var overlayShader = __dsNewShader('heat');
+colorcorrection = __dsNewShader('colorcorrection');
+overlayShader = __dsNewShader('heat');
 overlayShader.setFloat('force', 0.4);
 
 function onCreatePost(){try {
@@ -1107,7 +1119,7 @@ function onSongStart(){try {
 	});
 } catch(__dsErr:Dynamic) { trace("__ds onSongStart error: " + __dsErr); }}
 
-var can_restart:Bool = false;
+can_restart = false;
 function onBeatHit(){try {
 	if (ClientPrefs.data.lowQuality) return;
 	if (game.camZooming && ClientPrefs.data.camZooms && curBeat % beatsPerZoom == 0)
@@ -1116,7 +1128,7 @@ function onBeatHit(){try {
 	}	
 } catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
 
-var totalElapsed:Float = 0;
+totalElapsed = 0;
 function onUpdate(elapsed){try {
 	fails_count.x = fails.x - 200;
 
@@ -1326,7 +1338,7 @@ function onEvent(eventName, value1, value2){try {
 } catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
 
 
-var can = true;
+can = true;
 
 function onGameOver() {
 	if (can) {

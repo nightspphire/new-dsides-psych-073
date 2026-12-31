@@ -726,6 +726,23 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var barOverlay = null;
+var healthbarSonic = null;
+var scoreGraphic = null;
+var scoreTextA = null;
+var scoreTextB = null;
+var missGraphic = null;
+var missTextA = null;
+var missTextB = null;
+var accGraphic = null;
+var accTextA = null;
+var accTextB = null;
+var clock = null;
+var timeGraphic = null;
+var zeroScore = null;
+var curRating = null;
+var clockAngle = null;
+var clockTuah = null;
 var timeText = null;
 var timeShadow = null;
 var clockStick = null;
@@ -738,23 +755,23 @@ var chud = null;
 
 
 
-var barOverlay:FlxSprite;
-var healthbarSonic:FlxSprite;
-var scoreGraphic:FlxSprite;
-var scoreTextA:FlxText;
-var scoreTextB:FlxText;
-var missGraphic:FlxSprite;
-var missTextA:FlxText;
-var missTextB:FlxText;
-var accGraphic:FlxSprite;
-var accTextA:FlxText;
-var accTextB:FlxText;
-var clock:FlxSprite;
-var timeGraphic:FlxSprite;
-var zeroScore:Int = 0;
-var curRating:String = "N/A";
-var clockAngle:Float = 0;
-var clockTuah:Float = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+
+zeroScore = 0;
+curRating = "N/A";
+clockAngle = 0;
+clockTuah = 0;
 
 function onCreatePost() {try {
 	if (ClientPrefs.data.hideHud)

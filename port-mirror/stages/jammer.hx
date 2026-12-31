@@ -724,6 +724,8 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var colorbro = null;
+var oh = null;
 var songStartCallback = null;
 var jammer1 = null;
 var jammer2 = null;
@@ -735,8 +737,8 @@ var nathan = null;
 
 
 
-var colorbro:String;
-var oh : Float;
+
+
 
 function onCreate()
 {try {

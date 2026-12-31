@@ -724,12 +724,15 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var poop = null;
+var angleAdd = null;
+var singOffsets = null;
 
 
-var poop;
-var angleAdd = 0;
+
+angleAdd = 0;
                         
-var singOffsets = [
+singOffsets = [
 	"idle" => [80, -40, 5],
 	"singLEFT" => [56, 15, 0],
 	"singDOWN" => [45, 0, -28],

@@ -724,14 +724,16 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var quants = null;
+var quantsEnabled = null;
 
 
-var quants = __dsQuantColors.copy();
+quants = __dsQuantColors.copy();
 
                 
                                                                                                                                                   
 
-var quantsEnabled = false;
+quantsEnabled = false;
 if(quantsEnabled){
     function preNoteGeneration()
     {

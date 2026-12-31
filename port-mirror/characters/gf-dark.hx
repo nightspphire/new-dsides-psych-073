@@ -724,10 +724,12 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var i = null;
+var distance = null;
 
 
-var i = game.gf;
-var distance;
+i = game.gf;
+
 
 function onCreatePost()
 {try {
