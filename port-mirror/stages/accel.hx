@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -937,13 +963,13 @@ extraBopping = false;
 
 function onCreate() {try {
 	var bg = new FlxSprite(-1050, -400).loadGraphic(Paths.image('backgrounds/accel/bg'));
-	bg.setScale(1.125, 1.125);
+	__dsSetScale(bg, 1.125, 1.125);
 	bg.scrollFactor.set(0.7, 0.6);
 	__dsAddBehind(bg);
 
 	speaker = __dsLoadAtlas(__dsNewBopper(75, 50), 'backgrounds/accel/GruntSpeakers');
 	__dsAddAnimPrefix(speaker, 'idle', 'DJ Set', 24, false);
-	speaker.setScale(0.7, 0.7);
+	__dsSetScale(speaker, 0.7, 0.7);
 	speaker.scrollFactor.set(0.7, 0.6);
 	__dsAddBehind(speaker);
 
@@ -956,7 +982,7 @@ function onCreate() {try {
 		__dsAddAnimPrefix(screen, 'tricky', 'ScreensLeftTricky', 24, true);
 		__dsPlayAnim(screen, 'idle');
 		screen.scrollFactor.set(0.7, 0.6);
-		screen.setScale(1.125, 1.125);
+		__dsSetScale(screen, 1.125, 1.125);
 		screen.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
 		__dsAddBehind(screen);
 
@@ -969,7 +995,7 @@ function onCreate() {try {
 		__dsAddOffset(screen2, 'idle', -40, -60);
 		__dsPlayAnim(screen2, 'idle');
 		screen2.scrollFactor.set(0.7, 0.6);
-		screen2.setScale(1.125, 1.125);
+		__dsSetScale(screen2, 1.125, 1.125);
 		screen2.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
 		__dsAddBehind(screen2);
 
@@ -997,25 +1023,25 @@ function onCreate() {try {
 		__dsAddBehind(gf2);
 
 		l5 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l5'));
-		l5.setScale(1.125, 1.125);
+		__dsSetScale(l5, 1.125, 1.125);
 		l5.scrollFactor.set(0.7, 0.6);
 		l5.blend = 0;
 		__dsAddBehind(l5);
 
 		l7 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l7'));
-		l7.setScale(1.125, 1.125);
+		__dsSetScale(l7, 1.125, 1.125);
 		l7.scrollFactor.set(0.7, 0.6);
 		l7.blend = 0;
 		__dsAddBehind(l7);
 
 		l6 = new FlxSprite(1164, 340).loadGraphic(Paths.image('backgrounds/accel/l6'));
-		l6.setScale(1.125, 1.125);
+		__dsSetScale(l6, 1.125, 1.125);
 		l6.scrollFactor.set(0.7, 0.6);
 		l6.blend = 0;
 		__dsAddBehind(l6);
 
 		l8 = new FlxSprite(850, 340).loadGraphic(Paths.image('backgrounds/accel/l8'));
-		l8.setScale(1.125, 1.125);
+		__dsSetScale(l8, 1.125, 1.125);
 		l8.scrollFactor.set(0.7, 0.6);
 		l8.blend = 0;
 		__dsAddBehind(l8);
@@ -1031,7 +1057,7 @@ function onCreate() {try {
 		                       
 		redTricky.blend = 0;
 		redTricky.color = 0xffFF0000;
-		redTricky.setScale(2.25, 1.025);
+		__dsSetScale(redTricky, 2.25, 1.025);
 
 		redTricky.alpha = 0;
 		__dsAddBehind(redTricky);
@@ -1039,7 +1065,7 @@ function onCreate() {try {
 		lightTricky1 = new FlxSprite(-400, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
 		                       
 		lightTricky1.blend = 0;
-		lightTricky1.setScale(1.5, 1.5);
+		__dsSetScale(lightTricky1, 1.5, 1.5);
 		lightTricky1.alpha = 0;
 		lightTricky1.color = 0xffFF0000;
 		__dsAddBehind(lightTricky1);
@@ -1047,7 +1073,7 @@ function onCreate() {try {
 		lightTricky2 = new FlxSprite(1200, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
 		                       
 		lightTricky2.blend = 0;
-		lightTricky2.setScale(1.5, 1.5);
+		__dsSetScale(lightTricky2, 1.5, 1.5);
 		lightTricky2.alpha = 0;
 		lightTricky2.color = 0xffFF0000;
 		__dsAddBehind(lightTricky2);
@@ -1061,30 +1087,30 @@ function onCreate() {try {
 	}
 
 	var floor = new FlxSprite(-650, 625).loadGraphic(Paths.image('backgrounds/accel/stage'));
-	floor.setScale(1.125, 1.125);
+	__dsSetScale(floor, 1.125, 1.125);
 	__dsAddBehind(floor);
 
 	if (!ClientPrefs.data.lowQuality) {
 		l1 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l1'));
-		l1.setScale(1.125, 1.125);
+		__dsSetScale(l1, 1.125, 1.125);
 		l1.scrollFactor.set(0.7, 0.6);
 		l1.blend = 0;
 		__dsAddBehind(l1);
 
 		l3 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l3'));
-		l3.setScale(1.125, 1.125);
+		__dsSetScale(l3, 1.125, 1.125);
 		l3.scrollFactor.set(0.7, 0.6);
 		l3.blend = 0;
 		__dsAddBehind(l3);
 
 		l2 = new FlxSprite(1080, 500).loadGraphic(Paths.image('backgrounds/accel/l2'));
-		l2.setScale(1.125, 1.125);
+		__dsSetScale(l2, 1.125, 1.125);
 		l2.scrollFactor.set(0.7, 0.6);
 		l2.blend = 0;
 		__dsAddBehind(l2);
 
 		l4 = new FlxSprite(1460, 500).loadGraphic(Paths.image('backgrounds/accel/l4'));
-		l4.setScale(1.125, 1.125);
+		__dsSetScale(l4, 1.125, 1.125);
 		l4.scrollFactor.set(0.7, 0.6);
 		l4.blend = 0;
 		__dsAddBehind(l4);

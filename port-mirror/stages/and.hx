@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -951,7 +977,7 @@ function onCreate() {try {
 	cum = __dsSetFrames(new FlxSprite(470, 180), Paths.getSparrowAtlas('backgrounds/cumlordenter'));
 	cum.animation.addByPrefix('whatever', 'cumlord enter', 24, false);
 	cum.animation.play('whatever');
-	cum.setScale(.4,.4);
+	__dsSetScale(cum, .4,.4);
 	cum.scrollFactor.set(.8,.8);
 	cum.visible = false;
 	__dsAddBehind(cum);

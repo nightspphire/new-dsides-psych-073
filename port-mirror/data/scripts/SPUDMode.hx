@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -918,7 +944,7 @@ function onCreate() {try {
 	poop = new FlxSprite(40, -50).loadGraphic(Paths.image('menus/credits/icons/SPUD'));
 	poop.angle = 0;
 	                     
-	poop.setScale(0.9, 0.9);
+	__dsSetScale(poop, 0.9, 0.9);
 
 	var syms = [];
 	var symbs = [];
@@ -945,7 +971,7 @@ function onCreate() {try {
 			syms = ['BFParts/bfboard'];
 			symbs = [];
 			
-			poop.setScale(0.9, 1.8);
+			__dsSetScale(poop, 0.9, 1.8);
 			angleAdd = 22.5;
 
 			for(i in singOffsets.keys())
@@ -954,7 +980,7 @@ function onCreate() {try {
 			syms = ['BF/Parts/Head}', 'BF/BF/Parts/Head}', 'BFdodgeHeads'];
 			symbs = ['BF/Parts/Hair', 'BF/BF/Parts/Hair'];
 			angleAdd = 10;
-			poop.setScale(1.2,1.2);
+			__dsSetScale(poop, 1.2,1.2);
 
 			for(i in singOffsets.keys())
 				singOffsets[i] = [0,-90,0];

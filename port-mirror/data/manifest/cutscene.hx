@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -918,17 +944,17 @@ function onCreatePost() {try {
 
 	sky = __dsLoadFromSheet(new FlxSprite(-520, -400), 'backgrounds/dusk/dusk', 'skysky');
 	sky.scrollFactor.set(0.4, 0.4);
-	sky.setScale(1.1, 1.1);
+	__dsSetScale(sky, 1.1, 1.1);
 
 	back = __dsLoadFromSheet(new FlxSprite(-550), 'backgrounds/dusk/dusk', 'skybackity');
 	back.scrollFactor.set(0.6, 0.6);
-	back.setScale(1.1, 1.1);
+	__dsSetScale(back, 1.1, 1.1);
 
 	floor = __dsLoadFromSheet(new FlxSprite(-550, -290), 'backgrounds/dusk/dusk', 'skyfront');
-	floor.setScale(1.1, 1.1);
+	__dsSetScale(floor, 1.1, 1.1);
 
 	cream = __dsLoadFromSheet(new FlxSprite(700, -60), 'backgrounds/dusk/dusk', 'skycreampng');
-	cream.setScale(0.9, 0.9);
+	__dsSetScale(cream, 0.9, 0.9);
 
 	uber = __dsNewBopper(1200, 196);
 	__dsLoadAtlas(uber, 'backgrounds/dusk/uberkid');
@@ -948,7 +974,7 @@ function onCreatePost() {try {
 
 	scene = __dsLoadAtlas(__dsNewBopper(), 'cutscenes/manifest');
 	__dsAddAnimPrefix(scene, 'anim', 'Cutscene', 24, false);
-	scene.setScale(1.1, 1.1);
+	__dsSetScale(scene, 1.1, 1.1);
 	scene.screenCenter();
 	scene.y += 200;
 	scene.alpha = 0.001;

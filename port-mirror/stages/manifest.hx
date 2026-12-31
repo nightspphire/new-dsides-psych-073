@@ -133,6 +133,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -987,43 +1013,43 @@ function onCreate() {try {
 
 	sky = new FlxSprite(-520, -400).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/sky'));
 	sky.scrollFactor.set(0.1, 0.1);
-	sky.setScale(1.1, 1.1);
+	__dsSetScale(sky, 1.1, 1.1);
 	__dsAddBehind(sky);
 
 	sun = new FlxSprite(-350, -400).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/sun'));
 	sun.scrollFactor.set(0.1125, 0.1125);
-	sun.setScale(1.1, 1.1);
+	__dsSetScale(sun, 1.1, 1.1);
 	__dsAddBehind(sun);
 
 	tower1 = new FlxSprite(-220, -140).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower1'));
 	tower1.scrollFactor.set(0.2, 0.2);
-	tower1.setScale(1.1, 1.1);
+	__dsSetScale(tower1, 1.1, 1.1);
 	__dsAddBehind(tower1);
 
 	bridge = new FlxSprite(-40, -50).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/bridge'));
 	bridge.scrollFactor.set(0.3, 0.3);
-	bridge.setScale(1.1, 1.1);
+	__dsSetScale(bridge, 1.1, 1.1);
 	__dsAddBehind(bridge);
 
 	tower2 = new FlxSprite(-150, 20).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower2'));
 	tower2.scrollFactor.set(0.33, 0.33);
-	tower2.setScale(1.3, 1.3);
+	__dsSetScale(tower2, 1.3, 1.3);
 	__dsAddBehind(tower2);
 
 	light = new FlxSprite(-480, 90).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/poop'));
 	light.scrollFactor.set(0.5, 0.5);
-	light.setScale(1.1, 1.1);
+	__dsSetScale(light, 1.1, 1.1);
 	light.blend = 0;
 	light.alpha = intro ? 0.0001 : 1;
 	__dsAddBehind(light);
 
 	tower3 = new FlxSprite(-350, -200).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/tower3'));
 	tower3.scrollFactor.set(0.4, 0.4);
-	tower3.setScale(1.1, 1.1);
+	__dsSetScale(tower3, 1.1, 1.1);
 	__dsAddBehind(tower3);
 
 	floor = new FlxSprite(-600, -290).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/stage'));
-	floor.setScale(1.25, 1.25);
+	__dsSetScale(floor, 1.25, 1.25);
 	__dsAddBehind(floor);
 
 	var spit = new FlxSprite();
@@ -1044,11 +1070,11 @@ function onCreate() {try {
 
 	sky2 = new FlxSprite(-540, -550).loadGraphic(Paths.image('backgrounds/dusk/manifest/2/sky'));
 	sky2.scrollFactor.set(0.4, 0.4);
-	sky2.setScale(1.35, 1.35);
+	__dsSetScale(sky2, 1.35, 1.35);
 	__dsAddBehind(sky2);
 
 	ground = new FlxSprite(-720, -300).loadGraphic(Paths.image('backgrounds/dusk/manifest/2/debris'));
-	ground.setScale(1.4, 1.4);
+	__dsSetScale(ground, 1.4, 1.4);
 	__dsAddBehind(ground);
 
 	bg2 = [sky2, ground];

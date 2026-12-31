@@ -132,6 +132,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -1054,13 +1080,13 @@ function onCreate()
 		seat.setPosition(seat.x + 75, seat.y - 70);
 		__dsAddAnimPrefix(seat, 'idle', 'SpeakerSeatBACK', 24, false);
 		__dsPlayAnim(seat, 'idle');
-		seat.setScale(0.5,0.5);
+		__dsSetScale(seat, 0.5,0.5);
 		bgHenchmen.add(seat);
 
 		speakers = fromHenchmen();
 		__dsAddAnimPrefix(speakers, "idle", "HenchmenBoomBoxBACK", 24, false);
 		__dsPlayAnim(speakers, 'idle');
-		speakers.setScale(0.5, 0.5);
+		__dsSetScale(speakers, 0.5, 0.5);
 		bgHenchmen.add(speakers);
 		bgDoods.push(speakers);
 
@@ -1069,7 +1095,7 @@ function onCreate()
 		__dsAddAnimByIndices(henchmen, offsetDancers ? 'danceLeft' : 'danceRight', 'DJHENCHMENIDLE', [0, 1, 2, 3, 4], 24, false);
 		__dsAddAnimByIndices(henchmen, offsetDancers ? 'danceRight' : 'danceLeft', 'DJHENCHMENIDLE', [5, 6, 7, 8, 9], 24, false);
 		__dsAddAnimPrefix(henchmen, 'ending', 'DJHENCHMENENDING', 24, false);
-		henchmen.setScale(0.75, 0.75);
+		__dsSetScale(henchmen, 0.75, 0.75);
 		bgHenchmen.add(henchmen);
 		bgDoods.push(henchmen);
 
@@ -1077,7 +1103,7 @@ function onCreate()
 		screen.setPosition(screen.x + 137.5, screen.x + 65);
 		__dsAddAnimPrefix(screen, "idle", 'JUMBOTRON', 24, true);
 		__dsPlayAnim(screen, 'idle');
-		screen.setScale(0.5,0.5);
+		__dsSetScale(screen, 0.5,0.5);
 		bgHenchmen.add(screen);
 		
 		for(i in bgHenchmen.members)
@@ -1193,7 +1219,7 @@ function onCreate()
 			{
 				var firework = new Character(0,0,'fireworks');
 				firework.screenCenter();
-				firework.setScale(1.5,1.5);
+				__dsSetScale(firework, 1.5,1.5);
 				firework.x += -200 + (500 * i);
 				firework.y += 30;
 				firework.scrollFactor.set(0.3, 0.3);
@@ -1662,7 +1688,7 @@ function makeAwoogaFade()
 function makeDupe(copy)
 {
 	var spr = copy.clone();
-	spr.setScale(spr.scale.x, spr.scale.y);
+	__dsSetScale(spr, spr.scale.x, spr.scale.y);
 	spr.scrollFactor.set(copy.scrollFactor.x, copy.scrollFactor.y);
 	spr.setPosition(copy.x, copy.y);
 	__dsSetZ(spr, copy.zIndex + 1);

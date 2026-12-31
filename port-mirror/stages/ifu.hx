@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -980,7 +1006,7 @@ function onCreate()
 	bgIfu.animation.addByPrefix('idle', 'Background Face', 24, true);
 	bgIfu.animation.addByPrefix('tele', 'Tele', 24, false);
 	bgIfu.animation.play('idle');
-	bgIfu.setScale(0.66,0.66);
+	__dsSetScale(bgIfu, 0.66,0.66);
 	bgIfu.scrollFactor.set(0.11,0.11);
 	bgIfu.centerOnObject(ifuCore);
 	bgIfu.y += 110;
@@ -1016,7 +1042,7 @@ function onCreate()
 		__dsAddAnimPrefix(idi_small, "idi", 'idismallfull', 16, false);
 		__dsPlayAnim(idi_small, 'idi');
 		idi_small.alpha = 0;
-		idi_small.setScale(1.6, 1.6);
+		__dsSetScale(idi_small, 1.6, 1.6);
 		idi_small.scrollFactor.set(0.4,0.4);
 		__dsAddBehind(idi_small);	
 	}
@@ -1106,7 +1132,7 @@ function onCreate()
 			face.ID = i;
 			teleporters.push(face);
 
-			face.setScale(sizes[i - 1], sizes[i - 1]);
+			__dsSetScale(face, sizes[i - 1], sizes[i - 1]);
 			face.centerOnObject(bgIfu);
 			face.x += offsets[i - 1][0] * spread;
 			face.y += offsets[i - 1][1] * spread;
@@ -1131,7 +1157,7 @@ function onCreate()
 		idi_medium.setPosition(-1200, -450);
 		__dsAddAnimPrefix(idi_medium, "idi", 'idimeidumfull', 24, false);
 		__dsPlayAnim(idi_medium, 'idi');
-		idi_medium.setScale(1.4, 1.4);
+		__dsSetScale(idi_medium, 1.4, 1.4);
 		idi_medium.scrollFactor.set(0.58,0.58);
 		idi_medium.alpha = 0;
 
@@ -1153,7 +1179,7 @@ function onCreate()
 		for(i in [idi_big, idi_big2, idi_big3]){
 			__dsAddAnimPrefix(i, "idi", 'idibig' + i.ID, 16, false);
 			__dsPlayAnim(i, 'idi');
-			i.setScale(0.8, 0.8);
+			__dsSetScale(i, 0.8, 0.8);
 			__dsSetZ(i, 100);
 			i.scrollFactor.set();
 			i.alpha = 0;
@@ -1171,7 +1197,7 @@ function onCreate()
 	if(!ClientPrefs.data.lowQuality)	__dsAddBehind(idi_medium);
 
 	platform = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/platform'));
-	platform.setScale(1.2,1.2);
+	__dsSetScale(platform, 1.2,1.2);
 	__dsSetZ(platform, 1);
 	__dsAddBehind(platform);
 	__dsSetZ(game.boyfriendGroup, 2);
@@ -1201,7 +1227,7 @@ function onCreate()
 	dress.frames = Paths.getSparrowAtlas('backgrounds/crunchin/legacy/end/fat');
 	dress.animation.addByPrefix('idle', 'Dress', 24, true);
 	dress.animation.play('idle');
-	dress.setScale(scale,scale);
+	__dsSetScale(dress, scale,scale);
 
 	                                                      
 	palm = new Character(fatty.x + 880, fatty.y + 390, 'fingers');

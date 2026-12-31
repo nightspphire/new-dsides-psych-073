@@ -132,6 +132,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -939,8 +965,8 @@ function onCreate() {try {
 	camBeach.bgColor = 0x0;
 	camSkew = new FlxCamera(0, 0, 1280, 720);
 	camSkew.bgColor = 0x0;
-	FlxG.cameras.insert(camBeach, 0, false);
-	FlxG.cameras.insert(camSkew, 1, false);
+	__dsCamInsert(camBeach, 0, false);
+	__dsCamInsert(camSkew, 1, false);
 
 	var sky = makeSpr(0, 0, 'whittysky');
 	sky.scrollFactor.set(0.26, 0.2);

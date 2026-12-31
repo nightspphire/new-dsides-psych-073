@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -906,32 +932,32 @@ function onCreate()
 {try {
 	var sky = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/sky'));
 	sky.scrollFactor.set(0.3,0.3);
-	sky.setScale(1.5, 1.5);
+	__dsSetScale(sky, 1.5, 1.5);
 	sky.screenCenter();
 	__dsAddBehind(sky);
 
 	var city3 = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/city3'));
 	city3.scrollFactor.set(0.4, 0.4);
-	city3.setScale(1.5, 1.5);
+	__dsSetScale(city3, 1.5, 1.5);
 	city3.screenCenter();
 	city3.y-=100;
 	__dsAddBehind(city3);
 
 	var city2 = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/city2'));
 	city2.scrollFactor.set(0.5, 0.5);
-	city2.setScale(1.5, 1.5);
+	__dsSetScale(city2, 1.5, 1.5);
 	city2.screenCenter();
 	__dsAddBehind(city2);
 
 	var city = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/city'));
 	city.scrollFactor.set(0.55, 0.55);
-	city.setScale(1.5, 1.5);
+	__dsSetScale(city, 1.5, 1.5);
 	city.screenCenter();
 	__dsAddBehind(city);
 
 	var build = new FlxSprite(-700,-300).loadGraphic(Paths.image('backgrounds/lock/build'));
 	build.scrollFactor.set(0.6, 0.6);
-	build.setScale(1.5, 1.5);
+	__dsSetScale(build, 1.5, 1.5);
 	__dsAddBehind(build);
 
 	var smoke1 = new FlxSprite(420,-660);
@@ -947,7 +973,7 @@ function onCreate()
 	__dsAddBehind(smoke2);
 
 	var floor = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/floor'));
-	floor.setScale(1.5,1.5);
+	__dsSetScale(floor, 1.5,1.5);
 	floor.screenCenter();
 	floor.x -= 75;
 	floor.y += 150;
@@ -957,21 +983,21 @@ function onCreate()
 	grunt1.frames = Paths.getSparrowAtlas("backgrounds/lock/LockjawGrunts");
 	grunt1.animation.addByPrefix("idle", "bgGrunt", 24, true);
 	grunt1.animation.play("idle");
-	grunt1.setScale(1.5,1.5);
+	__dsSetScale(grunt1, 1.5,1.5);
 	__dsAddBehind(grunt1);
 	
 	var grunt2 = new FlxSprite(1400,280);
 	grunt2.frames = Paths.getSparrowAtlas("backgrounds/lock/LockjawGrunts");
 	grunt2.animation.addByPrefix("idle", "corndog", 24, true);
 	grunt2.animation.play("idle");
-	grunt2.setScale(1.5,1.5);
+	__dsSetScale(grunt2, 1.5,1.5);
 	__dsAddBehind(grunt2);
 
 	var grunt3 = new FlxSprite(750,1200);
 	grunt3.frames = Paths.getSparrowAtlas("backgrounds/lock/LockjawGrunts");
 	grunt3.animation.addByPrefix("idle", "fgGrunt", 24, true);
 	grunt3.animation.play("idle");
-	grunt3.setScale(1.5,1.5);
+	__dsSetScale(grunt3, 1.5,1.5);
 	__dsSetZ(grunt3, 99);
 	__dsAddBehind(grunt3);
 

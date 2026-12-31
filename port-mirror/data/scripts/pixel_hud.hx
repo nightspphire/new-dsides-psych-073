@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -920,7 +946,7 @@ function onCreatePost()
     game.scoreTxt.font = Paths.font('PressStart2P.ttf');
 
     game.healthBar.bg.loadGraphic(Paths.image('UI/game/pixel/health'));
-    game.healthBar.bg.setScale(2.75,2.5);
+    __dsSetScale(game.healthBar.bg, 2.75,2.5);
     game.healthBar.bg.antialiasing = false;
 	__dsSetBGOffset(game.healthBar, -25, -10);
 
@@ -935,7 +961,7 @@ function onPopUpScorePost(note, rating, ratingGraphic, ratingNumGrp)
 {
     __dsCancelTween(ratingGraphic, ["scale.x", "scale.y"]);
     
-    ratingGraphic.setScale(1,1);
+    __dsSetScale(ratingGraphic, 1,1);
     ratingGraphic.y += yAdjust/2;
     ratingGraphic.antialiasing = false;
     ratingGraphic.scale.set(1.1,1.1);
@@ -946,7 +972,7 @@ function onPopUpScorePost(note, rating, ratingGraphic, ratingNumGrp)
 	for (numScore in __dsRatingGroup().members) {
         __dsCancelTween(numScore, ["scale.x", "scale.y"]);
 		numScore.antialiasing = false;
-		numScore.setScale(2, 2);
+		__dsSetScale(numScore, 2, 2);
 		numScore.y += yAdjust;
 	}
 }

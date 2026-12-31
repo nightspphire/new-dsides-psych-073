@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -921,12 +947,12 @@ heat.setFloat('iTime', 0);
 function onCreate() {try {
 	var bg = new FlxSprite().loadGraphic(Paths.image(("" + (pref) + "bg")));
 	bg.scrollFactor.set(0.2, 0.2);
-	bg.setScale(1.3, 1.3);
+	__dsSetScale(bg, 1.3, 1.3);
 	bg.screenCenter();
 	__dsAddBehind(bg);
 
 	var fence = new FlxSprite(-550, 250).loadGraphic(Paths.image(("" + (pref) + "floor")));
-	fence.setScale(1.8, 1.8);
+	__dsSetScale(fence, 1.8, 1.8);
 	__dsAddBehind(fence);
 
 	if(ClientPrefs.data.shaders)
@@ -942,7 +968,7 @@ function onCreate() {try {
 	__dsAddBehind(blackBG);
 
 	grill = new FlxSprite().loadGraphic(Paths.image('characters/Crunchin/grill'));
-	grill.setScale(1.2,1.2);
+	__dsSetScale(grill, 1.2,1.2);
 	grill.setPosition(172,390);
 	__dsSetZ(grill, 999);
 	game.dadGroup.add(grill);
@@ -956,13 +982,13 @@ function onCreate() {try {
 
 	var fg1 = new FlxSprite(-100, 540).loadGraphic(Paths.image(("" + (pref) + "frontprops")));
 	fg1.scrollFactor.set(1.4, 1.1);
-	fg1.setScale(1.5, 1.5);
+	__dsSetScale(fg1, 1.5, 1.5);
 	__dsSetZ(fg1, 999);
 	__dsAddBehind(fg1);
 
 	var fg2 = new FlxSprite(2000, 700).loadGraphic(Paths.image(("" + (pref) + "frontprops2")));
 	fg2.scrollFactor.set(1.2, 1.1);
-	fg2.setScale(1.25, 1.25);
+	__dsSetScale(fg2, 1.25, 1.25);
 	__dsSetZ(fg2, 999);
 	__dsAddBehind(fg2);
 

@@ -132,6 +132,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -928,7 +954,7 @@ cutscene = PlayState.isStoryMode;
 
 function onCreate() {try {
 	var bg = new FlxSprite(-900, -300).loadGraphic(Paths.image(str + 'bg'));
-	bg.setScale(0.85, 0.85);
+	__dsSetScale(bg, 0.85, 0.85);
 	__dsAddBehind(bg);
 
 	family = new Character(2380, 580, 'spaghetti-people');
@@ -938,7 +964,7 @@ function onCreate() {try {
 	__dsAddBehind(family);
 
 	var table = new FlxSprite(1820, 670).loadGraphic(Paths.image(str + 'table'));
-	table.setScale(0.85, 0.85);
+	__dsSetScale(table, 0.85, 0.85);
 	__dsAddBehind(table);
 
 	mario = new FlxSprite(-732, 463);
@@ -965,18 +991,18 @@ function onCreate() {try {
 	__dsAddBehind(flash);
 
 	var truck = new FlxSprite(-490, 90).loadGraphic(Paths.image(str + 'truck'));
-	truck.setScale(0.85, 0.85);
+	__dsSetScale(truck, 0.85, 0.85);
 	__dsSetZ(truck, 2);
 	__dsAddBehind(truck);
 
 	var light = new FlxSprite().loadGraphic(Paths.image(str + 'spaget_light'));
 	light.scrollFactor.set(0.8, 1);
-	light.setScale(0.85, 0.85);
+	__dsSetScale(light, 0.85, 0.85);
 	__dsSetZ(light, 3);
 	__dsAddBehind(light);
 
 	peppino = new Character(-975, 730, 'spaghetti-people');
-	peppino.setScale(1.25, 1.25);
+	__dsSetScale(peppino, 1.25, 1.25);
 	__dsPlayAnim(peppino, 'walk-right', true);
 	__dsSetZ(peppino, 3);
 	__dsAddBehind(peppino);
@@ -989,7 +1015,7 @@ function onCreate() {try {
 
 	truckLights = new FlxSprite().loadGraphic(Paths.image(str + 'lights'));
 	truckLights.setPosition(truck.x + 150, truck.y + 565);
-	truckLights.setScale(.85, .85);
+	__dsSetScale(truckLights, .85, .85);
 	__dsSetZ(truckLights, black.zIndex + 1);
 	truckLights.blend = 0;
 	__dsAddBehind(truckLights);
@@ -1003,7 +1029,7 @@ function onCreate() {try {
 
 	banner = new FlxSprite().loadGraphic(Paths.image(str + 'banner'));
 	banner.camera = game.camOther;
-	banner.setScale(.225, .225);
+	__dsSetScale(banner, .225, .225);
 	banner.screenCenter();
 	banner.alpha = 0.00001;
 	__dsAddBehind(banner);
@@ -1092,7 +1118,7 @@ function onStartCountdown() {try {
 		scene = __dsLoadAtlas(__dsNewBopper(), 'cutscenes/spaghetti');
 		__dsAddAnimPrefix(scene, 'play', 'cutscene', 24, false);
 		scene.camera = game.camOther;
-		scene.setScale(.65, .65);
+		__dsSetScale(scene, .65, .65);
 		scene.screenCenter();
 		scene.x += 250;
 		scene.y -= 100;

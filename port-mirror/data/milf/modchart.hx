@@ -131,6 +131,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -971,12 +997,12 @@ function onCreatePost() {try {
 	if(ClientPrefs.data.lowQuality) return;
 
 	starCam = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(starCam, FlxG.cameras.list.indexOf(game.camHUD), false);
+	__dsCamInsert(starCam, FlxG.cameras.list.indexOf(game.camHUD), false);
 	starCam.bgColor = 0x0;
 	starCam.visible = false;
 
 	charCam = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(charCam, FlxG.cameras.list.indexOf(game.camHUD), false);
+	__dsCamInsert(charCam, FlxG.cameras.list.indexOf(game.camHUD), false);
 	followingCams.push(charCam);
 	charCam.bgColor = 0x0;
 	charCam.visible = false;
@@ -993,7 +1019,7 @@ function onCreatePost() {try {
 	stars.animation.play('idle');
 	stars.color = FlxColor.fromRGB(col[0], col[1], col[2]);
 	stars.camera = starCam;
-	stars.setScale(0.5, 0.5);
+	__dsSetScale(stars, 0.5, 0.5);
 	stars.alpha = 0.3;
 	stars.velocity.set(90, 90);
 	__dsAddBehind(stars);

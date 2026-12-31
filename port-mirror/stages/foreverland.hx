@@ -133,6 +133,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -1071,46 +1097,46 @@ function onCreate()
 	game.defaultCamZoom = 0.40;
 	
 	bgCam = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(bgCam, FlxG.cameras.list.indexOf(game.camGame), false);
+	__dsCamInsert(bgCam, FlxG.cameras.list.indexOf(game.camGame), false);
 	game.camGame.bgColor = 0x0;
 	followingCams.push(bgCam);
 	
 	bgCam2 = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(bgCam2, FlxG.cameras.list.indexOf(game.camGame), false);
+	__dsCamInsert(bgCam2, FlxG.cameras.list.indexOf(game.camGame), false);
 	bgCam2.bgColor = 0x0;
 	followingCams.push(bgCam2);
 	
 	bgCam3 = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(bgCam3, FlxG.cameras.list.indexOf(game.camGame), false);
+	__dsCamInsert(bgCam3, FlxG.cameras.list.indexOf(game.camGame), false);
 	bgCam3.bgColor = 0x0;
 	followingCams.push(bgCam3);
 	
 	bgCam4 = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(bgCam4, FlxG.cameras.list.indexOf(game.camGame), false);
+	__dsCamInsert(bgCam4, FlxG.cameras.list.indexOf(game.camGame), false);
 	bgCam4.bgColor = 0x0;
 	                              
 	
 	monitor = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(monitor, FlxG.cameras.list.indexOf(game.camOther), false);
+	__dsCamInsert(monitor, FlxG.cameras.list.indexOf(game.camOther), false);
 	monitor.bgColor = 0x0;
 	
 	staticCam = new FlxCamera(0, 0, 1280, 720, 1);                                        
 	staticCam.bgColor = 0x0;
 	__dsNoop();
-	FlxG.cameras.insert(staticCam, FlxG.cameras.list.indexOf(monitor) + 1, false);
+	__dsCamInsert(staticCam, FlxG.cameras.list.indexOf(monitor) + 1, false);
 
 	
 	overlayCam = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(overlayCam, FlxG.cameras.list.indexOf(game.camHUD), false);
+	__dsCamInsert(overlayCam, FlxG.cameras.list.indexOf(game.camHUD), false);
 	overlayCam.bgColor = 0x0;
 	                               
 	
 	overlayCam2 = new FlxCamera(0, 0, 1280, 720, 1);
-	FlxG.cameras.insert(overlayCam2, FlxG.cameras.list.indexOf(overlayCam), false);
+	__dsCamInsert(overlayCam2, FlxG.cameras.list.indexOf(overlayCam), false);
 	overlayCam2.bgColor = 0x0;
 		
 	bg = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/floor'));
-	bg.setScale(1.8, 1.8);
+	__dsSetScale(bg, 1.8, 1.8);
 	__dsCenterX(bg);
 	bg.x += 80;
 	bg.y -= 600;
@@ -1143,7 +1169,7 @@ function onCreate()
 
 	door = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/door'));
 	__dsSetZ(door, -1);
-	door.setScale(1.8, 1.8);
+	__dsSetScale(door, 1.8, 1.8);
 	__dsCenterX(door);
 	door.x += 80;
 	door.y -= 600;
@@ -1151,7 +1177,7 @@ function onCreate()
 	__dsAddBehind(door);
 
 	for(i in housepoop){
-		i.setScale(1.8, 1.8);
+		__dsSetScale(i, 1.8, 1.8);
 		__dsCenterX(i);
 		i.x += 80;
 		i.y -= 600;

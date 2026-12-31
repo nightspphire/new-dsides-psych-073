@@ -133,6 +133,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -1008,7 +1034,7 @@ function onCreate() {try {
 
 	if (!ClientPrefs.data.lowQuality) {
 		camHenry = new FlxCamera(-700, 0, 640, 720);
-		FlxG.cameras.insert(camHenry, FlxG.cameras.list.indexOf(game.camHUD), false);
+		__dsCamInsert(camHenry, FlxG.cameras.list.indexOf(game.camHUD), false);
 		
 		turbines = makeAnimatedStageSprite(sky_backdrop.x + 800, sky_backdrop.y + 815, 'backdropanimation', 'seawindmills');
 		turbines.scrollFactor.set(0.22, 0.22);
@@ -1124,7 +1150,7 @@ function onCreatePost(){try {
 		plan.alpha = 0.0001;
 		plan.cameras = [game.camHUD];
 		__dsSetZ(plan, 20);
-		plan.setScale(0.56, 0.56);
+		__dsSetScale(plan, 0.56, 0.56);
 		__dsAddBehind(plan);
 
 		game.camGame.zoom = 1.4;
