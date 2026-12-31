@@ -849,7 +849,7 @@
  },
  "weeks": [
   {
-   "id": "tutorial",
+   "id": "ds-tutorial",
    "label": "Tutorial",
    "section": "STORY MODE",
    "songs": [
@@ -857,7 +857,7 @@
    ]
   },
   {
-   "id": "week1",
+   "id": "ds-week1",
    "label": "Week1",
    "section": "STORY MODE",
    "songs": [
@@ -867,7 +867,7 @@
    ]
   },
   {
-   "id": "week20",
+   "id": "ds-week20",
    "label": "Week20",
    "section": "STORY MODE",
    "songs": [
@@ -877,7 +877,7 @@
    ]
   },
   {
-   "id": "week2monster",
+   "id": "ds-week2monster",
    "label": "Week2MONSTER",
    "section": "STORY MODE",
    "songs": [
@@ -885,7 +885,7 @@
    ]
   },
   {
-   "id": "week3",
+   "id": "ds-week3",
    "label": "Week3",
    "section": "STORY MODE",
    "songs": [
@@ -895,7 +895,7 @@
    ]
   },
   {
-   "id": "week4",
+   "id": "ds-week4",
    "label": "Week4",
    "section": "STORY MODE",
    "songs": [
@@ -906,7 +906,7 @@
    ]
   },
   {
-   "id": "weekend1",
+   "id": "ds-weekend1",
    "label": "Weekend1",
    "section": "STORY MODE",
    "songs": [
@@ -914,7 +914,7 @@
    ]
   },
   {
-   "id": "shitstop",
+   "id": "ds-shitstop",
    "label": "Shitstop",
    "section": "STORY MODE",
    "songs": [
@@ -922,7 +922,7 @@
    ]
   },
   {
-   "id": "tricky",
+   "id": "ds-tricky",
    "label": "Tricky",
    "section": "BONUS",
    "songs": [
@@ -930,7 +930,7 @@
    ]
   },
   {
-   "id": "whitty",
+   "id": "ds-whitty",
    "label": "Whitty",
    "section": "BONUS",
    "songs": [
@@ -939,7 +939,7 @@
    ]
   },
   {
-   "id": "misc",
+   "id": "ds-misc",
    "label": "Misc",
    "section": "BONUS",
    "songs": [
@@ -950,7 +950,7 @@
    ]
   },
   {
-   "id": "sky",
+   "id": "ds-sky",
    "label": "Sky",
    "section": "BONUS",
    "songs": [
@@ -959,7 +959,7 @@
    ]
   },
   {
-   "id": "online",
+   "id": "ds-online",
    "label": "Online",
    "section": "BONUS",
    "songs": [
@@ -967,7 +967,7 @@
    ]
   },
   {
-   "id": "crunchin",
+   "id": "ds-crunchin",
    "label": "Crunchin",
    "section": "BONUS",
    "songs": [
@@ -976,7 +976,7 @@
    ]
   },
   {
-   "id": "troubleshootin",
+   "id": "ds-troubleshootin",
    "label": "Troubleshootin",
    "section": "BONUS",
    "songs": [
@@ -985,7 +985,7 @@
    ]
   },
   {
-   "id": "impostor",
+   "id": "ds-impostor",
    "label": "Impostor",
    "section": "BONUS",
    "songs": [
@@ -993,7 +993,7 @@
    ]
   },
   {
-   "id": "ourple",
+   "id": "ds-ourple",
    "label": "Ourple",
    "section": "BONUS",
    "songs": [
@@ -1003,7 +1003,7 @@
    ]
   },
   {
-   "id": "exe",
+   "id": "ds-exe",
    "label": "EXE",
    "section": "BONUS",
    "songs": [
@@ -1014,7 +1014,7 @@
    ]
   },
   {
-   "id": "execution",
+   "id": "ds-execution",
    "label": "Execution",
    "section": "BONUS",
    "songs": [
@@ -1022,7 +1022,7 @@
    ]
   },
   {
-   "id": "roots",
+   "id": "ds-roots",
    "label": "Roots",
    "section": "BONUS",
    "songs": [
@@ -1030,7 +1030,7 @@
    ]
   },
   {
-   "id": "madness",
+   "id": "ds-madness",
    "label": "Madness",
    "section": "BONUS",
    "songs": [
@@ -1038,7 +1038,7 @@
    ]
   },
   {
-   "id": "bobos",
+   "id": "ds-bobos",
    "label": "Bobos",
    "section": "BONUS",
    "songs": [
@@ -1046,7 +1046,7 @@
    ]
   },
   {
-   "id": "legacy",
+   "id": "ds-legacy",
    "label": "Legacy",
    "section": "BONUS",
    "songs": [
@@ -1219,7 +1219,7 @@
  ],
  "missingAssets": [],
  "buildFiles": 2013,
- "zipBytes": 1262672939,
+ "zipBytes": 1262675890,
  "counts": {
   "songs": 44,
   "weeks": 23,

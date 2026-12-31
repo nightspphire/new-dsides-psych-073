@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -646,29 +649,29 @@ function onCreate() {try {
 	add(yellow_sub);
 
 	if (!ClientPrefs.data.lowQuality) {
-		speaker.zIndex = 1;
-		girl.zIndex = 2;
-		sanford.zIndex = 2;
-		gf2.zIndex = 2;
+		__dsSetZ(speaker, 1);
+		__dsSetZ(girl, 2);
+		__dsSetZ(sanford, 2);
+		__dsSetZ(gf2, 2);
 		for (i in [l1, l2, l3, l4, l5, l6, l7, l8])
-			i.zIndex = 3;
-		redTricky.zIndex = 4;
-		lightTricky1.zIndex = 4;
-		lightTricky2.zIndex = 4;
-		agent1.zIndex = 4;
-		scrape.zIndex = 4;
-		floor.zIndex = 4;
-		game.boyfriendGroup.zIndex = 5;
-		jeebus.zIndex = 5;
-		game.dadGroup.zIndex = 6;
-		whit.zIndex = 999;
-		fgGrunt2.zIndex = 999;
-		fgGrunt.zIndex = 999;
+			__dsSetZ(i, 3);
+		__dsSetZ(redTricky, 4);
+		__dsSetZ(lightTricky1, 4);
+		__dsSetZ(lightTricky2, 4);
+		__dsSetZ(agent1, 4);
+		__dsSetZ(scrape, 4);
+		__dsSetZ(floor, 4);
+		__dsSetZ(game.boyfriendGroup, 5);
+		__dsSetZ(jeebus, 5);
+		__dsSetZ(game.dadGroup, 6);
+		__dsSetZ(whit, 999);
+		__dsSetZ(fgGrunt2, 999);
+		__dsSetZ(fgGrunt, 999);
 	} else {
-		speaker.zIndex = 1;
-		girl.zIndex = 2;
-		game.boyfriendGroup.zIndex = 5;
-		game.dadGroup.zIndex = 6;
+		__dsSetZ(speaker, 1);
+		__dsSetZ(girl, 2);
+		__dsSetZ(game.boyfriendGroup, 5);
+		__dsSetZ(game.dadGroup, 6);
 	}
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 

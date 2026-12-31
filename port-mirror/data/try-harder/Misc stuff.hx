@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -29,6 +30,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -464,7 +467,7 @@ function onCreate() {try {
 	                         
 	transition.scrollFactor.set(0, 0);
 	transition.setGraphicSize(Std.int(transition.width * 2.0));
-	transition.zIndex = -20;
+	__dsSetZ(transition, -20);
 	                                    
 	transition.alpha = 0;
 	add(transition);
@@ -474,7 +477,7 @@ function onCreate() {try {
 	                         
 	snowOverlay.scrollFactor.set(0, 0);
 	snowOverlay.setGraphicSize(Std.int(snowOverlay.width * 1.10));
-	snowOverlay.zIndex = -30;
+	__dsSetZ(snowOverlay, -30);
 	snowOverlay.camera = game.camHUD;
 	                                    
 	snowOverlay.alpha = 0;
@@ -483,7 +486,7 @@ function onCreate() {try {
 	add(snowOverlay);
 
 	addepic = new FlxSprite(0, 0).makeGraphic(1280, 720, 0xFF0A274F);
-	addepic.zIndex = -105;
+	__dsSetZ(addepic, -105);
 	                          
 	addepic.scrollFactor.set(0, 0);
 	addepic.setGraphicSize(Std.int(bg.width * 2.0));

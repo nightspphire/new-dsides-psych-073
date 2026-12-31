@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -458,7 +461,7 @@ function onCreate() {try {
 	grill = new FlxSprite().loadGraphic(Paths.image('characters/Crunchin/grill'));
 	grill.setScale(1.2,1.2);
 	grill.setPosition(172,390);
-	grill.zIndex = 999;
+	__dsSetZ(grill, 999);
 	game.dadGroup.add(grill);
 
 	welldone = new FlxSprite().loadGraphic(Paths.image('characters/Crunchin/wellDone'));
@@ -471,20 +474,20 @@ function onCreate() {try {
 	var fg1 = new FlxSprite(-100, 540).loadGraphic(Paths.image(("" + (pref) + "frontprops")));
 	fg1.scrollFactor.set(1.4, 1.1);
 	fg1.setScale(1.5, 1.5);
-	fg1.zIndex = 999;
+	__dsSetZ(fg1, 999);
 	add(fg1);
 
 	var fg2 = new FlxSprite(2000, 700).loadGraphic(Paths.image(("" + (pref) + "frontprops2")));
 	fg2.scrollFactor.set(1.2, 1.1);
 	fg2.setScale(1.25, 1.25);
-	fg2.zIndex = 999;
+	__dsSetZ(fg2, 999);
 	add(fg2);
 
 	overlay = new FlxSprite().makeGraphic(1280/game.defaultCamZoom,720/game.defaultCamZoom,FlxColor.RED);
 	overlay.screenCenter();
 	overlay.scrollFactor.set();
 	overlay.blend = BlendMode.COLORBURN;
-	overlay.zIndex = 999;
+	__dsSetZ(overlay, 999);
 	overlay.alpha = 0.001;
 	add(overlay);
 

@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -462,13 +465,13 @@ function onCreate() {try {
 	bg1.loadGraphic(Paths.image("backgrounds/exe/execution/execbg"));
 	bg1.scrollFactor.set(1, 1);
 	bg1.setGraphicSize(Std.int(bg1.width * 1.0));
-	bg1.zIndex = -10;
+	__dsSetZ(bg1, -10);
 
 	bg2 = new FlxSprite(1300, 500);
 	bg2.loadGraphic(Paths.image("backgrounds/exe/execution/execspikes"));
 	bg2.scrollFactor.set(1, 1);
 	bg2.setGraphicSize(Std.int(bg2.width * 0.9));
-	bg2.zIndex = 10;
+	__dsSetZ(bg2, 10);
 
 	fakebg.push(bg1);
 	fakebg.push(bg2);
@@ -477,13 +480,13 @@ function onCreate() {try {
 		meat1.animation.addByPrefix('idle', 'BG/BG1', 28, true);
 		__dsPlayAnim(meat1, 'idle');
 		meat1.scale.set(0.9, 0.9);
-		meat1.zIndex = -5;
+		__dsSetZ(meat1, -5);
 
 		meat2 = __dsLoadAtlas(new FlxSprite(-885, -385), 'backgrounds/exe/execution/trees');
 		meat2.animation.addByPrefix('idle', 'BG/BG2', 28, true);
 		__dsPlayAnim(meat2, 'idle');
 		meat2.scale.set(0.9, 0.9);
-		meat2.zIndex = -5;
+		__dsSetZ(meat2, -5);
 
 		fire = new FlxSprite(-140, -100);
 		fire.frames = Paths.getSparrowAtlas("backgrounds/exe/execution/awesome fire");
@@ -493,22 +496,22 @@ function onCreate() {try {
 		fire.setGraphicSize(Std.int(meat1.width * 1.7));
 		fire.blend = BlendMode.ADD;
 		fire.alpha = 0.001;
-		fire.zIndex = 20;
+		__dsSetZ(fire, 20);
 
 		firecolor = new FlxSprite(-550, -300).makeGraphic(2500, 1500, 0xFF663C33);
 		firecolor.scrollFactor.set(0, 0);
-		firecolor.zIndex = 19;
+		__dsSetZ(firecolor, 19);
 		firecolor.blend = BlendMode.MULTIPLY;
 
 		illegal1 = new FlxSprite(-500, -500).makeGraphic(4980, 4020, 0xFF000000);
 		illegal1.scrollFactor.set(0, 0);
-		illegal1.zIndex = 5;
+		__dsSetZ(illegal1, 5);
 		illegal1.alpha = 0.5;
 		illegal1.visible = false;
 
 		illegal2 = new FlxSprite(-500, -500).makeGraphic(4980, 4020, 0xFF1500FF);
 		illegal2.scrollFactor.set(0, 0);
-		illegal2.zIndex = 6;
+		__dsSetZ(illegal2, 6);
 		illegal2.blend = BlendMode.MULTIPLY;
 		illegal2.visible = false;
 
@@ -527,7 +530,7 @@ function onCreate() {try {
 	floor.loadGraphic(Paths.image("backgrounds/exe/execution/RealBG/Floor"));
 	floor.scrollFactor.set(1, 1);
 	floor.setGraphicSize(Std.int(floor.width * 1.0));
-	floor.zIndex = -10;
+	__dsSetZ(floor, -10);
 	floor.shader = hudGlitch;
 	realbg.push(floor);
 
@@ -535,7 +538,7 @@ function onCreate() {try {
 	spikes.loadGraphic(Paths.image("backgrounds/exe/execution/RealBG/Spikes"));
 	spikes.scrollFactor.set(1, 1);
 	spikes.setGraphicSize(Std.int(spikes.width * 1.0));
-	spikes.zIndex = 10;
+	__dsSetZ(spikes, 10);
 	spikes.shader = hudGlitch;
 	realbg.push(spikes);
 
@@ -546,7 +549,7 @@ function onCreate() {try {
 		tube1.animation.play('idle');
 		tube1.scrollFactor.set(1, 1);
 		tube1.setGraphicSize(Std.int(tube1.width * 1.0));
-		tube1.zIndex = 0;
+		__dsSetZ(tube1, 0);
 		tube1.shader = hudGlitch;
 		realbg.push(tube1);
 
@@ -556,7 +559,7 @@ function onCreate() {try {
 		tube2.animation.play('idle');
 		tube2.scrollFactor.set(1, 1);
 		tube2.setGraphicSize(Std.int(tube2.width * 1.0));
-		tube2.zIndex = 0;
+		__dsSetZ(tube2, 0);
 		tube2.shader = hudGlitch;
 		realbg.push(tube2);
 
@@ -566,7 +569,7 @@ function onCreate() {try {
 		bushes.animation.play('idle');
 		bushes.scrollFactor.set(0.8, 0.8);
 		bushes.setGraphicSize(Std.int(bushes.width * 1.0));
-		bushes.zIndex = -20;
+		__dsSetZ(bushes, -20);
 		bushes.shader = hudGlitch;
 		realbg.push(bushes);
 	}
@@ -575,7 +578,7 @@ function onCreate() {try {
 	deathegg.loadGraphic(Paths.image("backgrounds/exe/execution/RealBG/DeathEgg"));
 	deathegg.scrollFactor.set(0.4, 0.4);
 	deathegg.setGraphicSize(Std.int(deathegg.width * 1.0));
-	deathegg.zIndex = -30;
+	__dsSetZ(deathegg, -30);
 	deathegg.shader = hudGlitch;
 	realbg.push(deathegg);
 
@@ -585,7 +588,7 @@ function onCreate() {try {
 	ocean.animation.play('idle');
 	ocean.scrollFactor.set(0.38, 0.38);
 	ocean.setGraphicSize(Std.int(ocean.width * 1.0));
-	ocean.zIndex = -31;
+	__dsSetZ(ocean, -31);
 	ocean.shader = hudGlitch;
 	realbg.push(ocean);
 
@@ -593,7 +596,7 @@ function onCreate() {try {
 	mountain.loadGraphic(Paths.image("backgrounds/exe/execution/RealBG/Mountains"));
 	mountain.scrollFactor.set(0.2, 0.2);
 	mountain.setGraphicSize(Std.int(mountain.width * 1.0));
-	mountain.zIndex = -40;
+	__dsSetZ(mountain, -40);
 	mountain.shader = hudGlitch;
 	realbg.push(mountain);
 
@@ -603,7 +606,7 @@ function onCreate() {try {
 	cloud.animation.play('idle');
 	cloud.scrollFactor.set(0.28, 0.28);
 	cloud.setGraphicSize(Std.int(cloud.width * 1.0));
-	cloud.zIndex = -31;
+	__dsSetZ(cloud, -31);
 	cloud.shader = hudGlitch;
 	realbg.push(cloud);
 
@@ -611,7 +614,7 @@ function onCreate() {try {
 	sky.loadGraphic(Paths.image("backgrounds/exe/execution/RealBG/Sky"));
 	sky.scrollFactor.set(0.1, 0.1);
 	sky.setGraphicSize(Std.int(mountain.width * 1.0));
-	sky.zIndex = -50;
+	__dsSetZ(sky, -50);
 	sky.shader = glitch;
 	realbg.push(sky);
 
@@ -622,7 +625,7 @@ function onCreate() {try {
 	tailscorpse.animation.play('idle');
 	tailscorpse.scrollFactor.set(1, 1);
 	tailscorpse.setGraphicSize(Std.int(tailscorpse.width * 0.78));
-	tailscorpse.zIndex = 0;
+	__dsSetZ(tailscorpse, 0);
 	tailscorpse.shader = hudGlitch;
 	realbg.push(tailscorpse);
 
@@ -633,7 +636,7 @@ function onCreate() {try {
 	amycorpse.animation.play('idle');
 	amycorpse.scrollFactor.set(1, 1);
 	amycorpse.setGraphicSize(Std.int(amycorpse.width * 0.9));
-	amycorpse.zIndex = 0;
+	__dsSetZ(amycorpse, 0);
 	amycorpse.shader = hudGlitch;
 	realbg.push(amycorpse);
 
@@ -642,7 +645,7 @@ function onCreate() {try {
 	orgh.scrollFactor.set(0.1, 0.1);
 	orgh.setGraphicSize(Std.int(orgh.width * 1.0));
 	orgh.cameras = [game.camHUD];
-	orgh.zIndex = -50;
+	__dsSetZ(orgh, -50);
 	orgh.blend = BlendMode.OVERLAY;
 	realbg.push(orgh);
 
@@ -651,19 +654,19 @@ function onCreate() {try {
 	orgh2.scrollFactor.set(0.1, 0.1);
 	orgh2.setGraphicSize(Std.int(orgh2.width * 1.0));
 	orgh2.cameras = [game.camHUD];
-	orgh2.zIndex = -5;
+	__dsSetZ(orgh2, -5);
 	orgh2.alpha = 0.7;
 	realbg.push(orgh2);
 
 	cooleffect = new FlxSprite(-700, -300).makeGraphic(3680, 2920, 0xFFFF0000);
 	cooleffect.scrollFactor.set(2, 2);
-	cooleffect.zIndex = 998;
+	__dsSetZ(cooleffect, 998);
 	cooleffect.blend = BlendMode.ADD;
 	realbg.push(cooleffect);
 
 	cooleffect2 = new FlxSprite(-700, -300).makeGraphic(3680, 2920, 0x5F9EA0FF);
 	cooleffect2.scrollFactor.set(2, 2);
-	cooleffect2.zIndex = 999;
+	__dsSetZ(cooleffect2, 999);
 	cooleffect2.blend = BlendMode.MULTIPLY;
 	realbg.push(cooleffect2);
 
@@ -763,7 +766,7 @@ function onEvent(eventName, value1, value2) {
 						illegal2.visible = true;
 					}
 
-					game.dadGroup.zIndex = 10;
+					__dsSetZ(game.dadGroup, 10);
 					__dsRefreshZ(game);
 
 				case 'real intro':
@@ -778,7 +781,7 @@ function onEvent(eventName, value1, value2) {
 					if (!ClientPrefs.data.lowQuality)
 						illegal1.visible = illegal2.visible = false;
 
-					game.dadGroup.zIndex = 0;
+					__dsSetZ(game.dadGroup, 0);
 					__dsRefreshZ(game);
 
 				case 'real intro fade':

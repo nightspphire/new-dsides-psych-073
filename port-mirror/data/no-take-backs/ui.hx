@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -440,7 +443,7 @@ function onSongStart() {
 	for (m in [game.timeTxt, game.scoreTxt]) {
 		m.setFormat(Paths.font("mag.ttf"), 30, 0xffFFE44F, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xff000000);
 		m.borderSize = 4;
-		game.iconP1.zIndex = game.iconP2.zIndex = game.scoreTxt.zIndex = game.timeTxt.zIndex = 3;
+		__dsSetZ(game.iconP1, 3); __dsSetZ(game.iconP2, 3); __dsSetZ(game.scoreTxt, 3); __dsSetZ(game.timeTxt, 3);
 
 		__dsRefreshZ(game);
 	}
@@ -470,7 +473,7 @@ function onCreatePost() {
 		healthbarNTB.loadGraphic(Paths.image("backgrounds/roots/rootsui/health"));
 		healthbarNTB.scrollFactor.set(1, 1);
 		healthbarNTB.cameras = [game.camHUD];
-		healthbarNTB.zIndex = 1;
+		__dsSetZ(healthbarNTB, 1);
 		healthbarNTB.origin.set(380, 115);
 		__dsHudAdd(healthbarNTB);
 
@@ -482,7 +485,7 @@ function onCreatePost() {
 		timebarNTB.loadGraphic(Paths.image("backgrounds/roots/rootsui/time"));
 		timebarNTB.scrollFactor.set(1, 1);
 		timebarNTB.cameras = [game.camHUD];
-		timebarNTB.zIndex = 1;
+		__dsSetZ(timebarNTB, 1);
 		timebarNTB.scale.set(1, 0.8);
 		__dsHudAdd(timebarNTB);
 	}

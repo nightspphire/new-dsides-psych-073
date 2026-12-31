@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -29,6 +30,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -476,7 +479,7 @@ function onCreate(){try {
 		layer3up.animation.addByPrefix('idle', 'Layer3Up', 24, true);
 		layer3up.animation.play('idle');
 		layer3up.cameras = [eggCam];
-		layer3up.zIndex = -50;
+		__dsSetZ(layer3up, -50);
 		                                                         
 		add(layer3up);
 
@@ -485,7 +488,7 @@ function onCreate(){try {
 		layer2up.animation.addByPrefix('idle', 'Layer2Up', 24, true);
 		layer2up.animation.play('idle');
 		layer2up.cameras = [eggCam];
-		layer2up.zIndex = -50;
+		__dsSetZ(layer2up, -50);
 		                                                         
 		add(layer2up);
 
@@ -494,7 +497,7 @@ function onCreate(){try {
 		layer1up.animation.addByPrefix('idle', 'Layer1Up', 24, true);
 		layer1up.animation.play('idle');
 		layer1up.cameras = [eggCam];
-		layer1up.zIndex = -50;
+		__dsSetZ(layer1up, -50);
 		                                                         
 		add(layer1up);
 
@@ -505,7 +508,7 @@ function onCreate(){try {
 		layer3down.animation.addByPrefix('idle', 'Layer3Bottom', 24, true);
 		layer3down.animation.play('idle');
 		layer3down.cameras = [eggCam];
-		layer3down.zIndex = -50;
+		__dsSetZ(layer3down, -50);
 		                                                             
 		layer3down.visible = true;
 		add(layer3down);
@@ -515,7 +518,7 @@ function onCreate(){try {
 		layer2down.animation.addByPrefix('idle', 'Layer2Bottom', 24, true);
 		layer2down.animation.play('idle');
 		layer2down.cameras = [eggCam];
-		layer2down.zIndex = -50;
+		__dsSetZ(layer2down, -50);
 		                                                             
 		layer2down.visible = true;
 		add(layer2down);
@@ -525,7 +528,7 @@ function onCreate(){try {
 		layer1down.animation.addByPrefix('idle', 'Layer1Bottom', 24, true);
 		layer1down.animation.play('idle');
 		layer1down.cameras = [eggCam];
-		layer1down.zIndex = -50;
+		__dsSetZ(layer1down, -50);
 		                                                             
 		layer1down.visible = true;
 		add(layer1down);
@@ -537,7 +540,7 @@ function onCreate(){try {
 		barEmpty.animation.play('idle');
 		barEmpty.animation.curAnim.curFrame = 0;
 		barEmpty.cameras = [eggCam];
-		barEmpty.zIndex = 2;
+		__dsSetZ(barEmpty, 2);
 		barEmpty.setGraphicSize(Std.int(barEmpty.width * 0.26));
 		add(barEmpty);
 		
@@ -547,7 +550,7 @@ function onCreate(){try {
 		barFull.animation.play('idle');
 		barFull.animation.curAnim.curFrame = 1;
 		barFull.cameras = [eggCam];
-		barFull.zIndex = 2;
+		__dsSetZ(barFull, 2);
 		barFull.blend = BlendMode.ADD;
 		barFull.setGraphicSize(Std.int(barFull.width * 0.26));
 		barFull.clipRect = new FlxRect(0, 0, barFull.width, barFull.height);
@@ -558,7 +561,7 @@ function onCreate(){try {
 		bar1.animation.addByPrefix('idle', 'Barfinal', 24, true);
 		bar1.animation.play('idle');
 		bar1.cameras = [eggCam];
-		bar1.zIndex = 2;
+		__dsSetZ(bar1, 2);
 		bar1.setGraphicSize(Std.int(bar1.width * 0.7));
 		add(bar1);
 

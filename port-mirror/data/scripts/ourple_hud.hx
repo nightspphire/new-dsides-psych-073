@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -439,12 +442,12 @@ function onCreate() {try {
 	if (!ClientPrefs.data.hideHud) {
 		pizza1 = new FlxSprite().loadGraphic(Paths.image('UI/game/ourple hud/pizza'));
 		pizza1.setPosition(game.healthBar.x - (pizza1.width / 2), game.healthBar.y - (pizza1.height / 2) + 7);
-		pizza1.zIndex = 0;
+		__dsSetZ(pizza1, 0);
 		__dsHudAdd(pizza1);
 
 		pizza2 = new FlxSprite().loadGraphic(Paths.image('UI/game/ourple hud/pizza'));
 		pizza2.setPosition((game.healthBar.x + game.healthBar.width) - (pizza2.width / 2), game.healthBar.y - (pizza2.height / 2) + 7);
-		pizza2.zIndex = 0;
+		__dsSetZ(pizza2, 0);
 		__dsHudAdd(pizza2);
 
 		pizza1.alpha *= ClientPrefs.data.healthBarAlpha;
@@ -461,9 +464,9 @@ function onCreate() {try {
 
 	game.timeBar.setColors(FlxColor.fromRGB(game.dad.healthColorArray[0], game.dad.healthColorArray[1], game.dad.healthColorArray[2]), FlxColor.BLACK);
 
-	game.healthBar.zIndex = 1;
-	game.iconP1.zIndex = 2;
-	game.iconP2.zIndex = 2;
+	__dsSetZ(game.healthBar, 1);
+	__dsSetZ(game.iconP1, 2);
+	__dsSetZ(game.iconP2, 2);
 	__dsRefreshZ(game);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 

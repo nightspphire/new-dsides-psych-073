@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -470,7 +473,7 @@ function onCreate() {try {
 	purple.scrollFactor.set();
 	purple.setScale(1.9, 1.9);
 	purple.screenCenter();
-	purple.zIndex = 999;
+	__dsSetZ(purple, 999);
 	purple.blend = BlendMode.MULTIPLY;
 	purple.alpha = 0.2;
 
@@ -484,7 +487,7 @@ function onCreate() {try {
 	overlay.screenCenter();
 	overlay.alpha = 0;
 	overlay.blend = BlendMode.ADD;
-	overlay.zIndex = 1;
+	__dsSetZ(overlay, 1);
 	add(overlay);
 
 	if (!ClientPrefs.data.lowQuality) {

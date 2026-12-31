@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -485,64 +488,64 @@ function onCreate()
 	blackOverlay.cameras = [game.camGame];
 	                                          
 	blackOverlay.visible = true;
-	blackOverlay.zIndex = 999;
+	__dsSetZ(blackOverlay, 999);
 	add(blackOverlay);
 	
 	mountain = new FlxSprite(-1300, -1200).loadGraphic(Paths.image(stageDirection + '8'));
-	mountain.zIndex = -5;
+	__dsSetZ(mountain, -5);
 	mountain.scrollFactor.set(0.4, 0.4);
 	mountain.shader = skew;
 	add(mountain);
 	
 	fog = new FlxSprite(-1210, -190).loadGraphic(Paths.image(stageDirection + '1'));
-	fog.zIndex = 5;
+	__dsSetZ(fog, 5);
 	fog.scrollFactor.set(1.1, 1);
 	fog.shader = didy;
 	add(fog);
 	
 	road = new FlxSprite(-1210, 200).loadGraphic(Paths.image(stageDirection + '7'));
-	road.zIndex = -1;
+	__dsSetZ(road, -1);
 	road.scrollFactor.set(1, 1);
 	add(road);
 	
 	shit1 = new FlxSprite(-900, 250).loadGraphic(Paths.image(stageDirection + '2'));
-	shit1.zIndex = 3;
+	__dsSetZ(shit1, 3);
 	shit1.scrollFactor.set(1, 1);
 	add(shit1);
 	
 	shit2 = new FlxSprite(1500, 380).loadGraphic(Paths.image(stageDirection + '3'));
-	shit2.zIndex = 4;
+	__dsSetZ(shit2, 4);
 	shit2.scrollFactor.set(1, 1);
 	add(shit2);
 	
 	thing = new FlxSprite(-520, 220).loadGraphic(Paths.image(stageDirection + '4'));
-	thing.zIndex = 0;
+	__dsSetZ(thing, 0);
 	thing.scrollFactor.set(1, 1);
 	add(thing);
 	
 	lights = new FlxSprite(-120, -730).loadGraphic(Paths.image(stageDirection + '6'));
-	lights.zIndex = -1;
+	__dsSetZ(lights, -1);
 	lights.scrollFactor.set(1, 1);
 	add(lights);
 	
 	lightoverlay = new FlxSprite(95, -920).loadGraphic(Paths.image(stageDirection + '5'));
-	lightoverlay.zIndex = -1;
+	__dsSetZ(lightoverlay, -1);
 	lightoverlay.scrollFactor.set(1, 1);
 	lightoverlay.blend = BlendMode.ADD;
 	add(lightoverlay);
 	
 	fg = new FlxSprite(-1210, 600).loadGraphic(Paths.image(stageDirection + '0'));
-	fg.zIndex = 5;
+	__dsSetZ(fg, 5);
 	fg.scrollFactor.set(1.2, 1.2);
 	add(fg);
 	
 	bg1 = new FlxSprite(-1300, -900).loadGraphic(Paths.image(stageDirection + '9'));
-	bg1.zIndex = -10;
+	__dsSetZ(bg1, -10);
 	bg1.scrollFactor.set(0.3, 0.3);
 	add(bg1);
 	
 	sky = new FlxSprite(-1500, -1000).loadGraphic(Paths.image(stageDirection + '10'));
-	sky.zIndex = -15;
+	__dsSetZ(sky, -15);
 	sky.scrollFactor.set(0.1, 0.1);
 	add(sky);
 
@@ -554,24 +557,24 @@ function onCreate()
 		shadow.animation.play('idle');
 		shadow.scrollFactor.set(1, 1);
 		shadow.setGraphicSize(Std.int(shadow.width * 1.4));
-		shadow.zIndex = 0;
+		__dsSetZ(shadow, 0);
 		add(shadow);
 	}
 	
 	floorshadow = new FlxSprite(-1350, 200).loadGraphic(Paths.image(stageDirection + '11'));
-	floorshadow.zIndex = 0;
+	__dsSetZ(floorshadow, 0);
 	floorshadow.blend = BlendMode.MULTIPLY;
 	add(floorshadow);
 	
 	lightIntro = new FlxSprite(-350, -600).loadGraphic(Paths.image(stageDirection + '12'));
-	lightIntro.zIndex = 2;
+	__dsSetZ(lightIntro, 2);
 	lightIntro.alpha = 0.5;
 	lightIntro.blend = BlendMode.ADD;
 	                                         
 	add(lightIntro);
 	
 	moon = new FlxSprite(130, -500).loadGraphic(Paths.image(stageDirection + '13'));
-	moon.zIndex = -14;
+	__dsSetZ(moon, -14);
 	                    
 	moon.scrollFactor.set(0.1, 0.1);
 	add(moon);
@@ -590,7 +593,7 @@ function onCreate()
 		staticEvil.animation.addByPrefix('idle', 'staticexport', 24, true);
 		staticEvil.animation.play('idle');
 		staticEvil.cameras = [game.camHUD];
-		staticEvil.zIndex = 10;
+		__dsSetZ(staticEvil, 10);
 		add(staticEvil);
 	}
 	
@@ -619,7 +622,7 @@ function onCreate()
 		poster.animation.addByPrefix('idle', 'sonicposterloop', 24, true);
 		poster.animation.play('idle');
 		poster.scrollFactor.set(1, 1);
-		poster.zIndex = -1;
+		__dsSetZ(poster, -1);
 		add(poster);
 
 		chicken = new FlxSprite(1150, -300);
@@ -627,7 +630,7 @@ function onCreate()
 		chicken.animation.addByPrefix('idle', 'chickencorpse', 24, true);
 		chicken.animation.play('idle');
 		chicken.scrollFactor.set(1, 1);
-		chicken.zIndex = -1;
+		__dsSetZ(chicken, -1);
 		add(chicken);
 
 		penguin = new FlxSprite(1820, 400);
@@ -635,7 +638,7 @@ function onCreate()
 		penguin.animation.addByPrefix('idle', 'penguincorpse', 24, true);
 		penguin.animation.play('idle');
 		penguin.scrollFactor.set(1, 1);
-		penguin.zIndex = 0;
+		__dsSetZ(penguin, 0);
 		add(penguin);
 
 		bird = new FlxSprite(640, 900);
@@ -644,7 +647,7 @@ function onCreate()
 		bird.animation.play('idle');
 		bird.scrollFactor.set(1, 1);
 		bird.setGraphicSize(Std.int(bird.width * 0.7));
-		bird.zIndex = 1;
+		__dsSetZ(bird, 1);
 		add(bird);
 
 		for(i in [chicken,penguin,bird,poster])

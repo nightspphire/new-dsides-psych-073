@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -441,12 +444,12 @@ function onCreatePost() {
 	snowgrave = __dsSetFrames(new FlxSprite(game.boyfriend.x - 80, game.boyfriend.y - 70), Paths.getSparrowAtlas('characters/BF/wolf/BF_Ice'));
 	snowgrave.animation.addByPrefix('idle', 'Ice', 0, false);
 	snowgrave.animation.play('idle');
-	snowgrave.zIndex = game.boyfriend.zIndex + 1;
+	__dsSetZ(snowgrave, __dsZ(game.boyfriend) + 1);
 
 	boyx = game.boyfriend.x;
 
 	icechunks = new FlxSpriteGroup();
-	icechunks.zIndex = snowgrave.zIndex;
+	__dsSetZ(icechunks, __dsZ(snowgrave));
 	add(icechunks);
 
 	snowgrave.visible = false;
@@ -616,7 +619,7 @@ function makeIceChunk() {
 	icechunk.animation.addByPrefix('idle', 'ChunkIce', 0, false);
 	icechunk.animation.play('idle');
 	icechunk.animation.curAnim.curFrame = FlxG.random.int(0, 3);
-	icechunk.zIndex = snowgrave.zIndex;
+	__dsSetZ(icechunk, __dsZ(snowgrave));
 
 	icechunk.velocity.x = 300 * dir * (FlxG.random.float(0.8, 1.2));
 	icechunk.velocity.y = 1000;

@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -497,24 +500,24 @@ function onCreate()
 	sky = new FlxSprite().loadGraphic(Paths.image(("backgrounds/week4/" + (darkPrefix) + "sky")));
 	sky.scrollFactor.set(0.05, 0.05);
 	sky.screenCenter();
-	sky.zIndex = -8;
+	__dsSetZ(sky, -8);
 	add(sky);
 	
 	cloudSky = new FlxSprite().loadGraphic(Paths.image(("backgrounds/week4/" + (darkPrefix) + "cloud_sky")));
 	cloudSky.scrollFactor.set(0.225, 0.225);
 	cloudSky.screenCenter();
 	cloudSky.y -= (cloudSky.height) / 2;
-	cloudSky.zIndex = -7;
+	__dsSetZ(cloudSky, -7);
 	add(cloudSky);
 	
 	cloudBack = new FlxSprite().loadGraphic(Paths.image(("backgrounds/week4/" + (darkPrefix) + "cloud_back")));
 	cloudBack.scrollFactor.set(0.15, 0.15);
 	cloudBack.screenCenter();
 	cloudBack.y -= (cloudBack.height) / 4;
-	cloudBack.zIndex = -5;
+	__dsSetZ(cloudBack, -5);
 	add(cloudBack);
 	
-	cloud4 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud4 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), 1, 0);
 	cloud4.scrollFactor.set(0.1, 0.4);
 	cloud4.y = -80;
 	cloud4.scale.set(3, 2);
@@ -531,14 +534,14 @@ function onCreate()
 		sun.scrollFactor.set(0.125, 0.125);
 		sun.screenCenter();
 		sun.y += 50;
-		sun.zIndex = -4;
+		__dsSetZ(sun, -4);
 		add(sun);
 	}
 	
 	cloudFront = new FlxSprite().loadGraphic(Paths.image(("backgrounds/week4/" + (darkPrefix) + "cloud_front")));
 	cloudFront.scrollFactor.set(0.35, 0.35);
 	cloudFront.screenCenter();
-	cloudFront.zIndex = -4;
+	__dsSetZ(cloudFront, -4);
 	add(cloudFront);
 
 	if (!ClientPrefs.data.lowQuality) {
@@ -621,7 +624,7 @@ function onCreate()
 	
 		if (!dark)
 		{
-			cloud3 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+			cloud3 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), 1, 0);
 			cloud3.scrollFactor.set(0.2, 0.6);
 			cloud3.y = 150;
 			cloud3.scale.set(2.7, 1.8);
@@ -727,9 +730,9 @@ function onCreate()
 	add(frontDoods);
 	bgDoods.push(frontDoods);
 	
-	cloud1 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud1 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), 1, 0);
 	cloud1.scrollFactor.set(0.45, 1);
-	cloud1.zIndex = 998;
+	__dsSetZ(cloud1, 998);
 	cloud1.y = 500;
 	cloud1.scale.set(2.7, 1.7);
 	cloud1.blend = BlendMode.ADD;
@@ -738,9 +741,9 @@ function onCreate()
 	cloud1.alpha = 0.26;
 	add(cloud1);
 	
-	cloud2 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud2 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), 1, 0);
 	cloud2.scrollFactor.set(0.45, 1);
-	cloud2.zIndex = 999;
+	__dsSetZ(cloud2, 999);
 	cloud2.y = 700;
 	cloud2.scale.set(3.7, 2.7);
 	cloud2.blend = BlendMode.ADD;
@@ -754,7 +757,7 @@ function onCreate()
 	overlayLight = new FlxSprite().makeGraphic(1280 / 0.5, 720 / 0.5, FlxColor.WHITE);
 	overlayLight.scrollFactor.set();
 	overlayLight.screenCenter();
-	overlayLight.zIndex = 999;
+	__dsSetZ(overlayLight, 999);
 	overlayLight.blend = BlendMode.SATURATION;
 	overlayLight.color = OVERLAYCOLORS[0];
 	overlayLight.alpha = dark ? 0 : 0.3;
@@ -763,7 +766,7 @@ function onCreate()
 	overlayDark = new FlxSprite().makeGraphic(1280 / 0.5, 720 / 0.5, FlxColor.WHITE);
 	overlayDark.scrollFactor.set();
 	overlayDark.screenCenter();
-	overlayDark.zIndex = 999;
+	__dsSetZ(overlayDark, 999);
 	overlayDark.blend = BlendMode.SATURATION;
 	overlayDark.color = OVERLAYCOLORS[1];
 	overlayDark.alpha = dark ? 0.3 : 0.0;
@@ -1161,7 +1164,7 @@ function makeDupe(copy)
 	spr.setScale(spr.scale.x, spr.scale.y);
 	spr.scrollFactor.set(copy.scrollFactor.x, copy.scrollFactor.y);
 	spr.setPosition(copy.x, copy.y);
-	spr.zIndex = copy.zIndex + 1;
+	__dsSetZ(spr, __dsZ(copy) + 1);
 	spr.alpha = 0.001;
 	game.add(spr);
 	

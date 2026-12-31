@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -490,7 +493,7 @@ function onCreate()
 	grunt3.animation.addByPrefix("idle", "fgGrunt", 24, true);
 	grunt3.animation.play("idle");
 	grunt3.setScale(1.5,1.5);
-	grunt3.zIndex = 99;
+	__dsSetZ(grunt3, 99);
 	add(grunt3);
 
 	red = new FlxSprite(-900).makeGraphic(3000, 600, FlxColor.RED);
@@ -503,7 +506,7 @@ function onCreate()
 	overlay.screenCenter();
 	overlay.scrollFactor.set();
 	overlay.blend = BlendMode.HUE;
-	overlay.zIndex = 999;
+	__dsSetZ(overlay, 999);
 	overlay.alpha = 0.6;
 	add(overlay);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}

@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -453,56 +456,56 @@ function onCreate() {try {
 	mario.animation.play('idle');
 	mario.scrollFactor.set(1, 1);
 	mario.setGraphicSize(Std.int(mario.width * 1.14));
-	mario.zIndex = 0;
+	__dsSetZ(mario, 0);
 	add(mario);
 
 	black = new FlxSprite().makeGraphic(3000, 3000, FlxColor.BLACK);
 	black.scrollFactor.set();
 	black.screenCenter();
 	black.alpha = 0.4;
-	black.zIndex = 3;
+	__dsSetZ(black, 3);
 	add(black);
 
 	flash = new FlxSprite(-1150, -400).loadGraphic(Paths.image(str + 'truckGlow'));
 	                                    
 	flash.blend = BlendMode.SCREEN;
 	flash.alpha = 0;
-	flash.zIndex = 1;
+	__dsSetZ(flash, 1);
 	add(flash);
 
 	var truck = new FlxSprite(-490, 90).loadGraphic(Paths.image(str + 'truck'));
 	truck.setScale(0.85, 0.85);
-	truck.zIndex = 2;
+	__dsSetZ(truck, 2);
 	add(truck);
 
 	var light = new FlxSprite().loadGraphic(Paths.image(str + 'spaget_light'));
 	light.scrollFactor.set(0.8, 1);
 	light.setScale(0.85, 0.85);
-	light.zIndex = 3;
+	__dsSetZ(light, 3);
 	add(light);
 
 	peppino = new Character(-975, 730, 'spaghetti-people');
 	peppino.setScale(1.25, 1.25);
 	__dsPlayAnim(peppino, 'walk-right', true);
-	peppino.zIndex = 3;
+	__dsSetZ(peppino, 3);
 	add(peppino);
 
 	dust = new FlxSprite(-550).loadGraphic(Paths.image(str + "DUSTFINAL"));
 	dust.velocity.x = 50;
 	dust.alpha = 0.95;
-	dust.zIndex = 999;
+	__dsSetZ(dust, 999);
 	add(dust);
 
 	truckLights = new FlxSprite().loadGraphic(Paths.image(str + 'lights'));
 	truckLights.setPosition(truck.x + 150, truck.y + 565);
 	truckLights.setScale(.85, .85);
-	truckLights.zIndex = black.zIndex + 1;
+	__dsSetZ(truckLights, __dsZ(black) + 1);
 	truckLights.blend = BlendMode.ADD;
 	add(truckLights);
 
-	game.dadGroup.zIndex = 4;
-	game.gfGroup.zIndex = 5;
-	game.boyfriendGroup.zIndex = 6;
+	__dsSetZ(game.dadGroup, 4);
+	__dsSetZ(game.gfGroup, 5);
+	__dsSetZ(game.boyfriendGroup, 6);
 
 	Paths.sound('spaghetti/end1');
 	Paths.sound('spaghetti/end2');
@@ -708,8 +711,8 @@ function onEvent(name, v1, v2) {
 					game.isCameraOnForcedPos = isRapping;
 					game.boyfriendCameraOffset = isRapping ? [150, 0] : [0, -115];
 
-					black.zIndex = isRapping ? 5 : 0;
-					truckLights.zIndex = black.zIndex + 2;
+					__dsSetZ(black, isRapping ? 5 : 0);
+					__dsSetZ(truckLights, __dsZ(black) + 2);
 					__dsRefreshZ();
 
 					if (isRapping) {

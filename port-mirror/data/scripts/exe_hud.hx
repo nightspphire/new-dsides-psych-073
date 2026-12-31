@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -457,7 +460,7 @@ function onCreatePost() {
 
 	barOverlay = new FlxSprite(0, 0);
 	barOverlay.loadGraphic(Paths.image("UI/game/exe/ui/bar overlay"));
-	barOverlay.zIndex = 0;
+	__dsSetZ(barOverlay, 0);
 	barOverlay.cameras = [game.camHUD];
 	barOverlay.scrollFactor.set(1, 1);
 	barOverlay.scale.set(43, 0.7);
@@ -469,7 +472,7 @@ function onCreatePost() {
 	healthbarSonic.loadGraphic(Paths.image("UI/game/exe/ui/ExeHealthbar"));
 	healthbarSonic.scrollFactor.set(1, 1);
 	healthbarSonic.cameras = [game.camHUD];
-	healthbarSonic.zIndex = 0;
+	__dsSetZ(healthbarSonic, 0);
 	healthbarSonic.setGraphicSize(Std.int(healthbarSonic.width * 0.671));
 	__dsHudAdd(healthbarSonic);
 
@@ -482,7 +485,7 @@ function onCreatePost() {
 	scoreGraphic.loadGraphic(Paths.image("UI/game/exe/ui/score"));
 	scoreGraphic.scrollFactor.set(1, 1);
 	scoreGraphic.cameras = [game.camHUD];
-	scoreGraphic.zIndex = 10;
+	__dsSetZ(scoreGraphic, 10);
 	scoreGraphic.setGraphicSize(Std.int(scoreGraphic.width * 0.65));
 	                                           
 	                                            
@@ -493,7 +496,7 @@ function onCreatePost() {
 	scoreTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	scoreTextB.borderSize = 2.7;
 	scoreTextB.cameras = [game.camHUD];
-	scoreTextB.zIndex = 10;
+	__dsSetZ(scoreTextB, 10);
 	__dsHudAdd(scoreTextB);
 
 	scoreTextA = new FlxText(0, 0, 0, "99999", 32);
@@ -501,7 +504,7 @@ function onCreatePost() {
 	scoreTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	scoreTextA.borderSize = 2.7;
 	scoreTextA.cameras = [game.camHUD];
-	scoreTextA.zIndex = 997;
+	__dsSetZ(scoreTextA, 997);
 	                                      
 	                                   
 	__dsHudAdd(scoreTextA);
@@ -512,7 +515,7 @@ function onCreatePost() {
 	missGraphic.loadGraphic(Paths.image("UI/game/exe/ui/misses"));
 	missGraphic.scrollFactor.set(1, 1);
 	missGraphic.cameras = [game.camHUD];
-	missGraphic.zIndex = 10;
+	__dsSetZ(missGraphic, 10);
 	missGraphic.setGraphicSize(Std.int(missGraphic.width * 0.65));
 	                                           
 	                                           
@@ -523,7 +526,7 @@ function onCreatePost() {
 	missTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	missTextB.borderSize = 2.7;
 	missTextB.cameras = [game.camHUD];
-	missTextB.zIndex = 10;
+	__dsSetZ(missTextB, 10);
 	__dsHudAdd(missTextB);
 
 	missTextA = new FlxText(0, 0, 0, "99999", 32);
@@ -531,7 +534,7 @@ function onCreatePost() {
 	missTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	missTextA.borderSize = 2.7;
 	missTextA.cameras = [game.camHUD];
-	missTextA.zIndex = 997;
+	__dsSetZ(missTextA, 997);
 	                                    
 	                                 
 	__dsHudAdd(missTextA);
@@ -542,7 +545,7 @@ function onCreatePost() {
 	accGraphic.loadGraphic(Paths.image("UI/game/exe/ui/acc"));
 	accGraphic.scrollFactor.set(1, 1);
 	accGraphic.cameras = [game.camHUD];
-	accGraphic.zIndex = 10;
+	__dsSetZ(accGraphic, 10);
 	accGraphic.setGraphicSize(Std.int(accGraphic.width * 0.65));
 	                                          
 	                                          
@@ -553,7 +556,7 @@ function onCreatePost() {
 	accTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	accTextB.borderSize = 2.7;
 	accTextB.cameras = [game.camHUD];
-	accTextB.zIndex = 10;
+	__dsSetZ(accTextB, 10);
 	__dsHudAdd(accTextB);
 
 	accTextA = new FlxText(0, 0, 0, "99999", 32);
@@ -561,7 +564,7 @@ function onCreatePost() {
 	accTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	accTextA.borderSize = 2.7;
 	accTextA.cameras = [game.camHUD];
-	accTextA.zIndex = 997;
+	__dsSetZ(accTextA, 997);
 	                                   
 	                               
 	__dsHudAdd(accTextA);
@@ -572,7 +575,7 @@ function onCreatePost() {
 	clock.loadGraphic(Paths.image("UI/game/exe/ui/clock"));
 	clock.scrollFactor.set(1, 1);
 	clock.cameras = [game.camHUD];
-	clock.zIndex = 0;
+	__dsSetZ(clock, 0);
 	clock.setGraphicSize(Std.int(clock.width * 0.8));
 	                                            
 	                                  
@@ -585,7 +588,7 @@ function onCreatePost() {
 	timeGraphic.loadGraphic(Paths.image("UI/game/exe/ui/Time"));
 	timeGraphic.scrollFactor.set(1, 1);
 	timeGraphic.cameras = [game.camHUD];
-	timeGraphic.zIndex = 0;
+	__dsSetZ(timeGraphic, 0);
 	timeGraphic.setGraphicSize(Std.int(timeGraphic.width * 0.7));
 	                              
 	                              
@@ -596,7 +599,7 @@ function onCreatePost() {
 	timeText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	timeText.borderSize = 3.0;
 	timeText.cameras = [game.camHUD];
-	timeText.zIndex = 997;
+	__dsSetZ(timeText, 997);
 	                                  
 	                            
 	__dsHudAdd(timeText);
@@ -606,7 +609,7 @@ function onCreatePost() {
 	timeShadow.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.BLACK, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	timeShadow.borderSize = 3.0;
 	timeShadow.cameras = [game.camHUD];
-	timeShadow.zIndex = 995;
+	__dsSetZ(timeShadow, 995);
 	                                 
 	                              
 	__dsHudAdd(timeShadow);
@@ -615,7 +618,7 @@ function onCreatePost() {
 	clockStick.loadGraphic(Paths.image("UI/game/exe/ui/stick"));
 	clockStick.scrollFactor.set(1, 1);
 	clockStick.cameras = [game.camHUD];
-	clockStick.zIndex = 1;
+	__dsSetZ(clockStick, 1);
 	clockStick.setGraphicSize(Std.int(clockStick.width * 0.8));
 	                              
 	                              
@@ -630,7 +633,7 @@ function onCreatePost() {
 	ratingsText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	ratingsText.borderSize = 4.0;
 	ratingsText.cameras = [game.camHUD];
-	ratingsText.zIndex = 997;
+	__dsSetZ(ratingsText, 997);
 	ratingsText.y = (FlxG.height / 1.2);
 	ratingsText.x = -200;
 	                         
@@ -640,13 +643,13 @@ function onCreatePost() {
 	scorePenis.setFormat(Paths.font("Sonic Advanced 2.ttf"), 30, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	scorePenis.borderSize = 4.0;
 	scorePenis.cameras = [game.camHUD];
-	scorePenis.zIndex = 997;
+	__dsSetZ(scorePenis, 997);
 	scorePenis.y = (FlxG.height / 1.2) + 50;
 	scorePenis.x = 30;
 	__dsHudAdd(scorePenis);
 
 	centerReference = new FlxSprite(0, 0).makeGraphic(1, 1, FlxColor.BLACK);
-	centerReference.zIndex = 990;
+	__dsSetZ(centerReference, 990);
 	centerReference.cameras = [game.camHUD];
 	                                   
 	__dsHudAdd(centerReference);
@@ -655,7 +658,7 @@ function onCreatePost() {
 	chud.loadGraphic(Paths.image("UI/game/exe/ui/gradient"));
 	chud.scrollFactor.set(1, 1);
 	chud.cameras = [game.camHUD];
-	chud.zIndex = 999;
+	__dsSetZ(chud, 999);
 	chud.blend = BlendMode.MULTIPLY;
 	                                                  
 	                       
@@ -663,7 +666,7 @@ function onCreatePost() {
 	__dsHudAdd(chud);
 
 	                                      
-	game.iconP1.zIndex = game.iconP2.zIndex = 3;
+	__dsSetZ(game.iconP1, 3); __dsSetZ(game.iconP2, 3);
 
 	__dsRefreshZ(game);
 

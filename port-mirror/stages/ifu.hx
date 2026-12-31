@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -631,7 +634,7 @@ function onCreate()
 			add(circle);
 
 			circle.alpha = face.alpha = 0;
-			circle.zIndex = face.zIndex = i >= 4 ? 9999 : 0;
+			__dsSetZ(circle, i >= 4 ? 9999 : 0); __dsSetZ(face, i >= 4 ? 9999 : 0);
 		}
 
 		idi_medium = new FlxSprite();
@@ -662,7 +665,7 @@ function onCreate()
 			i.animation.addByPrefix("idi", 'idibig' + i.ID, 16, false);
 			__dsPlayAnim(i, 'idi');
 			i.setScale(0.8, 0.8);
-			i.zIndex = 100;
+			__dsSetZ(i, 100);
 			i.scrollFactor.set();
 			i.alpha = 0;
 			i.camera = game.camHUD;
@@ -680,15 +683,15 @@ function onCreate()
 
 	platform = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/platform'));
 	platform.setScale(1.2,1.2);
-	platform.zIndex = 1;
+	__dsSetZ(platform, 1);
 	add(platform);
-	game.boyfriendGroup.zIndex = 2;
+	__dsSetZ(game.boyfriendGroup, 2);
 
 	add2 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/add2'));
 	add2.scrollFactor.set(0.2,0.2);
 	add2.screenCenter();
 	add2.blend = BlendMode.ADD;
-	add2.zIndex = 999;
+	__dsSetZ(add2, 999);
 	add(add2);
 
 	fucker1 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/end/bg'));
@@ -720,13 +723,13 @@ function onCreate()
 
 	spotlight = new FlxSprite(palm.x + 30, palm.y - 800).loadGraphic(Paths.image('backgrounds/crunchin/legacy/end/spotlight'));
 	spotlight.scrollFactor.set(1, -0.05);
-	spotlight.zIndex = 5;
+	__dsSetZ(spotlight, 5);
 	spotlight.blend = BlendMode.ADD;
 
 	                                                      
 	fingers = new Character(palm.x - 90, palm.y + 300, 'fingers');
 	__dsPlayAnim(fingers, 'fingers', true);
-	fingers.zIndex = 6;
+	__dsSetZ(fingers, 6);
 
 	add(dress);
 	add(fatty);
@@ -738,7 +741,7 @@ function onCreate()
 	fatty.y += 190;
 
 	fucker2 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/end/overlay'));
-	fucker2.zIndex = 999;
+	__dsSetZ(fucker2, 999);
 	fucker2.screenCenter();
 	fucker2.scrollFactor.set(0,1);
 	add(fucker2);
@@ -757,7 +760,7 @@ function onCreate()
 	fx.screenCenter();
 	fx.scrollFactor.set();
 	fx.blend = BlendMode.ADD;
-	fx.zIndex = 999;
+	__dsSetZ(fx, 999);
 	fx.alpha = 0;
 	add(fx);
 
@@ -1063,7 +1066,7 @@ function onCreatePost()
 		game.defaultCamZoom = 0.475;
 	});
 
-	addCharacterToList('ifu_human', 2);
+	__dsNoop('ifu_human', 2);
 	__dsWatchAnim(game.gf, false, (anim)->{
 		switch(anim)
 		{

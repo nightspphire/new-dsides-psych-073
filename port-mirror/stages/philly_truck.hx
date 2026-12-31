@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -30,6 +31,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -483,7 +486,7 @@ function onCreate() {try {
 	sky.scrollFactor.set(0, 0);
 	add(sky);
 
-	building_back = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	building_back = __dsSetFrames(__dsNewBackdrop(null, 1, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	building_back.animation.addByPrefix('buildin_last', 'buildin_last', 24, true);
 	building_back.animation.play('buildin_last');
 	building_back.y += buildings_y - 180;
@@ -491,7 +494,7 @@ function onCreate() {try {
 	building_back.scale.set(1.4, 1.4);
 	add(building_back);
 
-	building_middle = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	building_middle = __dsSetFrames(__dsNewBackdrop(null, 1, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	building_middle.animation.addByPrefix('buildin_second', 'buildin_second', 24, true);
 	building_middle.animation.play('buildin_second');
 	building_middle.y += buildings_y - 120;
@@ -499,7 +502,7 @@ function onCreate() {try {
 	building_middle.scale.set(1.4, 1.4);
 	add(building_middle);
 
-	building_front = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	building_front = __dsSetFrames(__dsNewBackdrop(null, 1, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	building_front.animation.addByPrefix('buildinn_first', 'buildinn_first', 24, true);
 	building_front.animation.play('buildinn_first');
 	building_front.y += buildings_y - 50;
@@ -519,7 +522,7 @@ function onCreate() {try {
 
 	reload_sign();
 
-	light_back = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 4000), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	light_back = __dsSetFrames(__dsNewBackdrop(null, 1, 4000), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	light_back.animation.addByPrefix('light_back', 'light_back', 24, true);
 	light_back.animation.play('light_back');
 	light_back.y = 10;
@@ -527,24 +530,24 @@ function onCreate() {try {
 	light_back.scale.set(1.4, 1.4);
 	add(light_back);
 
-	street = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	street = __dsSetFrames(__dsNewBackdrop(null, 1, 0), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	street.animation.addByPrefix('street', 'street', 24, true);
 	street.animation.play('street');
 	street.y = 600;
 	street.scrollFactor.set(0.95, 0.95);
 	add(street);
 
-	light_front = __dsSetFrames(__dsNewBackdrop(null, FlxAxes.X, 2000), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
+	light_front = __dsSetFrames(__dsNewBackdrop(null, 1, 2000), Paths.getSparrowAtlas('backgrounds/weekend1/weekend1'));
 	light_front.animation.addByPrefix('light_front', 'light_front', 24, true);
 	light_front.animation.play('light_front');
 	light_front.y = 170;
 	light_front.scrollFactor.set(1.2, 1.2);
 	light_front.scale.set(1.4, 1.4);
-	light_front.zIndex = 20;
+	__dsSetZ(light_front, 20);
 	add(light_front);
 
 	if (!ClientPrefs.data.lowQuality) {
-		tunnelbg = __dsNewBackdrop(Paths.image('backgrounds/weekend1/tunnelbg'), FlxAxes.X, 0);
+		tunnelbg = __dsNewBackdrop(Paths.image('backgrounds/weekend1/tunnelbg'), 1, 0);
 		tunnelbg.scrollFactor.set(0.95, 0.95);
 		tunnelbg.y -= 130;
 		tunnelbg.visible = false;
@@ -572,7 +575,7 @@ function onCreate() {try {
 		blend_bg.scale.set(2.5, 2.5);
 		blend_bg.updateHitbox();
 		blend_bg.screenCenter();
-		blend_bg.zIndex = 21;
+		__dsSetZ(blend_bg, 21);
 		blend_bg.alpha = 0.15;
 		add(blend_bg);
 
@@ -598,8 +601,8 @@ function onCreatePost() {
 	if (ClientPrefs.data.lowQuality)
 		return;
 
-	addCharacterToList('pico-playable-tunnel', 0);
-	addCharacterToList('darnell-tunnel', 1);
+	__dsNoop('pico-playable-tunnel', 0);
+	__dsNoop('darnell-tunnel', 1);
 
 	rainIntensity = 0.1;
 

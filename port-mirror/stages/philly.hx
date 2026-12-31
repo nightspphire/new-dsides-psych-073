@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -518,14 +521,14 @@ function onCreate() {try {
 		nene.animation.addByIndices('danceLeft', 'NeneIdle', [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], "", 24, false);
 		nene.animation.addByIndices('danceRight', 'NeneIdle', [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27], "", 24, false);
 		nene.animation.play('danceLeft');
-		nene.zIndex = 1;
+		__dsSetZ(nene, 1);
 		add(nene);
 
 		darnell = new FlxSprite();
 		darnell.frames = Paths.getSparrowAtlas('backgrounds/week3/props');
 		darnell.animation.addByPrefix('idle', 'DarnellIdle', 24, false);
 		darnell.animation.play('idle');
-		darnell.zIndex = 1;
+		__dsSetZ(darnell, 1);
 		add(darnell);
 
 		if (dark) {
@@ -551,12 +554,12 @@ function onCreate() {try {
 		var overlay = makeStageSprite(bgX, bgY + 50, 'week_3overlay', bg_string);
 		overlay.scale.set(bg_size, bg_size);
 		overlay.scrollFactor.set(1, 1);
-		overlay.zIndex = 999;
+		__dsSetZ(overlay, 999);
 		overlay.blend = BlendMode.MULTIPLY;
 		add(overlay);
 
-		addCharacterToList('bf-cutscene', 0);
-		addCharacterToList('pico-cutscene', 1);
+		__dsNoop('bf-cutscene', 0);
+		__dsNoop('pico-cutscene', 1);
 	} else {
 		overlay = new FlxSprite().loadGraphic(Paths.image('backgrounds/week3/purple_mult'));
 		overlay.camera = game.camHUD;
@@ -618,7 +621,7 @@ function onCreatePost() {
 		scene.animation.addByPrefix('idle', 'blamletters', 24, false);
 		__dsPlayAnim(scene, 'idle');
 		scene.visible = false;
-		scene.zIndex = 2;
+		__dsSetZ(scene, 2);
 		scene.x += 280;
 		game.add(scene);
 
@@ -638,8 +641,8 @@ function onCreatePost() {
 		nene.setPosition(game.gf.x - 120, game.gf.y + 240);
 		darnell.setPosition(game.gf.x + 550, game.gf.y + 263);
 	}
-	game.boyfriendGroup.zIndex = 12;
-	game.dadGroup.zIndex = 12;
+	__dsSetZ(game.boyfriendGroup, 12);
+	__dsSetZ(game.dadGroup, 12);
 
 	cars = new FlxSprite(-900, 790);
 	cars.frames = Paths.getSparrowAtlas('backgrounds/week3/props');
@@ -648,7 +651,7 @@ function onCreatePost() {
 	cars.setGraphicSize(Std.int(cars.width * 1.2));
 	cars.alpha = 0;
 	cars.antialiasing = true;
-	cars.zIndex = 16;
+	__dsSetZ(cars, 16);
 	cars.flipX = true;
 	add(cars);
 

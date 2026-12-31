@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -499,11 +502,11 @@ function onCreate() {try {
 
 		cooleffect = new FlxSprite(-830, -350).makeGraphic(3180, 1720, FlxColor.RED);
 		cooleffect.scrollFactor.set(2, 2);
-		cooleffect.zIndex = 998;
+		__dsSetZ(cooleffect, 998);
 		cooleffect.angle = 180;
 		cooleffect.shader = fogshader;
 		cooleffect.blend = BlendMode.ADD;
-		cooleffect.zIndex = 20;
+		__dsSetZ(cooleffect, 20);
 		cooleffect.antialiasing = true;
 		
 		snow.setInt('amount', 0);
@@ -511,29 +514,29 @@ function onCreate() {try {
 	}
 
 	var bg:FlxSprite = makeSpr(-900, -1100, 'background ladders', 'try-harder-1');
-	bg.zIndex = -15;
+	__dsSetZ(bg, -15);
 	bg.scrollFactor.set(0.42, 0.65);
 
 	var ice:FlxSprite = makeSpr(-121, -345, 'icicles background', 'try-harder-1');
-	ice.zIndex = -10;
+	__dsSetZ(ice, -10);
 	ice.scrollFactor.set(0.75, 1);
 
 	var fog:FlxSprite = makeSpr(-590, -36, 'poop', 'try-harder-1');
 	fog.scrollFactor.set(0.6, 0.9);
-	fog.zIndex = -5;
+	__dsSetZ(fog, -5);
 
 	var ground:FlxSprite = makeSpr(-666, 96, 'main stage', 'try-harder-1');
 	ground.scrollFactor.set(1, 1);
-	ground.zIndex = -1;
+	__dsSetZ(ground, -1);
 
 	evilness = makeSpr(ground.x + 325, ground.y, 'spoopy main stage', 'try-harder-1');
 	evilness.scrollFactor.set(1, 1);
-	evilness.zIndex = 0;
+	__dsSetZ(evilness, 0);
 	evilness.visible = false;
 
 	if(!ClientPrefs.data.lowQuality){
 		snow1 = makeSpr(-675,85,'snow1','snow');
-		snow1.zIndex  = 4;
+		__dsSetZ(snow1, 4);
 		snow2 = makeSpr(1350,500,'snow2','snow');
 		snow3 = makeSpr(-900,400,'snow3','snow');
 
@@ -541,12 +544,12 @@ function onCreate() {try {
 
 	fgIce = makeSpr( -570, -500, 'icicles foreground', 'try-harder-1');
 	fgIce.scrollFactor.set(2, 2);
-	fgIce.zIndex = 50;
+	__dsSetZ(fgIce, 50);
 
 	blackFG = new FlxSprite(-800, -400).makeGraphic(FlxG.width * 3, FlxG.height * 2.2, FlxColor.BLACK);
 	blackFG.scrollFactor.set(0, 0);
 	blackFG.alpha = intro ? 1 : 0;
-	blackFG.zIndex = 999;
+	__dsSetZ(blackFG, 999);
 	blackFG.camera = game.camOther;
 
 	orgh = makeSpr(-620, -400, 'orgh', 'try-harder-1');
@@ -554,20 +557,20 @@ function onCreate() {try {
 	orgh.scale.set(2.2,2.2);
 	orgh.updateHitbox();
 	orgh.visible = true;
-	orgh.zIndex = 998;
+	__dsSetZ(orgh, 998);
 
 	fog1 = new FlxSprite(-200, 100);
 	fog1.loadGraphic(Paths.image("backgrounds/exe/zeph/try-harder/fog1"));
 	fog1.scrollFactor.set(1.3, 1);
 	fog1.setGraphicSize(Std.int(fog1.width * 1.4));
-	fog1.zIndex = 10;
+	__dsSetZ(fog1, 10);
 	fog1.alpha = 0;
 
 	fog2 = new FlxSprite(-1200, -350);
 	fog2.loadGraphic(Paths.image("backgrounds/exe/zeph/try-harder/fog2"));
 	fog2.scrollFactor.set(0.5, 0.5);
 	fog2.scale.set(1.5,1);
-	fog2.zIndex = -10;
+	__dsSetZ(fog2, -10);
 	fog2.alpha = 0;
 
 	if(!ClientPrefs.data.lowQuality){
@@ -577,7 +580,7 @@ function onCreate() {try {
 		__dsPlayAnim(snowAtlas, 'Idle');
 		snowAtlas.scale.set(1.8,1.8);
 		snowAtlas.scrollFactor.set(1.5, 1.5);
-		snowAtlas.zIndex = 50;
+		__dsSetZ(snowAtlas, 50);
 		snowAtlas.alpha =0;
 		add(snowAtlas);
 
@@ -592,7 +595,7 @@ function onCreate() {try {
 
 			fogtuah = new FlxSprite(-750, -300).makeGraphic(3680, 2920, FlxColor.RED);
 			fogtuah.scrollFactor.set(0.7, 0.7);
-			fogtuah.zIndex = -5;
+			__dsSetZ(fogtuah, -5);
 			fogtuah.shader = cloud_shader;
 			fogtuah.blend = BlendMode.ADD;
 			fogtuah.antialiasing = true;
@@ -628,7 +631,7 @@ function onCreate() {try {
 
 	icefront = makeSpr(-1280,-720, 'ice front', 'try-harder-2');
 	icefront.scrollFactor.set(2,2);
-	icefront.zIndex = 999;
+	__dsSetZ(icefront, 999);
 	icefront.alpha = 0.8;
 	add(icefront);
 
@@ -666,21 +669,21 @@ function onCreatePost() {
 		bust.camera = game.camHUD;
 		bust.y += bust.height;
 		bust.blend = BlendMode.ADD;
-		bust.zIndex = 0;
+		__dsSetZ(bust, 0);
 		game.add(bust);
 
-		game.boyfriendGroup.zIndex = 2;
+		__dsSetZ(game.boyfriendGroup, 2);
 		__dsRefreshZ(game);
 	}
 	
-	addCharacterToList('mobian_bf_firstperson', 0);
-	addCharacterToList('zeph_firstperson', 1);
-	addCharacterToList('zeph_rot', 1);
-	addCharacterToList('zeph_rotREAL', 1);
-	addCharacterToList('zephRHYME', 1);
+	__dsNoop('mobian_bf_firstperson', 0);
+	__dsNoop('zeph_firstperson', 1);
+	__dsNoop('zeph_rot', 1);
+	__dsNoop('zeph_rotREAL', 1);
+	__dsNoop('zephRHYME', 1);
 	if(!ClientPrefs.data.lowQuality){
-		addCharacterToList('mobian_bf_COLD', 0);
-		addCharacterToList('mobian_gf_COLD', 2);
+		__dsNoop('mobian_bf_COLD', 0);
+		__dsNoop('mobian_gf_COLD', 2);
 
 	}
 

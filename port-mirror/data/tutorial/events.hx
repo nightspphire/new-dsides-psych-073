@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -544,10 +547,10 @@ function onCreatePost() {
 		speaker2.setPosition(1050, -400);
 		speakers.add(speaker2);
 
-		speakers.zIndex = 0;
-		game.boyfriendGroup.zIndex = 1;
-		game.dadGroup.zIndex = 1;
-		game.gfGroup.zIndex = 1;
+		__dsSetZ(speakers, 0);
+		__dsSetZ(game.boyfriendGroup, 1);
+		__dsSetZ(game.dadGroup, 1);
+		__dsSetZ(game.gfGroup, 1);
 		__dsRefreshZ(game);
 
 		fakeIcon = new HealthIcon(game.dad.healthIcon, false);

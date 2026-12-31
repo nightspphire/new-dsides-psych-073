@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -451,11 +454,11 @@ function onCreate(){try {
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost(){
-    game.dadGroup.zIndex += 1;
-    game.gfGroup.zIndex += 1;
-    game.boyfriendGroup.zIndex += 1;
+    __dsZ(game.dadGroup) += 1;
+    __dsZ(game.gfGroup) += 1;
+    __dsZ(game.boyfriendGroup) += 1;
     
-    abot.zIndex = game.gfGroup.zIndex - 1;
+    __dsSetZ(abot, __dsZ(game.gfGroup) - 1);
     __dsRefreshZ(game);
 
     if(ClientPrefs.data.lowQuality || false) return;

@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -447,28 +450,28 @@ function onCreate()
 	jammer1 = __dsLoadAtlas(new FlxSprite(0, 250), "backgrounds/jammer");
 	jammer1.animation.addByPrefix('idle', 'jammer', 0, true);
 	__dsPlayAnim(jammer1, 'idle');
-	jammer1.zIndex = -1;
+	__dsSetZ(jammer1, -1);
 	jammer1.animation.curAnim.curFrame = 0;
 	add(jammer1);
 
 	jammer2 = __dsLoadAtlas(new FlxSprite(0, 248), "backgrounds/jammer");
 	jammer2.animation.addByPrefix('idle', 'jammer', 0, true);
 	__dsPlayAnim(jammer2, 'idle');
-	jammer2.zIndex = -1;
+	__dsSetZ(jammer2, -1);
 	jammer2.animation.curAnim.curFrame = 1;
 	jammer2.blend = BlendMode.COLOR;
 	add(jammer2);
 
 	pingas = new FlxSprite(jammer1.x -40, jammer1.y - 5).makeGraphic(jammer1.width, jammer1.height, FlxColor.BLACK);
-	pingas.zIndex = -2;
+	__dsSetZ(pingas, -2);
 	add(pingas);
 
 	pingas2 = new FlxSprite(jammer1.x -80, jammer1.y - 25).makeGraphic(jammer1.width*1.2, jammer1.height*1.06, FlxColor.WHITE);
-	pingas2.zIndex = -3;
+	__dsSetZ(pingas2, -3);
 	add(pingas2);
 
 	fade = new FlxSprite(-300, 0).makeGraphic(FlxG.width, FlxG.width, FlxColor.BLACK);
-	fade.zIndex = 999;
+	__dsSetZ(fade, 999);
 	add(fade);
 
 	FlxTween.tween(fade, {alpha: 0}, 15, {ease: FlxEase.cubeInOut});
@@ -481,7 +484,7 @@ function onCreate()
 		});
 		__dsLoad(nathan, Paths.video("nathan"), [1]);
 		__dsVideoPlay(nathan);
-		nathan.zIndex = 991;
+		__dsSetZ(nathan, 991);
 		nathan.shader = new GreenScreenShader();
 		add(nathan);
 	}

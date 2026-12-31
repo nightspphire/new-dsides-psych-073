@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -488,7 +491,7 @@ function onCreatePost() {
 	black.alpha = 0.0001;
 	add(black);
 
-	stars = __dsNewBackdrop(null, FlxAxes.XY, -30, -15);
+	stars = __dsNewBackdrop(null, 0, -30, -15);
 	stars.frames = Paths.getSparrowAtlas("backgrounds/week4/stars");
 	stars.animation.addByPrefix("idle", 'PATTERN', 24, true);
 	stars.animation.play('idle');

@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -509,7 +512,7 @@ function onCreatePost() {
 	game.camHUD.alpha = 0;
 	game.camHUD.zoom = 2;
 	__dsSnapCam(900, 200, true);
-	addCharacterToList('zardy-evil', 1);
+	__dsNoop('zardy-evil', 1);
 
 	spookyAnim = new FlxAnimate(1125, -50);
 	spookyAnim.frames = FlxAnimateFrames.fromAnimate((Paths.textureAtlas('characters/spooky/hardy_animations')));

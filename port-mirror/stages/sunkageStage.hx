@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -457,7 +460,7 @@ function onCreate() {try {
 	cum = makeSpr(-200, 740, 'gum');
 	cum.updateHitbox();
 	cum.origin.set(cum.width - 120, cum.height - 90);
-	cum.zIndex = 200;
+	__dsSetZ(cum, 200);
 	add(cum);
 
 	paintings_group = new FlxSpriteGroup();
@@ -497,7 +500,7 @@ function onCreate() {try {
 	add(miteeDead);
 
 	hole_foreground = makeSpr(-600, -130, 'layerforwhensunkydies');
-	hole_foreground.zIndex = 4;
+	__dsSetZ(hole_foreground, 4);
 	add(hole_foreground);
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
@@ -511,7 +514,7 @@ function make_random_painting(?force_painting:Int = -1) {
 
 	paintings = makeSpr(painting_x, 530, 'draw' + choice);
 	paintings.x = painting_x + (choice == 3 ? 25 : 0);
-	paintings.zIndex = 1;
+	__dsSetZ(paintings, 1);
 	paintings_group.add(paintings);
 
 	current_painting = choice;
@@ -534,9 +537,9 @@ function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/EXE');
 
 	game.skipCountdown = true;
-	game.gfGroup.zIndex = 1;
-	game.boyfriendGroup.zIndex = 2;
-	game.dadGroup.zIndex = 3;
+	__dsSetZ(game.gfGroup, 1);
+	__dsSetZ(game.boyfriendGroup, 2);
+	__dsSetZ(game.dadGroup, 3);
 	__dsRefreshZ(game);
 	game.gf.visible = false;
 
@@ -548,7 +551,7 @@ function onCreatePost() {
 	__dsModEaseP(1592, 1596, 'opponentSwap', 50, "bounceOut");              
 	__dsModEaseP(1592, 1596, 'alpha', 100, "bounceOut", 1);              
 
-	addCharacterToList('mitee-play', 0);
+	__dsNoop('mitee-play', 0);
 
 	countdownDelay = 1;
 	game.camHUD.alpha = 0;

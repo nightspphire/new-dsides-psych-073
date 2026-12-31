@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -488,20 +491,20 @@ function onCreate() {try {
 	add(cage);
 
 	tom = new Character(-40, 310, "tom", true);
-	tom.zIndex = 998;
+	__dsSetZ(tom, 998);
 	add(tom);
 
 	matt = new Character(-180, 270, "matt", true);
-	matt.zIndex = 999;
+	__dsSetZ(matt, 999);
 	add(matt);
 
 	gunshot = new FlxSprite().loadGraphic(Paths.image('backgrounds/zanta/laser'));
-	gunshot.zIndex = 1000;
+	__dsSetZ(gunshot, 1000);
 	gunshot.visible = false;
 	add(gunshot);
 
 	rocks = new FlxSprite(-650).loadGraphic(Paths.image('backgrounds/zanta/rocks'));
-	rocks.zIndex = 9999;
+	__dsSetZ(rocks, 9999);
 	rocks.scrollFactor.set(1.3, 1);
 	add(rocks);
 
@@ -578,7 +581,7 @@ function onCreatePost() {
 		});
 	} 
 
-	addCharacterToList('zanta-hat', 1);
+	__dsNoop('zanta-hat', 1);
 	__dsWatchAnim(game.dad, false, (anim) -> {
 		switch(anim)
 		{

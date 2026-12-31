@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -29,6 +30,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -504,7 +507,7 @@ function onCreate() {try {
 		bg.camera = bgCam;
 
 		creatureFeature = new FlxSpriteGroup();
-		creatureFeature.zIndex = 999;
+		__dsSetZ(creatureFeature, 999);
 		add(creatureFeature);
 
 		monsterPos = [
@@ -1113,9 +1116,9 @@ function onCreatePost() {
 			});
 		}
 
-		addCharacterToList('bf-monster-dark', 0);
-		addCharacterToList('monster-dark', 1);
-		addCharacterToList('gf-monster-dark', 2);
+		__dsNoop('bf-monster-dark', 0);
+		__dsNoop('monster-dark', 1);
+		__dsNoop('gf-monster-dark', 2);
 	} else {
 		game.defaultCamZoom = 0.75;
 		game.camZooming = true;

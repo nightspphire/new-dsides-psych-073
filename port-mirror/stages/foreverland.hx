@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -601,31 +604,31 @@ function onCreate()
 	add(bg);
 
 	cactus = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/cactu'));
-	cactus.zIndex = -3;
+	__dsSetZ(cactus, -3);
 	housepoop.push(cactus);
 
 	house1 = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/house1'));
-	house1.zIndex = -4;
+	__dsSetZ(house1, -4);
 	housepoop.push(house1);
 
 	house2 = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/house2'));
-	house2.zIndex = -5;
+	__dsSetZ(house2, -5);
 	housepoop.push(house2);
 
 	house3 = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/house3'));
-	house3.zIndex = -6;
+	__dsSetZ(house3, -6);
 	housepoop.push(house3);
 
 	house4 = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/house4'));
-	house4.zIndex = -5;
+	__dsSetZ(house4, -5);
 	housepoop.push(house4);
 
 	house5 = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/house5'));
-	house5.zIndex = -6;
+	__dsSetZ(house5, -6);
 	housepoop.push(house5);
 
 	door = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/door'));
-	door.zIndex = -1;
+	__dsSetZ(door, -1);
 	door.setScale(1.8, 1.8);
 	__dsCenterX(door);
 	door.x += 80;
@@ -644,7 +647,7 @@ function onCreate()
 	}
 	
 	gradientBg = new FlxSprite(600, 150).loadGraphic(Paths.image('gradient'));
-	gradientBg.zIndex = -1;
+	__dsSetZ(gradientBg, -1);
 	gradientBg.scrollFactor.set(0.5, 0.5);
 	gradientBg.scale.set(100, 0.8);
 	gradientBg.color = FlxColor.BLACK;
@@ -655,7 +658,7 @@ function onCreate()
 	                                                     
 	blackOverlay.scrollFactor.set(0, 0);
 	blackOverlay.screenCenter();
-	blackOverlay.zIndex = 10;
+	__dsSetZ(blackOverlay, 10);
 	blackOverlay.cameras = [overlayCam];
 	                                
 	add(blackOverlay);
@@ -663,14 +666,14 @@ function onCreate()
 	fadeEnd = new FlxSprite(300, 10).makeGraphic(gradientBg.width * 200, 500, FlxColor.BLACK);
 	fadeEnd.y = gradientBg.y + gradientBg.height;
 	fadeEnd.x = gradientBg.x - (gradientBg.width * 100);
-	fadeEnd.zIndex = -1;
+	__dsSetZ(fadeEnd, -1);
 	add(fadeEnd);
 	
 	introText = new FlxText(0, 0, 0, "", 32);
 	introText.scrollFactor.set(0, 0);
 	introText.setFormat(Paths.font("snes.ttf"), 15, FlxColor.WHITE, FlxTextAlign.CENTER);
 	introText.cameras = [overlayCam];
-	introText.zIndex = 10;
+	__dsSetZ(introText, 10);
 	add(introText);
 	
 	atem = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/intro/atem'));
@@ -679,7 +682,7 @@ function onCreate()
 	atem.screenCenter();
 	atem.antialiasing = false;
 	atem.cameras = [overlayCam];
-	atem.zIndex = 11;
+	__dsSetZ(atem, 11);
 	atem.alpha = 0;
 	                               
 	                           
@@ -692,7 +695,7 @@ function onCreate()
 	logo.y -= 10;
 	logo.antialiasing = false;
 	logo.cameras = [overlayCam];
-	logo.zIndex = 11;
+	__dsSetZ(logo, 11);
 	logo.visible = false;
 	add(logo);
 	
@@ -703,7 +706,7 @@ function onCreate()
 	scare.y += 10;
 	scare.antialiasing = false;
 	scare.cameras = [overlayCam];
-	scare.zIndex = 11;
+	__dsSetZ(scare, 11);
 	scare.visible = false;
 	add(scare);
 
@@ -716,7 +719,7 @@ function onCreate()
 	blackfade = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, FlxColor.BLACK);
 	blackfade.cameras = [staticCam];
 	blackfade.alpha = 1;
-	blackfade.zIndex = 999;
+	__dsSetZ(blackfade, 999);
 	add(blackfade);
 	
 	computer = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/intro/screen'));
@@ -763,7 +766,7 @@ function onCreate()
 	
 	bgblack1 = new FlxSprite(0, 0).makeGraphic(FlxG.width * 4, FlxG.height * 4, FlxColor.BLACK);
 	bgblack1.cameras = [bgCam2];
-	bgblack1.zIndex = -999;
+	__dsSetZ(bgblack1, -999);
 	bgblack1.screenCenter();
 	bgblack1.alpha = 0;
 	add(bgblack1);
@@ -774,7 +777,7 @@ function onCreate()
 	});
 	__dsLoad(vid, Paths.video("NTB1"), [2]);
 	vid.alpha = 0;
-	vid.zIndex = 991;
+	__dsSetZ(vid, 991);
 	vid.cameras = [bgCam4];
 	vid.blend = BlendMode.ADD;
 	vid.y -= 30;
@@ -785,12 +788,12 @@ function onCreate()
 		ending.setGraphicSize(FlxG.width);
 	});
 	__dsLoad(ending, Paths.video("NTB2"), [2]);
-	ending.zIndex = 991;
+	__dsSetZ(ending, 991);
 	ending.cameras = [game.camHUD];
 	                        
 	add(ending);
 
-	heads = __dsNewBackdrop(Paths.image(""), FlxAxes.XY, 0, 0);
+	heads = __dsNewBackdrop(Paths.image(""), 0, 0, 0);
 	                           
 	heads.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/head spin");
 	heads.scale.set(1.5, 1.5);
@@ -813,7 +816,7 @@ function onCreate()
 	didy2.screenCenter();
 	didy2.alpha = 0;
 	didy2.cameras = [overlayCam2];
-	didy2.zIndex = 999;
+	__dsSetZ(didy2, 999);
 	add(didy2);
 
 	didy3 = new FlxSprite().makeGraphic(FlxG.width*3.5,FlxG.height*3.5,FlxColor.BLACK);
@@ -822,7 +825,7 @@ function onCreate()
 	didy3.alpha = 0;
 	didy3.x += 200;
 	didy3.cameras = [game.camGame];
-	didy3.zIndex = 999;
+	__dsSetZ(didy3, 999);
 	add(didy3);
 
 	sonisending = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/ending'));
@@ -833,7 +836,7 @@ function onCreate()
 	sonisending.alpha = 0;
 	add(sonisending);
 
-	dance2 = __dsNewBackdrop(Paths.image(""), FlxAxes.X, 50, 0);
+	dance2 = __dsNewBackdrop(Paths.image(""), 1, 50, 0);
 	dance2.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/ntb dance");
 	dance2.scale.set(0.9, 0.9);
 	dance2.antialiasing = false;
@@ -842,11 +845,11 @@ function onCreate()
 	dance2.velocity.x = 50;
 	dance2.y += 120;
 	dance2.color = 0xff632020;
-	dance2.zIndex = -1;
+	__dsSetZ(dance2, -1);
 	dance2.visible = false;
 	add(dance2);
 
-	dance = __dsNewBackdrop(Paths.image(""), FlxAxes.X, 150, 0);
+	dance = __dsNewBackdrop(Paths.image(""), 1, 150, 0);
 	dance.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/ntb dance");
 	dance.scale.set(1.1, 1.1);
 	dance.antialiasing = false;
@@ -855,7 +858,7 @@ function onCreate()
 	dance.velocity.x = 100;
 	dance.y += 120;
 	dance.color = 0xffFA5C5C;
-	dance.zIndex = -1;
+	__dsSetZ(dance, -1);
 	dance.visible = false;
 	add(dance);
 
@@ -867,7 +870,7 @@ function onCreate()
 		                               
 		poop.origin.set(poop.width / 2, poop.height);
 		poop.cameras = [bgCam2];
-		poop.zIndex = -20;
+		__dsSetZ(poop, -20);
 		poop.ID = i;
 		poop.setPosition(-680 + (poop.ID * poop.width), poop.y + 300);
 		
@@ -899,7 +902,7 @@ function onCreate()
 		eye.alpha = FlxG.random.float(0.3, 1);
 		eye.setGraphicSize(Std.int(((eye.width * eye.alpha) + FlxG.random.float(0.0, 0.5)) * 3));
 		eye.scrollFactor.set(eye.alpha + FlxG.random.float(0.0, 0.5), 0.3);
-		eye.zIndex = -1;
+		__dsSetZ(eye, -1);
 		eye.ID = i;
 		eye.x = -180 + (FlxG.random.int(0, 40) * 50);
 		eye.y = 25 + (FlxG.random.int(-10, 10) * 30);
@@ -912,7 +915,7 @@ function onCreate()
 	staticOverlay = __dsLoadAtlas(new FlxSprite(0, 0), 'backgrounds/roots/no-take-backs/staticNTB');
 	staticOverlay.animation.addByPrefix('idle', 'static', 30, true);
 	__dsPlayAnim(staticOverlay, 'idle');
-	staticOverlay.zIndex = 5;
+	__dsSetZ(staticOverlay, 5);
 	staticOverlay.cameras = [staticCam];
 	staticOverlay.blend = BlendMode.OVERLAY;
 	staticOverlay.setGraphicSize(FlxG.width, FlxG.height);
@@ -1006,14 +1009,14 @@ function onCreatePost()
 	messages.animation.addByPrefix('idle6', 'Message6', 24, true);
 	                            
 	                                                         
-	messages.zIndex = 5;
+	__dsSetZ(messages, 5);
 	messages.cameras = [game.camHUD];
 	messages.visible = false;
 	__dsHudAdd(messages);
 
-	addCharacterToList('PlayerAmy2', 0);
-	addCharacterToList('S0NIC2', 1);
-	addCharacterToList('S0NIC3', 1);
+	__dsNoop('PlayerAmy2', 0);
+	__dsNoop('S0NIC2', 1);
+	__dsNoop('S0NIC3', 1);
 		
 	__dsField(1).camera = bgCam3;
 	for (i in __dsField(1).members)

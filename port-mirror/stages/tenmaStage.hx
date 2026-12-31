@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -29,6 +30,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -519,19 +522,19 @@ function onCreate() {try {
 		add(lilGuy45);
 
 		thingyRight = makeSpr(2300,0,'endlesstower', [1.2, 1.0]);
-		thingyRight.zIndex = 2;
+		__dsSetZ(thingyRight, 2);
 		add(thingyRight);
 
 		audience = new BGSprite(bg_string + '/tenmas', 0, 1200, 1.3, 1, ['AudienceTenmas'], false);
 		audience.antialiasing = true;
-		audience.zIndex = 3;
+		__dsSetZ(audience, 3);
 		add(audience);
 
 		tenmalinebg = new FlxSprite(-300, 0).makeGraphic(2700, 2000, FlxColor.BLACK);
 		tenmalinebg.alpha = 0;
 		add(tenmalinebg);
 
-		tenmaline1 = __dsNewBackdrop(null, FlxAxes.XY, 0, Std.int(134));
+		tenmaline1 = __dsNewBackdrop(null, 0, 0, Std.int(134));
 		tenmaline1.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
 		tenmaline1.animation.addByPrefix('idle', 'tenmadance', 12, true);
 		tenmaline1.animation.play('idle');
@@ -540,7 +543,7 @@ function onCreate() {try {
 		tenmaline1.alpha = 0;
 		add(tenmaline1);
 
-		tenmaline2 = __dsNewBackdrop(null, FlxAxes.XY, 0, Std.int(134));
+		tenmaline2 = __dsNewBackdrop(null, 0, 0, Std.int(134));
 		tenmaline2.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
 		tenmaline2.animation.addByPrefix('idle', 'tenmadance', 12, true);
 		tenmaline2.animation.play('idle');
@@ -573,7 +576,7 @@ function onCreate() {try {
 		blend_bg.antialiasing = ClientPrefs.data.antialiasing;
 		blend_bg.blend = BlendMode.ADD;
 		blend_bg.scale.set(2.5, 2.5);
-		blend_bg.zIndex = 9;
+		__dsSetZ(blend_bg, 9);
 		blend_bg.alpha = 0.4;
 		add(blend_bg);
 

@@ -4,6 +4,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -26,6 +27,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -447,7 +450,7 @@ function onCreate() {try {
 	}
 
 
-	bg_fog = __dsNewBackdrop(Paths.image(bg_string + '/tricky_fog'), FlxAxes.X, 0);
+	bg_fog = __dsNewBackdrop(Paths.image(bg_string + '/tricky_fog'), 1, 0);
 	bg_fog.y = sky.y - 400;
 	bg_fog.scrollFactor.set(0.53, 0.2);
 	bg_fog.blend = BlendMode.ADD;
@@ -481,7 +484,7 @@ function onCreate() {try {
 	var corpse1:FlxSprite = new FlxSprite(bgX - 130, bgY+ 1200);
 	corpse1.loadGraphic(Paths.image(bg_string + "Body1"));
 	corpse1.setGraphicSize(Std.int(corpse1.width * 1.3));
-	corpse1.zIndex = 20;
+	__dsSetZ(corpse1, 20);
 	add(corpse1);
 
 	var corpse2:FlxSprite = new FlxSprite(bgX+2100, bgY+710);
@@ -494,19 +497,19 @@ function onCreate() {try {
 	cart.setGraphicSize(Std.int(cart.width * 1.5));
 	cart.scrollFactor.set(1.1, 1);
 	add(cart);
-	cart.zIndex = 10;
+	__dsSetZ(cart, 10);
 
 	var fog:FlxSprite = new FlxSprite(bgX, bgY);
 	fog.loadGraphic(Paths.image(bg_string + "tric_fog"));
 	fog.setGraphicSize(Std.int(fog.width * 1.5));
 	fog.scrollFactor.set(1.1, 1);
 	add(fog);
-	fog.zIndex = 10;
+	__dsSetZ(fog, 10);
 
 	dark_overlay = new FlxSprite(ground.x - 400, ground.y - 400).makeGraphic(Std.int(ground.width) + 700, Std.int(ground.height) + 800, 0xFFd4ff00);
 	dark_overlay.blend = BlendMode.SUBTRACT;
 	dark_overlay.alpha = 0.07;
-	dark_overlay.zIndex = 999;
+	__dsSetZ(dark_overlay, 999);
 	add(dark_overlay);
 
 	if(!ClientPrefs.data.lowQuality){

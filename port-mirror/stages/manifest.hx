@@ -6,6 +6,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -29,6 +30,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -538,7 +541,7 @@ function onCreate() {try {
 	spit.alpha = 0.001;
 	spitGrp.add(spit);
 
-	spitGrp.zIndex = 999;
+	__dsSetZ(spitGrp, 999);
 	add(spitGrp);
 
 	bgFuck = [bridge, tower2, tower3, floor];
@@ -568,7 +571,7 @@ function onCreate() {try {
 		yellow.scrollFactor.set();
 		yellow.screenCenter();
 		yellow.blend = BlendMode.DARKEN;
-		yellow.zIndex = 999;
+		__dsSetZ(yellow, 999);
 		yellow.alpha = 0.001;
 		add(yellow);
 	}
@@ -646,7 +649,7 @@ function onSongStart() {
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/Dusk');
-	addCharacterToList('mani2', 1);
+	__dsNoop('mani2', 1);
 
 	fuck = new FlxSprite().makeGraphic(1280, 720, 0xFFf8c617);
 	fuck.camera = game.camOther;

@@ -7,6 +7,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
@@ -28,6 +29,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -574,7 +577,7 @@ function onCreate() {try {
 
 		overlay = makeStageSprite(bg_pos[0] + 1150, bg_pos[1] + 420, 'overlay');
 		overlay.blend = BlendMode.ADD;
-		overlay.zIndex = 20;
+		__dsSetZ(overlay, 20);
 		overlay.scrollFactor.set(1.1, 1);
 		add(overlay);
 
@@ -631,7 +634,7 @@ function onCreatePost(){
 		plan.animation.addByPrefix("plan", 'planfullanimation', 24, false);
 		plan.alpha = 0.0001;
 		plan.cameras = [game.camHUD];
-		plan.zIndex = 20;
+		__dsSetZ(plan, 20);
 		plan.setScale(0.56, 0.56);
 		add(plan);
 

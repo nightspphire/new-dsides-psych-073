@@ -5,6 +5,7 @@ import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
 import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
+import flixel.system.FlxSound;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
@@ -27,6 +28,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -452,7 +455,7 @@ function onCreate() {try {
 		bright_lighting = makeStageSprite(bg_pos[0], bg_pos[1], 'BRIGHTLIGHTS');
 		bright_lighting.blend = BlendMode.ADD;
 		bright_lighting.alpha = 0.05;
-		bright_lighting.zIndex = 10;
+		__dsSetZ(bright_lighting, 10);
 		bright_lighting.setGraphicSize(Std.int(bright_lighting.width * 1.2));
 		bright_lighting.antialiasing = true;
 
@@ -463,7 +466,7 @@ function onCreate() {try {
 			audience.animation.addByPrefix('cheer', 'AudienceCheer', 24, false);
 			audience.animation.play('idle');
 			audience.setGraphicSize(Std.int(audience.width * 1.2));
-			audience.zIndex = 12;
+			__dsSetZ(audience, 12);
 			audience.antialiasing = true;
 			audience.scrollFactor.set(1.07, 0.9);
 			add(audience);
