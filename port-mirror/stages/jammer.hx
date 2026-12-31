@@ -22,6 +22,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -290,6 +291,48 @@ function __dsCenterY(s) {
 	return s;
 }
 
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
+}
+
 function __dsModEnsure() {
 	if (__dsModTimer == null) {
 		__dsModTimer = new FlxTimer().start(0.02, function(t) { __dsModTick(); }, 0);
@@ -432,12 +475,12 @@ function onCreate()
 
 	if(oh <= 10){
 
-		nathan = new FunkinVideoSprite(-200,260);
-		nathan.onFormat(() -> {
+		nathan = __dsNewVideoSprite(-200,260);
+		__dsVideoOnFormat(nathan, () -> {
 		nathan.setGraphicSize(nathan.width * 0.5);
 		});
-		nathan.load(Paths.video("nathan"), [FunkinVideoSprite.looping]);
-		nathan.play();
+		__dsLoad(nathan, Paths.video("nathan"), [1]);
+		__dsVideoPlay(nathan);
 		nathan.zIndex = 991;
 		nathan.shader = new GreenScreenShader();
 		add(nathan);

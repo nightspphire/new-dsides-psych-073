@@ -25,6 +25,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -291,6 +292,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -630,25 +673,25 @@ function onCreatePost() {
 		thoughtBubble.visible = false;
 		add(thoughtBubble);
 
-		cutscene = new FunkinVideoSprite();
-		cutscene.onFormat(() -> {
+		cutscene = __dsNewVideoSprite();
+		__dsVideoOnFormat(cutscene, () -> {
 			cutscene.camera = game.camOther;
 			cutscene.setGraphicSize(1290);
 			cutscene.updateHitbox();
 		});
-		cutscene.load(Paths.video('Chester'), [FunkinVideoSprite.muted]);
-		cutscene.onEnd(() -> {
+		__dsLoad(cutscene, Paths.video('Chester'), [2]);
+		__dsVideoOnEnd(cutscene, () -> {
 			game.camHUD.flash(FlxColor.RED, 2);
 		});
 		add(cutscene);
 
-		cutscene2 = new FunkinVideoSprite();
-		cutscene2.onFormat(() -> {
+		cutscene2 = __dsNewVideoSprite();
+		__dsVideoOnFormat(cutscene2, () -> {
 			cutscene2.camera = game.camOther;
 			cutscene2.setGraphicSize(1290);
 			cutscene2.updateHitbox();
 		});
-		cutscene2.load(Paths.video('ChesterEnd'), [FunkinVideoSprite.muted]);
+		__dsLoad(cutscene2, Paths.video('ChesterEnd'), [2]);
 		add(cutscene2);
 
 		game.skipCountdown = true;
@@ -911,7 +954,7 @@ function onCreatePost() {
 			game.camGame.zoom = 1;
 			game.defaultCamZoom = 1;
 			FlxTween.tween(game.camHUD, {alpha: 1}, 1);
-			cutscene.play();
+			__dsVideoPlay(cutscene);
 
 			monsterAnims.visible = false;
 			game.dad.visible = true;
@@ -997,7 +1040,7 @@ function onCreatePost() {
 		});
 
 		__dsModFuncOnce(3152, () -> {
-			cutscene2.play();
+			__dsVideoPlay(cutscene2);
 		});
 
 		__dsModSetValue("tipsySpeed", 3);
@@ -1193,7 +1236,7 @@ function deathAnimStart() {
 	FlxTween.tween(FlxG.sound.music, {volume: 0.5}, 0.2);
 	__dsWait(0.2, () -> {
 		gameovervoiceline = FlxG.sound.play(Paths.sound('gameoverlines/chester/chester_line_' + FlxG.random.int(1, 11)));
-		gameovervoiceline.play();
+		__dsVideoPlay(gameovervoiceline);
 		gameovervoiceline.onComplete = end_voiceline;
 	});
 }

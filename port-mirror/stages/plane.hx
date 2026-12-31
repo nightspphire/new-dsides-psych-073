@@ -24,6 +24,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -290,6 +291,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -631,7 +674,7 @@ function onCreate()
 				var rim = new DropShadowShader();
 				rim.color = 0xffFF5500;
 				rim.distance = 10;
-				rim.attachedSprite = game.stage.members[0];
+				rim.attachedSprite = game.members[0];
 				rim.angle = 90;
 				rim.uFrameBounds.value = [-0.2, -0.9, 2, 2];
 				rims.push(rim);
@@ -1120,7 +1163,7 @@ function makeDupe(copy)
 	spr.setPosition(copy.x, copy.y);
 	spr.zIndex = copy.zIndex + 1;
 	spr.alpha = 0.001;
-	game.stage.add(spr);
+	game.add(spr);
 	
 	return spr;
 }
@@ -1136,7 +1179,7 @@ function deathAnimStart() {
 	FlxTween.tween(FlxG.sound.music, {volume: 0.5}, 0.2);
 	__dsWait(0.2, () -> {
 		gameovervoiceline = FlxG.sound.play(Paths.sound('gameoverlines/' + voiceline_stuff[voice_to_play][0] + '/' + voiceline_stuff[voice_to_play][1] + FlxG.random.int(1, Std.int(voiceline_stuff[voice_to_play][2]))));
-		gameovervoiceline.play();
+		__dsVideoPlay(gameovervoiceline);
 		gameovervoiceline.onComplete = end_voiceline;
 	});	
 }

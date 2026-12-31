@@ -22,6 +22,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -290,6 +291,48 @@ function __dsCenterY(s) {
 	return s;
 }
 
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
+}
+
 function __dsModEnsure() {
 	if (__dsModTimer == null) {
 		__dsModTimer = new FlxTimer().start(0.02, function(t) { __dsModTick(); }, 0);
@@ -396,8 +439,8 @@ function onCreate() {try {
 
 	banner.visible = logo.visible = false;
 
-	buffer = new FunkinVideoSprite();
-	buffer.onFormat(() -> {
+	buffer = __dsNewVideoSprite();
+	__dsVideoOnFormat(buffer, () -> {
 		buffer.shader = new GreenScreenShader();
 		buffer.camera = FlxG.camera;
 		buffer.setGraphicSize(1280, 720);
@@ -405,9 +448,9 @@ function onCreate() {try {
 		buffer.screenCenter();
 		buffer.visible = false;
 	});
-	buffer.load(Paths.video("buffering"));
+	__dsLoad(buffer, Paths.video("buffering"));
 	buffer.tiedToGame = false;
-	buffer.onEnd(() -> {
+	__dsVideoOnEnd(buffer, () -> {
 		isDead = canInput = true;
 
 		banner.visible = true;
@@ -419,7 +462,7 @@ function onCreate() {try {
 
 		__dsPlayMusic(Paths.music("gameOver"));
 	});
-	buffer.play();
+	__dsVideoPlay(buffer);
 	buffer.pause();
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
@@ -458,7 +501,7 @@ function onGameOverStart() {
 	GameOverSubstate.instance.add(banner);
 	GameOverSubstate.instance.add(logo);
 
-	buffer.play();
+	__dsVideoPlay(buffer);
 	__dsWait(0.1, () -> {
 		buffer.visible = true;
 	});

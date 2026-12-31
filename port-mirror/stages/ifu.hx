@@ -23,6 +23,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -289,6 +290,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -751,14 +794,14 @@ function onCreatePost()
 		rim1.color = 0xFFde5a00;
 		rim1.distance = 50;
 		rim1.angle = -90;
-		rim1.attachedSprite = game.stage.members[0];
+		rim1.attachedSprite = game.members[0];
 		rim1.antialiasAmt = 3;
 
 		var rim2 = new DropShadowShader();
 		rim2.color = 0xFFde5a00;
 		rim2.distance = 18;
 		rim2.angle = -70;
-		rim2.attachedSprite = game.stage.members[0];
+		rim2.attachedSprite = game.members[0];
 		rim2.threshold = 0.0;
 		rim2.strength = 1.3;
 
@@ -801,8 +844,8 @@ function onCreatePost()
 
 		beatsPerZoom = 9999;
 
-		cutscene = new FunkinVideoSprite();
-		cutscene.onFormat(() -> {
+		cutscene = __dsNewVideoSprite();
+		__dsVideoOnFormat(cutscene, () -> {
 			cutscene.camera = game.camHUD;
 			cutscene.setGraphicSize(1290);
 			cutscene.updateHitbox();
@@ -820,8 +863,8 @@ function onCreatePost()
 			game.camHUD.flash(FlxColor.BLACK, 1);
 			game.camHUD.visible = true;
 		});
-		cutscene.load(Paths.video('Dlegacyintro'), [FunkinVideoSprite.muted]);
-		cutscene.onEnd(() -> {
+		__dsLoad(cutscene, Paths.video('Dlegacyintro'), [2]);
+		__dsVideoOnEnd(cutscene, () -> {
 			if(ClientPrefs.data.flashing) game.camHUD.flash(FlxColor.RED, 2);
 			else game.camHUD.flash(FlxColor.BLACK, 2);
 			game.camGame.visible = true;
@@ -844,7 +887,7 @@ function onCreatePost()
 		__dsModFuncOnce(0, ()->{
 			__dsSnapCam(__dsCharCamPos(game.dad).x - 110, __dsCharCamPos(game.dad).y - 300, true);
 			game.camGame.zoom = game.defaultCamZoom = 0.6;
-			cutscene.play();
+			__dsVideoPlay(cutscene);
 
 			toaster.velocity.set(-75, -7);
 			toaster.angularVelocity = 20;
@@ -1086,7 +1129,7 @@ function onCreatePost()
 		game.camGame.zoom = game.defaultCamZoom = 0.7;
 		game.camGame.bgColor = FlxColor.RED;
 		__dsSnapCam(__dsCharCamPos(game.dad).x - 180, __dsCharCamPos(game.dad).y);
-		for(i in game.stage.members) if(i != null && i.visible != null)
+		for(i in game.members) if(i != null && i.visible != null)
 			i.visible = false;
 
 		game.dadGroup.visible = true;

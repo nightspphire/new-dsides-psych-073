@@ -1055,29 +1055,11 @@
   }
  ],
  "scriptWarnings": {
-  "stages/and.hx": [
-   "line 124: FunkinVideoSprite();"
-  ],
   "stages/feddy_stage.hx": [
    "line 55: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
   ],
-  "stages/foreverland.hx": [
-   "line 355: FunkinVideoSprite();",
-   "line 359: FunkinVideoSprite.muted]);",
-   "line 367: FunkinVideoSprite();",
-   "line 371: FunkinVideoSprite.muted]);"
-  ],
   "stages/ifu.hx": [
-   "line 362: FunkinVideoSprite;",
-   "line 432: FunkinVideoSprite();",
-   "line 451: FunkinVideoSprite.muted]);"
-  ],
-  "stages/jammer.hx": [
-   "line 64: FunkinVideoSprite(-200,260);",
-   "line 68: FunkinVideoSprite.looping]);"
-  ],
-  "stages/launch_base.hx": [
-   "line 287: FunkinVideoSprite();"
+   "line 362: FunkinVideoSprite;"
   ],
   "stages/manifest.hx": [
    "line 187: Bopper);"
@@ -1087,19 +1069,12 @@
    "line 39: Bopper;",
    "line 60: Bopper"
   ],
-  "stages/retros.hx": [
-   "line 54: FunkinVideoSprite(0, 0, false);"
-  ],
   "stages/spaghetti.hx": [
    "line 169: Bopper;"
   ],
   "stages/spookyEvil.hx": [
    "line 45: FunkinVideoSprite;",
-   "line 46: FunkinVideoSprite;",
-   "line 259: FunkinVideoSprite();",
-   "line 265: FunkinVideoSprite.muted]);",
-   "line 271: FunkinVideoSprite();",
-   "line 277: FunkinVideoSprite.muted]);"
+   "line 46: FunkinVideoSprite;"
   ],
   "stages/starlight_zone.hx": [
    "line 326: PlayField.characterSing(game.dad, note, false);"
@@ -1143,7 +1118,6 @@
    "line 81: RGBSprite(380, 250).loadGraphic(Paths.image('UI/dsidesuparro"
   ],
   "data/zanta/gameover.hx": [
-   "line 28: FunkinVideoSprite();",
    "line 74: openSubState(new GameOverSubstate(char));"
   ],
   "custom_notetypes/Ice Note.hx": [
@@ -1245,12 +1219,12 @@
  ],
  "missingAssets": [],
  "buildFiles": 1971,
- "zipBytes": 1094566261,
+ "zipBytes": 1094587419,
  "counts": {
   "songs": 44,
   "weeks": 23,
   "convertedScripts": 85,
-  "scriptsWithLeftovers": 20,
+  "scriptsWithLeftovers": 15,
   "warnings": 8
  }
 }

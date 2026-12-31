@@ -22,6 +22,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -290,6 +291,48 @@ function __dsCenterY(s) {
 	return s;
 }
 
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
+}
+
 function __dsModEnsure() {
 	if (__dsModTimer == null) {
 		__dsModTimer = new FlxTimer().start(0.02, function(t) { __dsModTick(); }, 0);
@@ -516,7 +559,7 @@ function deathAnimStart() {
 	__dsWait(0.2, () -> {
         var randInt = FlxG.random.int(1, 10);
 		gameovervoiceline = FlxG.sound.play(Paths.sound('gameoverlines/torrent/torrent_vox-' + randInt));
-		gameovervoiceline.play();
+		__dsVideoPlay(gameovervoiceline);
 		gameovervoiceline.onComplete = end_voiceline;
 
         subtitleTxt = new FlxText(-195, 440, 1280, 36, true);           

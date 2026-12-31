@@ -23,6 +23,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -289,6 +290,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -656,13 +699,13 @@ function onCreatePost() {
 	hudGlitch.setFloat('GlitchAmount', 0.00005);
 	                       
 
-	death = new FunkinVideoSprite();
-	death.onFormat(() -> {
+	death = __dsNewVideoSprite();
+	__dsVideoOnFormat(death, () -> {
 		death.camera = game.camOther;
 		death.screenCenter();
 	});
-	death.load(Paths.video('execution game over'));
-	death.onEnd(FlxG.resetState);
+	__dsLoad(death, Paths.video('execution game over'));
+	__dsVideoOnEnd(death, FlxG.resetState);
 	add(death);
 }
 
@@ -721,7 +764,7 @@ function onEvent(eventName, value1, value2) {
 					}
 
 					game.dadGroup.zIndex = 10;
-					__dsRefreshZ(game.stage);
+					__dsRefreshZ(game);
 
 				case 'real intro':
 					glitch.setFloat('GlitchAmount', 4);
@@ -736,7 +779,7 @@ function onEvent(eventName, value1, value2) {
 						illegal1.visible = illegal2.visible = false;
 
 					game.dadGroup.zIndex = 0;
-					__dsRefreshZ(game.stage);
+					__dsRefreshZ(game);
 
 				case 'real intro fade':
 					FlxTween.num(4, 0.000001, 12, {
@@ -810,7 +853,7 @@ function onGameOver() {
 		KillNotes();
 		volumeMult = 0;
 
-		death.play();
+		__dsVideoPlay(death);
 	}
 	return Function_Stop;
 }

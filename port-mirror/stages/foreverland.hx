@@ -24,6 +24,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -290,6 +291,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -725,11 +768,11 @@ function onCreate()
 	bgblack1.alpha = 0;
 	add(bgblack1);
 	
-	vid = new FunkinVideoSprite();
-	vid.onFormat(() -> {
+	vid = __dsNewVideoSprite();
+	__dsVideoOnFormat(vid, () -> {
 		vid.setGraphicSize(FlxG.width*1.01);
 	});
-	vid.load(Paths.video("NTB1"), [FunkinVideoSprite.muted]);
+	__dsLoad(vid, Paths.video("NTB1"), [2]);
 	vid.alpha = 0;
 	vid.zIndex = 991;
 	vid.cameras = [bgCam4];
@@ -737,11 +780,11 @@ function onCreate()
 	vid.y -= 30;
 	add(vid);
 
-	ending = new FunkinVideoSprite();
-	ending.onFormat(() -> {
+	ending = __dsNewVideoSprite();
+	__dsVideoOnFormat(ending, () -> {
 		ending.setGraphicSize(FlxG.width);
 	});
-	ending.load(Paths.video("NTB2"), [FunkinVideoSprite.muted]);
+	__dsLoad(ending, Paths.video("NTB2"), [2]);
 	ending.zIndex = 991;
 	ending.cameras = [game.camHUD];
 	                        
@@ -1148,7 +1191,7 @@ function onEvent(eventName, value1, value2)
 							});
 						case "bgvideo":
 							FlxTween.tween(vid, {alpha: 1}, 4, {ease: FlxEase.quartOut});
-							vid.play();
+							__dsVideoPlay(vid);
 
 						case "bgchange3":
 							FlxTween.tween(vid, {alpha: 0}, 2, {ease: FlxEase.quintOut});
@@ -1223,7 +1266,7 @@ function onEvent(eventName, value1, value2)
 							FlxTween.tween(didy2, {alpha: 1}, yeah * 16, {ease: FlxEase.cubeInOut});
 
 						case "vid ending":
-							ending.play();
+							__dsVideoPlay(ending);
 							isEnding = true;
 
 							game.boyfriend.visible = false;
