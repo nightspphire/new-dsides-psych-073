@@ -1,0 +1,51 @@
+name: Sync Drive source and build port
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Cache raw Drive files
+        id: cache-raw
+        uses: actions/cache@v4
+        with:
+          path: raw
+          key: raw-drive-v1
+
+      - name: Install gdown
+        if: steps.cache-raw.outputs.cache-hit != 'true'
+        run: pip install gdown
+
+      - name: Download Drive folder
+        if: steps.cache-raw.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p raw
+          gdown --folder "https://drive.google.com/drive/folders/1Q4AxcmPmUhCM5_PAbDOD7DBKZu7AWMFm" -O raw --remaining-ok
+          echo "--- downloaded tree (depth 2) ---"
+          find raw -maxdepth 3 -type d | head -50
+          echo "--- meta.json locations ---"
+          find raw -name meta.json
+
+      - name: Sync text mirror and inventory
+        run: python tools/sync.py
+
+      - name: Commit mirror and inventory
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add raw-mirror inventory.json
+          git diff --cached --quiet || git commit -m "Sync Drive text files and inventory [skip ci]"
+          git push
