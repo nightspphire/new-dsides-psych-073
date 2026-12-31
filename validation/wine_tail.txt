@@ -1,0 +1,36 @@
+wine: created the configuration directory '/home/runner/.wine'
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCwasapiPlayback_open: Device init failed: 0x80070490
+Called from hxcpp::__hxcpp_main
+Called from ApplicationMain::main ApplicationMain.hx line 26
+Called from ApplicationMain::create ApplicationMain.hx line 137
+Called from openfl.display.Application::exec openfl/display/Application.hx line 130
+Called from lime.app.Application::exec lime/app/Application.hx line 150
+Called from lime._internal.backend.native.NativeApplication::exec lime/_internal/backend/native/NativeApplication.hx line 146
+Called from lime._internal.backend.native.NativeApplication::handleApplicationEvent lime/_internal/backend/native/NativeApplication.hx line 175
+Called from lime.app._Event_Int_Void::dispatch lime/_internal/macros/EventMacro.hx line 91
+Called from lime.system.ThreadPool::__update lime/system/ThreadPool.hx line 203
+Called from lime.app._Event_Dynamic_Void::dispatch lime/_internal/macros/EventMacro.hx line 91
+Called from lime._internal.backend.native.NativeHTTPRequest::localThreadPool_onError lime/_internal/backend/native/NativeHTTPRequest.hx line 468
+Called from lime.app.Promise_haxe_io_Bytes::error lime/app/Promise.hx line 149
+Called from lime.app.Promise::error lime/app/Promise.hx line 149
+Called from lime.app.Promise::error lime/app/Promise.hx line 149
+Called from lime.utils.Assets::loadLibrary lime/utils/Assets.hx line 480
+Called from lime.app.Promise_lime_utils_AssetLibrary::error lime/app/Promise.hx line 149
+Called from lime.utils.Preloader::updateProgress lime/utils/Preloader.hx line 293
+Called from lime.utils.Log::error lime/utils/Log.hx line 34
