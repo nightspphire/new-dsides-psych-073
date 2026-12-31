@@ -1,8 +1,2 @@
-mods/new-dsides/stages/spookyEvil.hx:1072: __ds onCreate error @979: Null Function Pointer
-mods/new-dsides/stages/spookyEvil.hx:39: __ds onCreate error: Null Function Pointer
-mods/new-dsides/stages/plane.hx:1514: __ds onCreate error @1057: Null Function Pointer
-mods/new-dsides/stages/plane.hx:37: __ds onCreate error: Null Function Pointer
-mods/new-dsides/stages/plane.hx:1816: __ds onCreatePost error @989: mods/new-dsides/stages/plane.hx:1611: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:37: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1611: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:1573: __ds onSongStart error @989: mods/new-dsides/stages/plane.hx:1556: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:37: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1556: Tried to access a null variable y
+mods/new-dsides/stages/spookyEvil.hx:1098: __ds onCreate error @1006: mods/new-dsides/stages/spookyEvil.hx:1013: Unknown variable: followingCams
+mods/new-dsides/stages/spookyEvil.hx:39: __ds onCreate error: mods/new-dsides/stages/spookyEvil.hx:1013: Unknown variable: followingCams
