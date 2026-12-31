@@ -92,6 +92,21 @@ function __dsNewSound() {
 	return null;
 }
 
+function __dsNewSpectogram(sound, color, size, thickness, dir) {
+	var s = new FlxSprite(0, 0);
+	try {
+		var w = size == null ? 100 : size;
+		var h = thickness == null ? 2 : thickness;
+		if (w < 1) w = 1;
+		if (h < 1) h = 1;
+		s.makeGraphic(w, h, color);
+	} catch(e:Dynamic) {
+		try { s.makeGraphic(100, 2, color); } catch(e2:Dynamic) {}
+	}
+	s.alpha = 0.4;
+	return s;
+}
+
 function __dsNewObject(?x, ?y) {
 	try {
 		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
@@ -107,6 +122,10 @@ function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
 		try { cb(tm, tm); } catch(e:Dynamic) {}
 	}, 1);
+}
+
+function __dsEndSongCb() {
+	try { game.endSong(); } catch(e:Dynamic) {}
 }
 
 function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
@@ -983,6 +1002,17 @@ RULES: List[Tuple[str, str]] = [
     (r"\bplayHUD\.reloadHealthBarColors\b", "game.reloadHealthBarColors"),
     (r"\bmodManager\.setPercent\(", "__dsModSetValue("),
     (r"([A-Za-z_][\w\.]*)\.onAnimationFrameChange\.add\(", r"__dsNoop("),
+    # --- NMV group / audio / spectrogram API ---
+    (r"\.addChar\(", ".add("),
+    (r"\.removeChar\(", ".remove("),
+    (r"\bgame\.(opponentVocals|vocals|inst)\.members\s*\[\s*0\s*\]", r"game.\1"),
+    (r"\bnew PolygonSpectogram\s*\(", "__dsNewSpectogram("),
+    (r"(?<![\w.])SPECDIRECTION\.HORIZONTAL\b", "0"),
+    (r"(?<![\w.])SPECDIRECTION\.VERTICAL\b", "1"),
+    (r"\bviz\.thickness\s*=\s*([^;\n]+);", r"__dsNoop(\1);"),
+    (r"\bviz\.waveAmplitude\s*(?:\*=|\+=|-=|=)\s*([^;\n]+);", r"__dsNoop(\1);"),
+    (r"(?<![\w.])endSong\b(?!\s*\()", "__dsEndSongCb"),
+    (r"(?<![\w.])(startCountdown|triggerEventNote)\b(?!\s*\()", r"game.\1"),
 ]
 
 CONTROL_KEYS = {
