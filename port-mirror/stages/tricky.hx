@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1047,7 +1046,7 @@ function onCreate() {try {
 	countdownDelay = 1;
 	game.camHUD.alpha = 0;
 	game.camGame.alpha = 0;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Madness');
@@ -1063,7 +1062,7 @@ function onCreatePost() {try {
 	__dsModFuncOnce(1920, () -> {
 		game.camHUD.fade(FlxColor.BLACK, 5);
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSongStart() {try {
 	__dsSnapCam(__dsCharCamPos(game.gf).x, __dsCharCamPos(game.gf).y - 400, true);
@@ -1083,7 +1082,7 @@ function onSongStart() {try {
 		__dsTween(game.camHUD, {alpha: 1}, 4);
 		game.isCameraOnForcedPos = false;
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 poop = 0.01;
 function onUpdate(elapsed) {try {
@@ -1102,7 +1101,7 @@ function onUpdate(elapsed) {try {
 			red.b = redB.color;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 isRed = false;
 
@@ -1159,5 +1158,5 @@ function opponentNoteHit(note) {try {
 				aTween = __dsTween(errSky, {alpha: 0}, 0.4);
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 

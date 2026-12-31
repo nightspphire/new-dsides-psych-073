@@ -27,8 +27,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -935,7 +934,7 @@ SweatedNotes = __dsNewTypedGroup();
 
 function onCreate(){try {
     skipArrowStartTween = true;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost(){try {
 
@@ -985,12 +984,12 @@ function onCreatePost(){try {
     insert(members.indexOf(game), judgementLine);
 
     insert(members.indexOf(game), SweatedNotes);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onUpdate(elapsed:Float)
 {try {
                                      
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function getDupe(noteData:Int):Int {
     switch(noteData) {
@@ -1110,7 +1109,7 @@ function goodNoteHit(note){try {
                 
         SweatedNotes.add(sweatedNote);
     }
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 can = true;
 lastPress = [-9999.0, -9999.0, -9999.0, -9999.0];

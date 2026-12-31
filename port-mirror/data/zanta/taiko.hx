@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -939,7 +938,7 @@ function onCreatePost()
     __dsModSetValue("opponentSwap", 1);
 
     __dsField(1).underlayAlphaMult = 0;
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSpawnNotePost(note)
 {

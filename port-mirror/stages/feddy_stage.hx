@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -961,7 +960,7 @@ function onCreate() {try {
 	money.visible = false;
 	money.antialiasing = false;
 	__dsAddBehind(money);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {	
 	__dsModSetValue("opponentSwap", 100);
@@ -969,7 +968,7 @@ function onCreatePost() {try {
 	game.reloadHealthBarColors();
 	for (i in [game.dad, game.boyfriend])
 		i.camDisplacement = 10;
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function postReceptorGeneration(){
 	__dsInitFunkinScript(__dsScriptPath('data/scripts/ourple_hud')).call('flip');
@@ -981,7 +980,7 @@ function onBeatHit() {try {
 	__dsModSetValue("flip", -0.125, 1);
 	__dsModEase(curStep + 1, curStep + 4, "squish", 0, 'backOut', 1);
 	__dsModEase(curStep + 1, curStep + 4, "flip", 0, 'backOut', 1);
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function onEvent(eventName, value1, value2)
 {try {
@@ -1005,7 +1004,7 @@ function onEvent(eventName, value1, value2)
 		money.visible = true;
 		money.animation.play('fall');
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onGameOver(){
 	game.boyfriend.cameraPosition[0] += 150;

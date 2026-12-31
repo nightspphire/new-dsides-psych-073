@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -960,7 +959,7 @@ function opponentNoteHit(note) {try {
 		return;
 
 	doNoteShit(note.noteData);
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function doNoteShit(data) {
 	var colors = [
@@ -1157,7 +1156,7 @@ function onCreatePost() {try {
 
 	game.healthBar.setColors(__dsHealthColour(game.gf), __dsHealthColour(game.boyfriend));
 	game.iconP2.changeIcon(game.gf.healthIcon);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 fuck = 0;
 e = 0;
@@ -1196,7 +1195,7 @@ function onUpdate(elapsed) {try {
 			fakeIcon.scale.set(game.iconP2.scale.x, game.iconP2.scale.y);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onBeatHit() {try {
 	if (!ClientPrefs.data.lowQuality) {
@@ -1207,7 +1206,7 @@ function onBeatHit() {try {
 		for (i in speakers.members)
 			i.onBeatHit();
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function onMoveCamera(focus) {
 	if (__dsField(1).owner == game.gf) {

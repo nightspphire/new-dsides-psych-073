@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -939,7 +938,7 @@ function onCreate() {try {
 		gum.alpha = 0;
 		gumGrp.add(gum);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function setupNote(note) {
 	note.reloadNote('gum/', 'UI/game/notes/NOTE_assets');
@@ -960,7 +959,7 @@ gumCount = 0;
 function onUpdate(elapsed) {try {
 	if (gumCount >= 3)
 		gumCount = 0;
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function goodNoteHit(note) {try {
 	if (note.noteType == 'Gum Note') {
@@ -973,5 +972,5 @@ function goodNoteHit(note) {try {
 		}
 		FlxG.sound.play(Paths.sound("splurge"));
 	}
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 

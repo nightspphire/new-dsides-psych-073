@@ -27,8 +27,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1000,7 +999,7 @@ function onCreate() {try {
 		__dsAddBehind(bright_lighting);
 	}
 	game.skipCountdown = dark;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 high_during_fresh = false;
 high_effectiveness = 0;
@@ -1082,7 +1081,7 @@ function onCreatePost() {try {
 
 		game.camGame.fade(FlxColor.BLACK, 5.5, true);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 beatboxing_on = false;
 high_timer = 0;
@@ -1147,7 +1146,7 @@ function onUpdate(elapsed) {try {
 
 	if (beatboxing_on)
 		game.defaultCamZoom = FlxMath.lerp(game.defaultCamZoom, 0.9, FlxMath.bound(elapsed * 0.7, 0, 1));
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onSongStart() {try {
 	if (PlayState.SONG.song.toLowerCase() == 'dad battle') {
@@ -1169,7 +1168,7 @@ function onSongStart() {try {
 
 		game.isCameraOnForcedPos = true;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 function onBeatHit() {try {
 	if (audience != null) {
@@ -1181,7 +1180,7 @@ function onBeatHit() {try {
 			}
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function setAudienceCheer(cheer:Bool) {
 	if (ClientPrefs.data.lowQuality)
@@ -1300,7 +1299,7 @@ function onEvent(eventName, value1, value2) {try {
 				}
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 
 

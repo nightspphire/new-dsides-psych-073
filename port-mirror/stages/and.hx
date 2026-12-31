@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1026,7 +1025,7 @@ function onCreate() {try {
 			}
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Misc');
@@ -1060,7 +1059,7 @@ function onCreatePost() {try {
 	__dsModFuncOnce(2016, () -> {
 		game.camHUD.fade(FlxColor.BLACK, 3);
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1117,7 +1116,7 @@ function onEvent(eventName, value1, value2) {try {
 						i.visible = true;
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onCountdownTick()
 {try {
@@ -1129,7 +1128,7 @@ function onCountdownTick()
 
 	if (!StringTools.contains(__dsAnimName(skrinkly), 'sing') && curBeat % 2 == 0)
 		__dsDance(skrinkly);
-} catch(__dsErr:Dynamic) { trace("__ds onCountdownTick error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCountdownTick", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCountdownTick", __dsErr); }}
 
 function onBeatHit() {try {
 	if (ClientPrefs.data.lowQuality)
@@ -1141,7 +1140,7 @@ function onBeatHit() {try {
 
 	if (!StringTools.contains(__dsAnimName(skrinkly), 'sing') && curBeat % 2 == 0)
 		__dsDance(skrinkly);
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 singAnimations = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
 
@@ -1159,7 +1158,7 @@ function onUpdate(elapsed) {try {
 				anims.remove(anim);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onMoveCamera(focus) {
 	if (!zooming)

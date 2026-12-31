@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -946,7 +945,7 @@ function onCreate() {try {
 	__dsSetZ(bgWindowNormal, 2);
 	__dsSetZ(game.dadGroup, 3);
 	__dsSetZ(game.boyfriendGroup, 3);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	game.camFollow.setPosition(1000, 500);
@@ -1028,7 +1027,7 @@ function onCreatePost() {try {
 			game.gf.skipDance = false;
 		});
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSpawnSustainSplash(splash) {
 	                                                        
@@ -1068,5 +1067,5 @@ function onUpdate(elapsed) {try {
 			__dsWait(2.1, FlxG.resetState);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 

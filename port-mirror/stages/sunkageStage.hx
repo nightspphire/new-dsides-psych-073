@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1015,7 +1014,7 @@ function onCreate() {try {
 	hole_foreground = makeSpr(-600, -130, 'layerforwhensunkydies');
 	__dsSetZ(hole_foreground, 4);
 	__dsAddBehind(hole_foreground);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function make_random_painting(?force_painting:Int = -1) {
 	paintings.kill();
@@ -1036,7 +1035,7 @@ function make_random_painting(?force_painting:Int = -1) {
 function onBeatHit() {try {
 	amy.onBeatHit(curBeat);
 	yolk.onBeatHit(curBeat);
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function breakSunk() {
 	game.camGame.shake(0.015, 0.02);
@@ -1085,14 +1084,14 @@ function onCreatePost() {try {
 			});
 		}
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 sunky_spin = false;
 
 function onUpdate(elapsed) {try {
 	if (sunky_spin)
 		game.dad.angle += 1000 * elapsed;
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1287,7 +1286,7 @@ function onEvent(eventName, value1, value2) {try {
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 can = true;
 

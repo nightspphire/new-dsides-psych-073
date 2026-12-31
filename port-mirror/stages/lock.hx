@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1014,7 +1013,7 @@ function onCreate()
 	__dsSetZ(overlay, 999);
 	overlay.alpha = 0.6;
 	__dsAddBehind(overlay);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onEvent(name, v1, v2)
 {try {
@@ -1046,7 +1045,7 @@ function onEvent(name, v1, v2)
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onCreatePost()
 {try {
@@ -1159,7 +1158,7 @@ function onCreatePost()
 		game.camGame.visible = game.camHUD.visible = false;
 		game.camOther.flash(FlxColor.WHITE, 1);
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSongStart()
 {try {
@@ -1195,7 +1194,7 @@ function onSongStart()
 		});
 
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 what = 1;
 function flash()
@@ -1225,7 +1224,7 @@ function goodNoteHit(note)
 		for(i in __dsField(0).singers)
 			__dsPlayAnimForDuration(i, 'block', 0.2, true);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 
 function noteMiss(note)
@@ -1240,4 +1239,4 @@ function noteMiss(note)
 
 			game.health -= 0.3;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds noteMiss error @" + __dsMark + ": " + __dsErr); __dsLogErr("noteMiss", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("noteMiss", __dsErr); }}

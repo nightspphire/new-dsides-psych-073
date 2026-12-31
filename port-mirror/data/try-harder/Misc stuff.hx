@@ -29,8 +29,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1027,7 +1026,7 @@ function onCreate() {try {
 	}
 
 	                   
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1094,7 +1093,7 @@ function onEvent(eventName, value1, value2) {try {
 					__dsTween(snowOverlay, {alpha: 0.95}, 4.25, {ease: FlxEase.cubeOut});
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onUpdate(elapsed) {try {
 	textevil.x = ((1280 / 2) - (textevil.width / 2)) + iconY;
@@ -1115,11 +1114,11 @@ function onUpdate(elapsed) {try {
 			game.camGame.scroll.y = game.camGame.scroll.y - displacementy;
 			game.camGame.angle = displacementcam;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onStepHit() {try {
 	iconY = FlxG.random.float(-2, 2);
-} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
 
 count = 0;
 function goodNoteHit(note)
@@ -1140,4 +1139,4 @@ function goodNoteHit(note)
             __dsAddBehind(card);
         }
     }
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}

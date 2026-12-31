@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -973,7 +972,7 @@ function onCreate() {try {
 	});
 	__dsVideoPlay(buffer);
 	buffer.pause();
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 can = true;
 
@@ -1016,7 +1015,7 @@ function onGameOverStart() {try {
 	});
 
 	return Function_Stop;
-} catch(__dsErr:Dynamic) { trace("__ds onGameOverStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverStart", __dsErr); }}
 
 function onGameOverConfirm()
 	return Function_Stop;
@@ -1047,7 +1046,7 @@ function onUpdate(e) {try {try {
 			});
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }} catch(__dsErr:Dynamic) { trace("__ds onGameOverConfirm error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverConfirm", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverConfirm", __dsErr); }}
 
 function onBeatHit() {try {
 	if (canInput) {
@@ -1056,5 +1055,5 @@ function onBeatHit() {try {
 
 		__dsTween(logo.scale, {x: 0.5, y: 0.5}, 0.2, {ease: FlxEase.circOut});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 

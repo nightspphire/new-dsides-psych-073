@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -973,14 +972,14 @@ function onCreate() {try {
 	__dsSetZ(game.iconP1, 2);
 	__dsSetZ(game.iconP2, 2);
 	__dsRefreshZ(game);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onBeatHit() {try {
 	if (PlayState.SONG.song.toLowerCase() == 'dguy')
 		game.iconP2.flipX = !game.iconP2.flipX;
 	else if (PlayState.SONG.song.toLowerCase() == 'lore')
 		game.iconP1.flipX = !game.iconP1.flipX;
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function flip() {
 	flipped = true;

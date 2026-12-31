@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -953,7 +952,7 @@ function onCreate() {try {
 	mem2.alpha = 0.5;
 
 	watermark = cnTxt(9, 48, 'Luis Engine v1.0.1 (Experimental Build)\nCommit 6767 (g0obyR4m)', 12);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function cnTxt(x:Float, y:Float, text:String, size:Int) {
 	var text = __dsNewText(x, y, 0, text);
@@ -997,14 +996,14 @@ function onUpdate(e) {try {
 		for (i in grp)
 			i.camera = FlxG.camera;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onDestroy() {try {
 	for (i in grp)
 		i = FlxDestroyUtil.destroy(i);
 
 	DebugDisplay.instance.visible = DebugDisplay.instance.canUpdate = true;
-} catch(__dsErr:Dynamic) { trace("__ds onDestroy error @" + __dsMark + ": " + __dsErr); __dsLogErr("onDestroy", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onDestroy", __dsErr); }}
 
                                                                                 
                                                                  

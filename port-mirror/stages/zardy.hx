@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1001,7 +1000,7 @@ function onCreate() {try {
 		colorcorrection.setFloat('customgreen', 0.0);
 		colorcorrection.setFloat('customblue', 0.0);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function tweenCCVal(vari, val, time, ease) {
 	FlxTween.num(colorcorrection.getFloat(vari), val, time, {
@@ -1132,7 +1131,7 @@ function onCreatePost() {try {
 
 	if (ClientPrefs.data.shaders && !ClientPrefs.data.lowQuality && ClientPrefs.data.flashing)
 		__dsCamAddShader(game.camGame, mesmer);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function goodNoteHit(note) {try {
 	if (note.noteType == 'Alt Animation') {
@@ -1142,7 +1141,7 @@ function goodNoteHit(note) {try {
 	}
 
 	game.reloadHealthBarColors();
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 can = true;
 fuck = false;
@@ -1184,7 +1183,7 @@ function onUpdate(elapsed) {try {
 			__dsWait(2.1, FlxG.resetState);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1224,5 +1223,5 @@ function onEvent(eventName, value1, value2) {try {
 				});
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 

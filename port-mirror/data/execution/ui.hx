@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -977,7 +976,7 @@ function onCreate() {try {
 			__dsModSetValue("transformX", -50);
 		});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	game.skipCountdown = true;
@@ -1091,16 +1090,16 @@ function onCreatePost() {try {
 	__dsAddBehind(illegaltext);
 
 	__dsRefreshZ();
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onDestroy() {try {
 	ClientPrefs.loadPrefs();
-} catch(__dsErr:Dynamic) { trace("__ds onDestroy error @" + __dsMark + ": " + __dsErr); __dsLogErr("onDestroy", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onDestroy", __dsErr); }}
 
 function opponentNoteHit(note)
 {try {
 	if(note.isSustainNote) note.alpha = 0;
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onSpawnNotePost(note) {
 	if (!fucked_up)
@@ -1206,7 +1205,7 @@ function onEvent(eventName, value1, value2) {try {
 					game.camHUD.fade(FlxColor.BLACK, 5);
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 iconScale = 1;
 
@@ -1268,7 +1267,7 @@ function onUpdate(elapsed) {try {
 			game.camFollow.x = 326;
 			game.camFollow.y = 375;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onUpdatePost(elapsed)
 {try {
@@ -1283,7 +1282,7 @@ function onUpdatePost(elapsed)
 			icon.origin.y = 0;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdatePost", __dsErr); }}
 
 cam_focussing_on = '';
 
@@ -1305,7 +1304,7 @@ function onBeatHit() {try {
 		icon.setGraphicSize(Std.int(icon.width + 30));
 		icon.updateHitbox();
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function weirdLetterRating(misses, bads, shits, goods) {
 	var ranking:String = '';

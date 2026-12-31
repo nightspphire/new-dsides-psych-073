@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1042,7 +1041,7 @@ function onCreatePost() {try {
 
 	cameraSpeed = 1.8;
 	__dsPlayAnim(scene, 'anim');
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onUpdate(elapsed)
 {try {
@@ -1051,7 +1050,7 @@ function onUpdate(elapsed)
 			end();
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function end()
 {
@@ -1091,5 +1090,5 @@ function end()
 function onStartCountdown() {try {
 	if (cutscene)
 		return Function_Stop;
-} catch(__dsErr:Dynamic) { trace("__ds onStartCountdown error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStartCountdown", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onStartCountdown", __dsErr); }}
 

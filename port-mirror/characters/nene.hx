@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -955,7 +954,7 @@ function onCreate(){try {
     a_bot_dark.animation.addByPrefix('idle', 'ABotSpeaker', 24, false);
     a_bot_dark.animation.play('idle');
     abot.add(a_bot_dark);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost(){try {
     __dsSetZ(game.dadGroup, __dsZ(game.dadGroup) + (1));
@@ -993,7 +992,7 @@ function onCreatePost(){try {
 
         pink = new FlxSprite(55, 417).makeGraphic(a_bot_screen.width, 1, __dsHealthColour(game.boyfriend));
         abot.insert(1, pink);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSongStart(){try {
     if(ClientPrefs.data.lowQuality || false) return;
@@ -1001,7 +1000,7 @@ function onSongStart(){try {
     green.visible = false;
     pink.visible = false;
     purp.visible = false;
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 inTunnel = false;
 
@@ -1011,5 +1010,5 @@ function onUpdate(elapsed){try {
     a_bot_dark.visible = inTunnel;
     a_bot.visible = !inTunnel;
     a_bot_screen.color = (inTunnel) ? 0xFF414141 : FlxColor.WHITE; 
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 

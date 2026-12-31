@@ -27,8 +27,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1319,19 +1318,19 @@ function onCreate()
 	}
 	
 	holdSubdivisions = ClientPrefs.data.lowQuality ? 1 : 2;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onBeatHit()
 {try {
 	for (i in bgDoods)
 		__dsDance(i, true);
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function onCountdownTick()
 {try {
 	for (i in bgDoods)
 		__dsDance(i, true);
-} catch(__dsErr:Dynamic) { trace("__ds onCountdownTick error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCountdownTick", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCountdownTick", __dsErr); }}
 
 function onUpdate(elapsed)
 {try {
@@ -1347,7 +1346,7 @@ function onUpdate(elapsed)
 			bgHenchmen.y = FlxMath.lerp(bgHenchmen.y, 30 + (-70 * f2), elapsed * 5);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onSongStart()
 {try {
@@ -1378,7 +1377,7 @@ function onSongStart()
 			game.camGame.visible = true;
 			__dsTween(game.camGame, {zoom: 0.775}, 2.8, {ease: FlxEase.quadOut});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 function onStepHit()
 {try {
@@ -1399,7 +1398,7 @@ function onStepHit()
 				game.camGame.alpha = 0;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
 
 
 function onCreatePost()
@@ -1621,7 +1620,7 @@ function onCreatePost()
 			});
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 FADE_TIME = 100;
 

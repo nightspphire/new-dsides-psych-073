@@ -27,8 +27,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1189,7 +1188,7 @@ function onCreate() {try {
 		item.visible = false;
 		__dsAddBehind(item);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/EXE');
@@ -1223,7 +1222,7 @@ function onCreatePost() {try {
 	__dsLoad(death, Paths.video('execution game over'));
 	__dsVideoOnEnd(death, FlxG.resetState);
 	__dsAddBehind(death);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1341,11 +1340,11 @@ function onEvent(eventName, value1, value2) {try {
 					amycorpse.animation.play('turn');
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onSpawnNote(note) {try {
 	note.reloadNote();
-} catch(__dsErr:Dynamic) { trace("__ds onSpawnNote error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSpawnNote", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSpawnNote", __dsErr); }}
 
 function onUpdate(elapsed) {try {
 	totalElapsed += elapsed;
@@ -1354,11 +1353,11 @@ function onUpdate(elapsed) {try {
 	if (ClientPrefs.data.lowQuality)
 		return;
 	firecolor.alpha = fire.alpha;
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onDestroy() {try {
 	FlxG.game.setFilters([]);
-} catch(__dsErr:Dynamic) { trace("__ds onDestroy error @" + __dsMark + ": " + __dsErr); __dsLogErr("onDestroy", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onDestroy", __dsErr); }}
 
 can = true;
 

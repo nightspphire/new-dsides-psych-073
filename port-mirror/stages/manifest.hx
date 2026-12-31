@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1100,7 +1099,7 @@ function onCreate() {try {
 
 	if(ClientPrefs.data.shaders)
 		__dsCamAddShader(game.camGame, sat3);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function setupSpit(spit) {
 	spit.frames = (Paths.getSparrowAtlas('characters/Dusk/manifest/spit'));
@@ -1126,7 +1125,7 @@ function opponentNoteHit(note) {try {
 
 	__dsPlayAnim(spit, dir);
 	spit.setPosition(game.dad.x + positions[note.noteData][0], game.dad.y + positions[note.noteData][1]);
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onSpawnNotePost(note)
 	if (__dsLane(note) == 1)
@@ -1161,7 +1160,7 @@ function onSongStart() {try {
 		__dsTween(game.camFollow, {y: -2250}, 13, {startDelay: 2, ease: FlxEase.quartInOut});
 		__dsTween(game.camGame, {zoom: 0.7}, 18, {ease: FlxEase.quadInOut});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Dusk');
@@ -1324,7 +1323,7 @@ function onCreatePost() {try {
 
 	                                    
 	                                                                                  
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 twns = [];
 
 function onEvent(name, v1, v2) {try {
@@ -1416,13 +1415,13 @@ function onEvent(name, v1, v2) {try {
 					game.camGame.angle = (Std.parseFloat(v2) != 0.0) ? (game.camGame.angle - 2) : 0;
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onUpdate(e)
 {try {
 	if(ClientPrefs.data.flashing)
 		yellow.alpha = MathUtil.fpsLerp(yellow.alpha, 0.001, e*12);
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 
 function tweenColorThing(variable, value, time)

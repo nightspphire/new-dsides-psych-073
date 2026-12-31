@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -944,7 +943,7 @@ function onCreate()
 {try {
     hasNormal = __dsPluginCall('AchievementManager', 'get', [normalAC]);
     hasFC = __dsPluginCall('AchievementManager', 'get', [FCAC]);
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 list = [];
 accCheck = false;
@@ -998,4 +997,4 @@ function onEndSong()
             return Function_Stop;
         }
     }
-} catch(__dsErr:Dynamic) { trace("__ds onEndSong error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEndSong", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEndSong", __dsErr); }}

@@ -29,8 +29,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -997,7 +996,7 @@ function onStartCountdown() {try {
 		playCutscene();
 		return Function_Stop;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onStartCountdown error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStartCountdown", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onStartCountdown", __dsErr); }}
 
 function makeStageSprite(x, y, name, dir) {
 	var sprite = new FlxSprite(x, y);
@@ -1123,7 +1122,7 @@ function onCreate() {try {
 	black_screen.camera = game.camOther;
 
 	songStartCallback = game.startCountdown;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	if (ClientPrefs.data.lowQuality)
@@ -1164,7 +1163,7 @@ function onCreatePost() {try {
 	transition2.updateHitbox();
 	transition2.x += transition2.width;
 	__dsAddBehind(transition2);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 cutscene = false;
 
@@ -1375,7 +1374,7 @@ function onUpdate(elapsed) {try {
 			endCutscene(true);
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onUpdatePost(elapsed) {try {
 	if (0.4 >= game.health && !nene_readytokill) {
@@ -1390,7 +1389,7 @@ function onUpdatePost(elapsed) {try {
 		nene_readytokill = false;
 		__dsPlayAnimForDuration(game.gf, 'knife3', 0.5, true);
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdatePost", __dsErr); }}
 
 ad = false;
 
@@ -1411,14 +1410,14 @@ function goodNoteHit(note) {try {
 
 	if (combo % 50 == 0 && !note.isSustainNote && !nene_readytokill)
 		__dsPlayAnimForDuration(game.gf, combo >= 100 ? 'cheer2' : 'cheer1', 0.7, true);
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 function noteMiss(note) {try {
 	if (previous_combo > 10 && !nene_readytokill) {
 		__dsPlayAnimForDuration(game.gf, 'sad', 1.1, true);
 	}
 	previous_combo = combo;
-} catch(__dsErr:Dynamic) { trace("__ds noteMiss error @" + __dsMark + ": " + __dsErr); __dsLogErr("noteMiss", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("noteMiss", __dsErr); }}
 
 middle_cam = false;
 
@@ -1484,7 +1483,7 @@ function onEvent(eventName, value1, value2) {try {
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 confirmed = false;
 
@@ -1524,7 +1523,7 @@ function onGameOverStart() {try {
 		death_retry.setPosition(GameOverSubstate.instance.boyfriend.x + 530, GameOverSubstate.instance.boyfriend.y + 50);
 		GameOverSubstate.instance.add(death_retry);
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onGameOverStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverStart", __dsErr); }}
 
 
 function onGameOverConfirm() {try {
@@ -1534,5 +1533,5 @@ function onGameOverConfirm() {try {
 	death_retry.alpha = 1;
 
 	FlxG.camera.fade(2, FlxColor.BLACK, FlxG.resetState);
-} catch(__dsErr:Dynamic) { trace("__ds onGameOverConfirm error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverConfirm", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverConfirm", __dsErr); }}
 

@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1217,7 +1216,7 @@ function onCreatePost() {try {
 		for (i in poop)
 			i.visible = false;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	if (value2 == 'mobian_bf' && !ClientPrefs.data.hideHud) {
@@ -1257,11 +1256,11 @@ function onEvent(eventName, value1, value2) {try {
 		for (i in [clockStick, timeShadow, timeText, timeGraphic, clock])
 			i.visible = ClientPrefs.data.timeBarType != 'Disabled';
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function onCreate() {try {
 	                     
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onUpdate(elapsed) {try {
 	if (!ClientPrefs.data.hideHud) {
@@ -1382,7 +1381,7 @@ function onUpdate(elapsed) {try {
 			chud.color = 0xffB7FF59;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function goodNoteHit(note) {try {
 	if (note.isSustainNote == false && !ClientPrefs.data.hideHud) {
@@ -1394,7 +1393,7 @@ function goodNoteHit(note) {try {
 		__dsTween(ratingsText, {x: 30}, 1, {ease: FlxEase.expoOut});
 		__dsTween(ratingsText, {x: -200}, 1, {startDelay: 1, ease: FlxEase.quadIn});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 function onBeatHit() {try {
 	if (!ClientPrefs.data.hideHud) {
@@ -1413,7 +1412,7 @@ function onBeatHit() {try {
 			clockTuah = 0;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function onPopUpScore(note, rating) {
 	if (!ClientPrefs.data.hideHud)

@@ -26,8 +26,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1001,7 +1000,7 @@ function onCreatePost() {try {
 
 	for (i in iceReceptors)
 		i.visible = false;
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function setupNote(note) {
 	note.reloadNote('ice/', 'UI/game/notes/NOTE_assets');
@@ -1039,7 +1038,7 @@ function goodNoteHit(note) {try {
 
 		FlxG.sound.play(Paths.sound('ice/freeze'));
 	}
-} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
 
 function struggle() {
 	FlxG.sound.play(Paths.sound('ice/struggle'));
@@ -1126,7 +1125,7 @@ function onUpdate(elapsed) {try {
 			}
 		});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function makeIceChunk() {
 	var dir = FlxG.random.bool(50) ? 1 : -1;
@@ -1180,5 +1179,5 @@ function onKeyPress(key) {try {
 		if (frozenCounter >= 5)
 			breakout();
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onKeyPress error @" + __dsMark + ": " + __dsErr); __dsLogErr("onKeyPress", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onKeyPress", __dsErr); }}
 

@@ -27,8 +27,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1041,7 +1040,7 @@ function onCreate() {try {
 	__dsAddBehind(upnext);
 
 	countdownDelay = 1;
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Modcharts');
@@ -1072,7 +1071,7 @@ function onCreatePost() {try {
 		});
 	});
 	__dsModFuncOnce(1436, end1);
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function end1() {
 	game.camGame.fade(FlxColor.BLACK, 0.25);
@@ -1149,7 +1148,7 @@ function onStartCountdown() {try {
 
 		return Function_Stop;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onStartCountdown error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStartCountdown", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onStartCountdown", __dsErr); }}
 
 function endCutscene() {
 	cutscene = false;
@@ -1310,7 +1309,7 @@ function onEvent(name, v1, v2) {try {
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 colors = [0xFFC24B99, 0xFF00FFFF, 0xFF12FA05, 0xFFF9393F];
 colorInd = -1;
@@ -1326,7 +1325,7 @@ function onBeatHit() {try {
 		flash.color = colors[colorInd];
 		flash.alpha = 1;
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 t = 0;
 
@@ -1354,5 +1353,5 @@ function onUpdate(elapsed) {try {
 		game.camHUD.y = (Math.abs(Math.sin(t)) * -15);
 	} else
 		game.camHUD.y = 0;
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 

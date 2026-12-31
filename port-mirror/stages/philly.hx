@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1096,7 +1095,7 @@ function onCreate() {try {
 		__dsAddBehind(overlay2);
 	}
 
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 high_shader = null;
 contrast = null;
@@ -1178,7 +1177,7 @@ function onCreatePost() {try {
 	blur = __dsNewBlurFilter(0,0);
 	game.camHUD.filters = [blur];
 
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 blammed_lights = false;
 high_timer = 0;
@@ -1206,7 +1205,7 @@ function onUpdate(elapsed) {try {
 			high_effectiveness = FlxMath.lerp(high_effectiveness, blammed_lights ? 0.1 : 0, FlxMath.bound(elapsed * 3, 0, 1));
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function endCutscene() {
 	for (i in game.members)
@@ -1275,12 +1274,12 @@ function car_drive(local_curBeat) {
 function onPause() {try {
 	if (car_sound != null)
 		car_sound.pause();
-} catch(__dsErr:Dynamic) { trace("__ds onPause error @" + __dsMark + ": " + __dsErr); __dsLogErr("onPause", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onPause", __dsErr); }}
 
 function onResume() {try {
 	if (car_sound != null)
 		car_sound.resume();
-} catch(__dsErr:Dynamic) { trace("__ds onResume error @" + __dsMark + ": " + __dsErr); __dsLogErr("onResume", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onResume", __dsErr); }}
 
 function onBeatHit() {try {
 	if (ClientPrefs.data.lowQuality)
@@ -1303,7 +1302,7 @@ function onBeatHit() {try {
 			blammed_light();
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 function opponentNoteHit(note) {try {
 	switch (note.noteType) {
@@ -1319,7 +1318,7 @@ function opponentNoteHit(note) {try {
 				game.dad.specialAnim = true;
 			});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1344,7 +1343,7 @@ function onEvent(eventName, value1, value2) {try {
 				});
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 cT = null;
 function blammed_light() {

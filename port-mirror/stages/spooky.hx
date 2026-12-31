@@ -28,8 +28,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1004,7 +1003,7 @@ function onCreate() {try {
 
 	if(PlayState.SONG.song.toLowerCase() == 'spookeez')
 		songStartCallback = delay_start_4_spookeez;		
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 
 automatedStrikes = true;
@@ -1071,7 +1070,7 @@ function onCreatePost() {try {
 				blue.setFloat('hueBlend', 1);
 
 		}
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSongStart()
 {try {
@@ -1118,7 +1117,7 @@ function onSongStart()
 	}
 	
 
-} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
 
 lightning_array = [bf_dark, gf_dark, kids_dark];
 
@@ -1127,7 +1126,7 @@ function onUpdate(elapsed) {try {
 
 	if (dark)
 		__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onUpdatePost(elapsed) {try {
 	if(ClientPrefs.data.lowQuality) return;
@@ -1137,7 +1136,7 @@ function onUpdatePost(elapsed) {try {
 		__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
 		__dsPlayAnim(kids_dark, __dsAnimName(game.dad), true, false, __dsCurFrame(game.dad));
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdatePost", __dsErr); }}
 
 function startCharacterPos(char) {
 	char.x += char.positionArray[0];
@@ -1153,7 +1152,7 @@ function opponentNoteHit(note) {try {
 			game.dad.specialAnim = true;
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onBeatHit() {try {
 	if(ClientPrefs.data.lowQuality) return;
@@ -1161,7 +1160,7 @@ function onBeatHit() {try {
 	if (curBeat == nextStrike && automatedStrikes) {
 		strike_lightning();
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
 
 lightning_timer = 0.9;
 
@@ -1266,7 +1265,7 @@ function onEvent(eventName, value1, value2) {try {
 				});
 		}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 
 
