@@ -297,6 +297,14 @@ function __dsScriptPath(name) {
 	return name;
 }
 
+function __dsCapitalize(s) {
+	try {
+		s = '' + s;
+		if (s.length > 0) return s.charAt(0).toUpperCase() + s.substr(1);
+	} catch(e:Dynamic) {}
+	return s;
+}
+
 function __dsScriptCall(n) { return null; }
 function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
 
@@ -966,7 +974,7 @@ function onCreate()
 			__dsAddBehind(cloud3);
 		}
 
-		if (songName.toLowerCase() == 'satin panties')
+		if (PlayState.SONG.song.toLowerCase() == 'satin panties')
 		{
 			bgHenchmen.x -= 45;
 			bgHenchmen.y -= 800;
@@ -1108,13 +1116,13 @@ function onCreate()
 	for (i in bgDoods)
 		__dsDance(i);
 
-	if (songName.toLowerCase() == 'satin panties' || songName.toLowerCase() == 'awooga')
+	if (PlayState.SONG.song.toLowerCase() == 'satin panties' || PlayState.SONG.song.toLowerCase() == 'awooga')
 	{
 		game.skipCountdown = true;
 		countdownDelay = 0.9;
 	}
 	
-	if (songName.toLowerCase() == 'awooga') makeAwoogaFade();
+	if (PlayState.SONG.song.toLowerCase() == 'awooga') makeAwoogaFade();
 	
 	if (dark)
 	{

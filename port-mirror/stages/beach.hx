@@ -297,6 +297,14 @@ function __dsScriptPath(name) {
 	return name;
 }
 
+function __dsCapitalize(s) {
+	try {
+		s = '' + s;
+		if (s.length > 0) return s.charAt(0).toUpperCase() + s.substr(1);
+	} catch(e:Dynamic) {}
+	return s;
+}
+
 function __dsScriptCall(n) { return null; }
 function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
 
@@ -799,14 +807,14 @@ function onCreate() {try {
 		bgCameos = __dsNewGroup(0,80);
 
 		var bg_chars:Array<String>;
-		switch(songName){
+		switch(PlayState.SONG.song){
 			case "Boom Bash": bg_chars = boom_bash_cameos[0];
 			case "Overhead": bg_chars = overhead_cameos[0];
 		}
 		var id = -1;
 		for (i in bg_chars) {
 			id += 1;
-			var spr = makeBackSprite(id, 'cameos' + (songName == 'Overhead' ? '2' : ''));
+			var spr = makeBackSprite(id, 'cameos' + (PlayState.SONG.song == 'Overhead' ? '2' : ''));
 			spr.animation.addByPrefix('idle', i, 24, true);
 			spr.animation.play('idle');
 			bgCameos.add(spr);
@@ -830,14 +838,14 @@ function onCreate() {try {
 		__dsAddBehind(frontCameos);
 
 		var fg_chars:Array<String>;
-		switch(songName){
+		switch(PlayState.SONG.song){
 			case "Boom Bash": fg_chars = boom_bash_cameos[1];
 			case "Overhead": fg_chars = overhead_cameos[1];
 		}
 		var id = -1;
 		for (i in fg_chars) {
 			id += 1;
-			var spr = makeFrontSprite(id, 'cameos' + (songName == 'Overhead' ? '2' : ''));
+			var spr = makeFrontSprite(id, 'cameos' + (PlayState.SONG.song == 'Overhead' ? '2' : ''));
 			spr.animation.addByPrefix('idle', i, 24, true);
 			spr.animation.play('idle');
 			frontCameos.add(spr);

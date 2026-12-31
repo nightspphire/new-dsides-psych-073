@@ -298,6 +298,14 @@ function __dsScriptPath(name) {
 	return name;
 }
 
+function __dsCapitalize(s) {
+	try {
+		s = '' + s;
+		if (s.length > 0) return s.charAt(0).toUpperCase() + s.substr(1);
+	} catch(e:Dynamic) {}
+	return s;
+}
+
 function __dsScriptCall(n) { return null; }
 function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
 
@@ -807,7 +815,7 @@ function onCreate() {try {
 		__dsAddBehind(eyeball);
 	}
 
-	if(songName.toLowerCase() == 'spookeez')
+	if(PlayState.SONG.song.toLowerCase() == 'spookeez')
 		songStartCallback = delay_start_4_spookeez;		
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 

@@ -7,7 +7,13 @@
   "song bobos-chicken: no vocals; needsVoices=false",
   "song performance: no vocals; needsVoices=false",
   "song soretro: normal chart missing, using hard",
-  "song soretro: easy chart missing, using normal"
+  "song soretro: easy chart missing, using normal",
+  "verify: legacy: chart legacy-easy.json has 648 malformed notes",
+  "verify: legacy: chart legacy.json has 648 malformed notes",
+  "verify: legacy: chart legacy-hard.json has 648 malformed notes",
+  "verify: monster: chart monster-easy.json has 47 malformed notes",
+  "verify: monster: chart monster.json has 47 malformed notes",
+  "verify: monster: chart monster-hard.json has 47 malformed notes"
  ],
  "songs": {
   "115-jammer": {
@@ -1160,13 +1166,22 @@
   "custom_notetypes/ReloadNote.hx"
  ],
  "missingAssets": [],
+ "verifyErrors": [
+  "legacy: chart legacy-easy.json has 648 malformed notes",
+  "legacy: chart legacy.json has 648 malformed notes",
+  "legacy: chart legacy-hard.json has 648 malformed notes",
+  "monster: chart monster-easy.json has 47 malformed notes",
+  "monster: chart monster.json has 47 malformed notes",
+  "monster: chart monster-hard.json has 47 malformed notes"
+ ],
  "buildFiles": 2013,
- "zipBytes": 1262866375,
+ "zipBytes": 1262870394,
  "counts": {
   "songs": 44,
   "weeks": 23,
   "convertedScripts": 85,
   "scriptsWithLeftovers": 3,
-  "warnings": 8
+  "warnings": 14,
+  "verifyErrors": 6
  }
 }

@@ -298,6 +298,14 @@ function __dsScriptPath(name) {
 	return name;
 }
 
+function __dsCapitalize(s) {
+	try {
+		s = '' + s;
+		if (s.length > 0) return s.charAt(0).toUpperCase() + s.substr(1);
+	} catch(e:Dynamic) {}
+	return s;
+}
+
 function __dsScriptCall(n) { return null; }
 function __dsInitFunkinScript(p) { return { call: __dsScriptCall }; }
 
@@ -810,7 +818,7 @@ function onCreatePost() {try {
 		+ 50, 0,
 		PlayState.SONG.song.toLowerCase()
 		+ " - "
-		+ CoolUtil.capitalize(Difficulty.getCurrentDifficultyString())
+		+ __dsCapitalize(Difficulty.getString())
 		+ " | KE 1.5.4", 16);
 	kadeEngineWatermark.setFormat(Paths.font("vcr.ttf"), 16, FlxColor.WHITE, FlxTextAlign.RIGHT, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	kadeEngineWatermark.cameras = [game.camHUD];
