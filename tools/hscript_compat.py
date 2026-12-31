@@ -1717,7 +1717,7 @@ def _wrap_function_body(code: str, funcname: str) -> str:
     wrapped = (
         "try {"
         + body
-        + "} catch(__dsErr:Dynamic) { trace(\"__ds " + funcname + " error @" + __dsMark + \": \" + __dsErr); __dsLogErr(\"" + funcname + "\", __dsErr); }"
+        + '} catch(__dsErr:Dynamic) { trace("__ds ' + funcname + ' error @" + __dsMark + ": " + __dsErr); __dsLogErr("' + funcname + '", __dsErr); }'
     )
     return code[: open_idx + 1] + wrapped + code[close_idx:]
 
