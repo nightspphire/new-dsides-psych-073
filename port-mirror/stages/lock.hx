@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import ools;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -345,7 +347,7 @@ function __dsPluginCall(plugin, func, ?args) {
 final intro = true;
 
 function onCreate()
-{
+{try {
 	var sky = new FlxSprite().loadGraphic(Paths.image('backgrounds/lock/sky'));
 	sky.scrollFactor.set(0.3,0.3);
 	sky.setScale(1.5, 1.5);
@@ -430,7 +432,7 @@ function onCreate()
 	overlay.zIndex = 999;
 	overlay.alpha = 0.6;
 	add(overlay);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onEvent(name, v1, v2)
 {
@@ -508,7 +510,7 @@ function onCreatePost()
 		});
 	}
 
-	game.boyfriend.onAnimationFrameChange.add((anim, frame)->{
+	__dsNoop((anim, frame)->{
 		switch(anim)
 		{
 			case 'intro':

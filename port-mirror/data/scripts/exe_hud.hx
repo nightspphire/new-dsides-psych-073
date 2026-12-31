@@ -1,9 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import text.FlxText;
-import math.FlxMath;
-import util.FlxStringUtil;
-import utils.MathUtil;
 import flixel.text.FlxText;
+import flixel.math.FlxMath;
+import flixel.util.FlxStringUtil;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -641,8 +642,8 @@ function onEvent(eventName, value1, value2) {
 			chud
 		];
 
-		game.showRating = false;
-		game.showRatingNum = false;
+;
+;
 		game.ratingGraphic.visible = false;
 		__dsHudRemove(__dsRatingGroup());
 
@@ -656,9 +657,9 @@ function onEvent(eventName, value1, value2) {
 	}
 }
 
-function onCreate() {
+function onCreate() {try {
 	                     
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onUpdate(elapsed) {
 	if (!ClientPrefs.data.hideHud) {
@@ -666,8 +667,8 @@ function onUpdate(elapsed) {
 
 		           
 
-		game.showRating = false;
-		game.showRatingNum = false;
+;
+;
 
 		clock.angle = FlxMath.lerp(clock.angle, clockAngle, FlxMath.bound(elapsed * 5, 0, 1));
 

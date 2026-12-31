@@ -1,7 +1,9 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import backend.Conductor;
-import objects.Bopper;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -347,7 +349,7 @@ function __dsPluginCall(plugin, func, ?args) {
 var str = 'backgrounds/spag/';
 var cutscene = PlayState.isStoryMode;
 
-function onCreate() {
+function onCreate() {try {
 	var bg = new FlxSprite(-900, -300).loadGraphic(Paths.image(str + 'bg'));
 	bg.setScale(0.85, 0.85);
 	add(bg);
@@ -436,7 +438,7 @@ function onCreate() {
 	add(upnext);
 
 	countdownDelay = 1;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/Modcharts');

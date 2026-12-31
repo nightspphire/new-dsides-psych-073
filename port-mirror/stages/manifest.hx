@@ -1,9 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import backend.Conductor;
-import objects.Bopper;
-import filters.ShaderFilter;
-import utils.MathUtil;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -402,7 +403,7 @@ function setupShaders()
 final directions = ['left', 'down', 'up', 'right'];
 var spitGrp = new FlxTypedGroup();
 
-function onCreate() {
+function onCreate() {try {
 	if(ClientPrefs.data.shaders)
 		setupShaders();
 	game.skipCountdown = intro;
@@ -496,7 +497,7 @@ function onCreate() {
 
 	if(ClientPrefs.data.shaders)
 		game.camGame.addShader(sat3);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function setupSpit(spit) {
 	spit.frames = (Paths.getSparrowAtlas('characters/Dusk/manifest/spit'));

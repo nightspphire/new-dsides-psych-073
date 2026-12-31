@@ -1,15 +1,12 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import game.shaders.DropShadowShader;
-import utils.MathUtil;
-import backend.plugins.ModPlugin;
-import states.FreeplayState;
-import objects.Bopper;
-import FlxObject;
-import math.FlxRect;
-import addons.text.FlxTypeText;
-import flixel.text.FlxText;
-import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
+import flixel.math.FlxRect;
+import flixel.addons.text.FlxTypeText;
+import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
+import flixel.group.FlxSpriteGroup;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
@@ -397,7 +394,7 @@ var speaker:FlxSprite;
 var ropes:FlxSprite;
 var overlay:FlxSprite;
 
-function onCreate() {
+function onCreate() {try {
 	sky_backdrop = makeStageSprite(bg_pos[0] + 1480, bg_pos[1] + 1000, 'skybackdrop');
 	sky_backdrop.scrollFactor.set(0.22, 0.22);
 	sky_backdrop.scale.set(1.8, 1.8);
@@ -474,7 +471,7 @@ function onCreate() {
 	
 	game.skipCountdown = true;
 	songEndCallback = test;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function test() {
 	game.boyfriend.active = false;
@@ -702,8 +699,8 @@ function onUpdate(elapsed){
 	if(can_restart){
 		hud_mouse.setPosition(FlxG.mouse.gameX, FlxG.mouse.gameY);
 
-		if(controls.ACCEPT) end_game_over('retry');
-		if(controls.BACK) end_game_over('menu');
+		if(keyJustPressed('accept')) end_game_over('retry');
+		if(keyJustPressed('back')) end_game_over('menu');
 
 		retry_arrow.scale.set(FlxMath.lerp(retry_arrow.scale.x, (click_button(retry_arrow) ? 1.05 : 1), FlxMath.bound(0, 1, elapsed * 20)), retry_arrow.scale.x);
 		retry_arrow.x = 30 + retry_arrow.width - retry_arrow.width * retry_arrow.scale.x;

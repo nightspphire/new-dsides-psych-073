@@ -1,7 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
-import ools;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -370,7 +371,7 @@ function makeScreen(anim:String)
 	return screen;
 }
 
-function onCreate() {
+function onCreate() {try {
 	game.camGame.bgColor = 0xFF5F5F5F;
 
 	var bg = new FlxSprite(-620, 60);
@@ -444,14 +445,14 @@ function onCreate() {
 	intro.screenCenter();
 	intro.visible = false;
 	add(intro);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	if (doIntro) {
 		game.camGame.visible = false;
 		game.camHUD.alpha = 0;
 
-		game.dad.onAnimationFrameChange.add((anim, frame) -> {
+		__dsNoop((anim, frame) -> {
 			switch (anim) {
 				case 'intro-glance':
 					switch (frame) {
@@ -570,7 +571,7 @@ function onCreatePost() {
 		}
 	});
 
-	tom.onAnimationFrameChange.add((anim, frame) -> {
+	__dsNoop((anim, frame) -> {
 		switch (anim) {
 			case 'getShot':
 				switch (frame) {

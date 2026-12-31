@@ -1,13 +1,13 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import filters.ShaderFilter;
-import game.shaders.ColorSwap;
-import game.shaders.DropShadowShader;
-import math.FlxAngle;
+import openfl.filters.ShaderFilter;
+import flixel.math.FlxAngle;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
-import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
 using StringTools;
 
@@ -352,16 +352,16 @@ function __dsPluginCall(plugin, func, ?args) {
 var timebarNTB;
 var healthbarNTB;
 
-function onCreate() {
+function onCreate() {try {
 	holdSubdivisions = ClientPrefs.data.lowQuality ? 1 : 2;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onSongStart() {
 	game.healthBar.bg.visible = false;
 	game.timeBar.bg.visible = false;
 
 	for (m in [game.timeTxt, game.scoreTxt]) {
-		m.setFormat(Paths.font("mag.ttf"), 30, FlxColor = 0xffFFE44F, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor = 0xff000000);
+		m.setFormat(Paths.font("mag.ttf"), 30, 0xffFFE44F, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xff000000);
 		m.borderSize = 4;
 		game.iconP1.zIndex = game.iconP2.zIndex = game.scoreTxt.zIndex = game.timeTxt.zIndex = 3;
 

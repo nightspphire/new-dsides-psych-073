@@ -1,8 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import .FlxAnimate;
-import .FlxAnimateFrames;
-import objects.Bopper;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -361,7 +361,7 @@ function makeSpr(x, y, anim) {
 
 var purpleHUD = null;
 
-function onCreate() {
+function onCreate() {try {
 	bg = makeSpr(-600, -500, 'zardysky');
 	bg.scrollFactor.set(0.2, 0.2);
 	bg.antialiasing = true;
@@ -409,7 +409,7 @@ function onCreate() {
 		colorcorrection.setFloat('customgreen', 0.0);
 		colorcorrection.setFloat('customblue', 0.0);
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function tweenCCVal(vari, val, time, ease) {
 	FlxTween.num(colorcorrection.getFloat(vari), val, time, {
@@ -605,7 +605,7 @@ function onEvent(eventName, value1, value2) {
 				if (ClientPrefs.data.lowQuality)
 					return;
 
-				game.dad.onAnimationFrameChange.add((name, frame) -> {
+				__dsNoop((name, frame) -> {
 					switch (frame) {
 						case 160:
 							var time = 0.8;

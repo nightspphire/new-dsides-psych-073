@@ -1,10 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import filters.ShaderFilter;
-import filters.BlurFilter;
-import game.shaders.DropShadowShader;
-import scripting.ScriptedState;
-import objects.Bopper;
+import openfl.filters.ShaderFilter;
+import openfl.filters.BlurFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -365,7 +365,7 @@ function makeStageSprite(x, y, name, path) {
 	return sprite;
 }
 
-function onCreate() {
+function onCreate() {try {
 	if (dark)
 		bg_string = 'backgrounds/week3/week3dark';
 
@@ -493,7 +493,7 @@ function onCreate() {
 		add(overlay2);
 	}
 
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var high_shader = null;
 var contrast = null;

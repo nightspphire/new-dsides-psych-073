@@ -1,9 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import utils.CameraUtil;
-import states.FreeplayState;
-import backend.plugins.ModPlugin;
-import game.shaders.GreenScreenShader;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -350,14 +349,14 @@ function __dsPluginCall(plugin, func, ?args) {
 
 var canInput = false;
 
-function onCreate() {
+function onCreate() {try {
 	banner = new FlxSprite().loadGraphic(Paths.image("backgrounds/zanta/thumb"));
-	banner.camera = CameraUtil.lastCamera;
+	banner.camera = FlxG.camera;
 	banner.setScale(0.5, 0.5);
 	banner.screenCenter();
 
 	logo = new FlxSprite().loadGraphic(Paths.image('backgrounds/zanta/icon'));
-	logo.camera = CameraUtil.lastCamera;
+	logo.camera = FlxG.camera;
 	logo.setScale(0.5, 0.5);
 	logo.screenCenter();
 
@@ -366,7 +365,7 @@ function onCreate() {
 	buffer = new FunkinVideoSprite();
 	buffer.onFormat(() -> {
 		buffer.shader = new GreenScreenShader();
-		buffer.camera = CameraUtil.lastCamera;
+		buffer.camera = FlxG.camera;
 		buffer.setGraphicSize(1280, 720);
 		buffer.updateHitbox();
 		buffer.screenCenter();
@@ -381,14 +380,14 @@ function onCreate() {
 		logo.visible = true;
 
 		var songtxt = __dsPluginCall('Utils', 'menuIntroCard', ["Game Over", 'theWAHbox, Sturm, Wrathstetic', [24, -5, 500]]);
-		songtxt.camera = CameraUtil.lastCamera;
+		songtxt.camera = FlxG.camera;
 		GameOverSubstate.instance.add(songtxt);
 
 		__dsPlayMusic(Paths.music("gameOver"));
 	});
 	buffer.play();
 	buffer.pause();
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var can = true;
 
@@ -416,7 +415,7 @@ function onGameOver() {
 }
 
 function onGameOverStart() {
-	CameraUtil.lastCamera.bgColor = 0x0;
+	FlxG.camera.bgColor = 0x0;
 
 	Conductor.bpmChangeMap.resize(0);
 	Conductor.bpm = 96;
@@ -436,24 +435,24 @@ function onGameOverStart() {
 function onGameOverConfirm()
 	return Function_Stop;
 
-var controls = Controls.instance;
+var controls = null;
 
 function onUpdate(e) {
 	if (canInput) {
-		if (controls.ACCEPT) {
+		if (keyJustPressed('accept')) {
 			FlxTween.cancelTweensOf(logo);
 
 			FlxG.sound.music.stop();
 			FlxG.sound.play(Paths.music("gameOverEnd"));
 
 			__dsWait(0.5, () -> {
-				CameraUtil.lastCamera.fade(FlxColor.BLACK, 1.4);
+				FlxG.camera.fade(FlxColor.BLACK, 1.4);
 
 				__dsWait(1.5, FlxG.resetState);
 			});
 		}
 
-		if (controls.BACK) {
+		if (keyJustPressed('back')) {
 			FlxG.sound.music.stop();
 			__dsPlayMusic(Paths.music("freakyMenu"), 0.7);
 

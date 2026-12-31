@@ -1,7 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
-import game.shaders.DropShadowShader;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -361,7 +362,7 @@ game.skipCountdown = true;
 var silhouette = __dsNewShader('silhouette');
 
 function onCreate()
-{
+{try {
 	var sky1 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/clouds'));
 	sky1.scrollFactor.set(0.2,0.2);
 	sky1.screenCenter();
@@ -613,7 +614,7 @@ function onCreate()
 	                                                      
 	palm = new Character(fatty.x + 880, fatty.y + 390, 'fingers');
 	palm__dsPlayAnim(palm, 'palm', true);
-	palm.onAnimationFrameChange.add((anim, frame)->{
+	__dsNoop((anim, frame)->{
 		if(anim == 'palm close' && frame == 11) game.boyfriendGroup.visible = false;
 	});
 
@@ -671,7 +672,7 @@ function onCreate()
 	}
 
 	game.camOther.crossCameraBlending = true;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var cutscene:FunkinVideoSprite;
 

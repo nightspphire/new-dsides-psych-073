@@ -1,11 +1,11 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import on;
-import File;
+import haxe.Json;
+import sys.io.File;
 import backend.Conductor;
-import text.FlxText;
-import backend.plugins.ModPlugin;
-import api.DiscordClient;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -364,7 +364,7 @@ var colorcorrection = __dsNewShader('colorcorrection');
 
 var hasFrostbite:Bool = false;
 
-function onCreate() {
+function onCreate() {try {
     hasFrostbite = __dsPluginCall('AchievementManager', 'get', ['Frostbite']);
 
 	colorcorrection.setFloat('brightness', -0.1);
@@ -406,7 +406,7 @@ function onCreate() {
 	colorcorrection.setFloat('saturation', 0.3);
 	add(snowOverlay);
 
-	addepic = new FlxSprite(0, 0).makeGraphic(1280, 720, FlxColor = 0xFF0A274F);
+	addepic = new FlxSprite(0, 0).makeGraphic(1280, 720, 0xFF0A274F);
 	addepic.zIndex = -105;
 	                          
 	addepic.scrollFactor.set(0, 0);
@@ -416,7 +416,7 @@ function onCreate() {
 	add(addepic);
 
 	                                
-	textevil.setFormat(Paths.font('Sonic Advanced 2.ttf'), 40, FlxColor = 0xFF000000, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor = 0xFFFFE100);
+	textevil.setFormat(Paths.font('Sonic Advanced 2.ttf'), 40, 0xFF000000, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFFFFE100);
 	textevil.borderSize = 2.5;
 	textevil.antialiasing = false;
 	textevil.scrollFactor.set(0, 0);
@@ -434,7 +434,7 @@ function onCreate() {
 	}
 
 	                   
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onEvent(eventName, value1, value2) {
 	switch (eventName) {
@@ -444,9 +444,9 @@ function onEvent(eventName, value1, value2) {
 					for (item in screen) {
 						item.visible = true;
 					}
-					game.showRating = false;
-					game.showCombo = false;
-					game.showRatingNum = false;
+;
+;
+;
 					textevil.text = "Breaking a sweat already..? \nhere, no need to thank me...";
 					game.visible = false;
 
@@ -462,9 +462,9 @@ function onEvent(eventName, value1, value2) {
 					for (item in screen) {
 						item.visible = false;
 					}
-					game.showRating = true;
-					game.showCombo = true;
-					game.showRatingNum = true;
+;
+;
+;
 
 					for (i in [game.healthBar, game.iconP1, game.iconP2, game.scoreTxt])
 						i.y += ClientPrefs.data.downScroll ? -300 : 300;

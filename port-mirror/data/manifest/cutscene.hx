@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -403,7 +405,7 @@ function onCreatePost() {
 	FlxTween.tween(skipTxt, {alpha: 1, y: FlxG.height - skipTxt.height - 10}, 2, {ease: FlxEase.quadOut});
 	add(skipTxt);
 
-	scene.onAnimationFrameChange.add((anim, frame, idx) -> {
+	__dsNoop((anim, frame, idx) -> {
 		switch (frame) {
 			case 1:
 				introSound = FlxG.sound.play(Paths.sound('mani'));

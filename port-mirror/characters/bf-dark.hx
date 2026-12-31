@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import game.shaders.DropShadowShader;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -344,7 +346,7 @@ function __dsPluginCall(plugin, func, ?args) {
 
 var i = game.boyfriend;
 
-function onCreate() {
+function onCreate() {try {
 	i.color = getColor(Paths.formatToSongPath(PlayState.SONG.song));
 
 	if (ClientPrefs.data.lowQuality)
@@ -360,7 +362,7 @@ function onCreate() {
 	rim.uFrameBounds.value = [-0.2, -1.5, 2, 2];
 
 	i.shader = rim;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function getColor(thing) {
 	var c = 0xff7266c1;

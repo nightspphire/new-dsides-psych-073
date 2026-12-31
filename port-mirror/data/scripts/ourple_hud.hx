@@ -1,5 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -342,7 +345,7 @@ function __dsPluginCall(plugin, func, ?args) {
 var pizza;
 var flipped:Bool = false;
 
-function onCreate() {
+function onCreate() {try {
 	game.introSoundsSuffix = '-ourple';
 ;
 ;
@@ -388,7 +391,7 @@ function onCreate() {
 	game.iconP1.zIndex = 2;
 	game.iconP2.zIndex = 2;
 	__dsRefreshZ(game);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onBeatHit() {
 	if (PlayState.SONG.song.toLowerCase() == 'dguy')

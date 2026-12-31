@@ -1,5 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -344,7 +347,7 @@ var frameloop: Float = 0;
 var framebool: Bool = false;
 var yeah:Float;
 
-function onCreate(){
+function onCreate(){try {
     hand = new FlxSprite(0, 0);
 	hand.frames = Paths.getSparrowAtlas("characters/roots/S0NIC3");
 	hand.animation.addByPrefix('idle', 'Hand', 0, true);
@@ -354,7 +357,7 @@ function onCreate(){
 
     hand.x = game.dadGroup.x+760;
     hand.y = game.dadGroup.y-95;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onUpdate(){
     hand.animation.curAnim.curFrame = frameloop;

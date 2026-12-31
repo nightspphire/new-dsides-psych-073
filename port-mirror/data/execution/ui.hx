@@ -1,9 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import text.FlxText;
-import utils.MathUtil;
-import backend.Difficulty;
-import math.FlxMath;
 import flixel.text.FlxText;
+import backend.Difficulty;
+import flixel.math.FlxMath;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -365,7 +366,7 @@ var fucked_up_icons:Bool = true;
 var illegal:FlxSprite;
 var cameraState:Int = 0;
 
-function onCreate() {
+function onCreate() {try {
 	fucked_up = true;
 	fucked_up_icons = true;
 
@@ -376,7 +377,7 @@ function onCreate() {
 			__dsModSetValue("transformX", -50);
 		});
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	game.skipCountdown = true;
@@ -384,8 +385,8 @@ function onCreatePost() {
 	cameraSpeed = 1;
 	game.camZoomingDecay = 2;
 
-	game.showRating = false;
-	game.showRatingNum = false;
+;
+;
 
 	var poop = [game.scoreTxt];
 	if (ClientPrefs.data.timeBarType != 'Disabled') {
@@ -537,8 +538,8 @@ function onEvent(eventName, value1, value2) {
 					cameraSpeed = 1.2;
 					game.camZoomingDecay = 1.2;
 
-					game.showRating = true;
-					game.showRatingNum = true;
+;
+;
 
 					kadeEngineWatermark.visible = false;
 					scoreText.visible = false;

@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import .internal.Layer;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -353,7 +355,7 @@ var singOffsets = [
 	"singRIGHT" => [80, -40, -18],
 ];
 
-function onCreate() {
+function onCreate() {try {
 	offsets = [40, 10];
 	angleAdd = 22;
 	                      
@@ -445,7 +447,7 @@ function onCreate() {
 		for(i in g.timeline.layers)
 			i.visible = false;
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onUpdate(elapsed) {
 	if (poop != null && game.boyfriend != null) {

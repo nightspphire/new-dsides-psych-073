@@ -1,13 +1,13 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import math.FlxAngle;
-import text.FlxText;
-import input.InputEvent;
-import mer;
+import flixel.math.FlxAngle;
 import flixel.text.FlxText;
+import haxe.Timer;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
-import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
 import flixel.group.FlxTypedGroup;
 using StringTools;
@@ -351,9 +351,9 @@ function __dsPluginCall(plugin, func, ?args) {
 
 var SweatedNotes:FlxTypedGroup = new FlxTypedGroup();
 
-function onCreate(){
+function onCreate(){try {
     skipArrowStartTween = true;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost(){
 

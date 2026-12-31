@@ -1,8 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import audio.visualize.PolygonSpectogram;
-import audio.visualize.PolygonSpectogram.VISTYPE;
-import audio.visualize.SpectogramSprite.SPECDIRECTION;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -346,7 +346,7 @@ function __dsPluginCall(plugin, func, ?args) {
 
 
 
-function onCreate(){
+function onCreate(){try {
     abot = new FlxSpriteGroup(game.gfGroup.x + game.gf.positionArray[0], game.gfGroup.y + game.gf.positionArray[1]);
     game.stage.add(abot);
 
@@ -368,7 +368,7 @@ function onCreate(){
     a_bot_dark.animation.addByPrefix('idle', 'ABotSpeaker', 24, false);
     a_bot_dark.animation.play('idle');
     abot.add(a_bot_dark);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost(){
     game.dadGroup.zIndex += 1;

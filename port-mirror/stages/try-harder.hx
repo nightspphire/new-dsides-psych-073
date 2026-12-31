@@ -1,9 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import game.shaders.HSLColorSwap;
-import filters.ShaderFilter;
+import openfl.filters.ShaderFilter;
 import backend.Conductor;
-import objects.Bopper;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -396,7 +397,7 @@ function makeSpr(x, y, name, folder) {
 	return sprite;
 }
 
-function onCreate() {
+function onCreate() {try {
 	if (ClientPrefs.data.shaders && !ClientPrefs.data.lowQuality) {
 		colorcorrection.setFloat('brightness', 0.0);
 		colorcorrection.setFloat('contrast', 1.35);
@@ -558,7 +559,7 @@ function onCreate() {
 	
 	p2 = [bg2, iceback, plat, floor, icefront];
 	for(i in p2) i.visible = false;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/NoteWarning');
@@ -690,7 +691,7 @@ function onEvent(eventName, value1, value2) {
 		case 'Change Character':
 			if(value1 == '1' && value2 == 'zeph')
 			{
-				game.dad.onAnimationFrameChange.add((name,frame,index)->{
+				__dsNoop((name,frame,index)->{
 					switch(name)
 					{
 						case 'idle':
