@@ -593,7 +593,7 @@ def build_songs(src: Path) -> dict:
             sobj["song"] = canonical
             sobj["needsVoices"] = has_voices
             for meta_key in ("player1", "player2", "player3", "gfVersion", "stage", "speed", "bpm"):
-                if meta_key in song_meta:
+                if meta_key in song_meta and not sobj.get(meta_key):
                     sobj[meta_key] = song_meta[meta_key]
             if not sobj.get("player1"):
                 sobj["player1"] = "bf"
@@ -647,7 +647,7 @@ def build_songs(src: Path) -> dict:
             sobj["notes"] = notes
             dump_json(out_song_dir / f"{formatted}{diff_suffix[d]}.json", data)
             info["difficulties"].append(d)
-            if d == "normal" or info["stage"] == "stage":
+            if d == "normal":
                 info["stage"] = sobj.get("stage") or info["stage"]
                 info["player1"] = sobj.get("player1") or info["player1"]
                 info["player2"] = sobj.get("player2") or info["player2"]

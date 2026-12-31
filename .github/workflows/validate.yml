@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -f validation/*.png validation/*.log validation/wine_tail.txt validation/xwininfo.txt validation/psych_zip.txt
+          find validation -maxdepth 1 -type f \( -name '*.png' -o -name '*.log' -o -name '*.txt' \) -delete
           mkdir -p psychrun validation tmp_mod
           curl -L --retry 3 -o psych.zip https://github.com/ShadowMario/FNF-PsychEngine/releases/download/0.7.3/PsychEngine-Windows64.zip
           unzip -q psych.zip -d psychrun
@@ -50,6 +50,8 @@ jobs:
           set +e
           export WINEDEBUG=-all
           export LIBGL_ALWAYS_SOFTWARE=1
+          # Make Psych's version check fail fast so the boot flow is deterministic (no OutdatedState)
+          echo "127.0.0.1 raw.githubusercontent.com" | sudo tee -a /etc/hosts >/dev/null
           PROGRESS="$GITHUB_WORKSPACE/validation/progress.log"
           : > "$PROGRESS"
           echo "step start" >> "$PROGRESS"
@@ -78,78 +80,63 @@ jobs:
             done
             return 0
           }
-          cd "$EXEDIR"
-          wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine.log" 2>&1 &
-          WINE_PID=$!
-          wait_window
-          sleep 12
-          xwininfo -root -tree > "$GITHUB_WORKSPACE/validation/xwininfo.txt" 2>&1 || true
-          echo "window: $WID" >> "$LOG"
-          snap 00_start.png
-          press Escape
-          sleep 2; snap 01_title_intro.png
-          press Return
-          sleep 2; snap 02_title.png
-          press Return
-          sleep 3; snap 03_after_title_enter.png
-          press Escape
-          sleep 4; snap 04_mainmenu.png
-          press Return
-          sleep 4; snap 05_storymenu.png
-          for i in $(seq 1 14); do press Down; done
-          sleep 2; snap 06_story_weekend1.png
-          press Return
-          sleep 16; snap 07_darnell_cutscene.png
-          sleep 10; snap 08_darnell_gameplay.png
-          sleep 7; snap 09_darnell_gameplay2.png
-          press Escape
-          sleep 2; snap 10_darnell_pause.png
-          echo "active at end=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
-          echo "first launch done" >> "$PROGRESS"
-          kill $WINE_PID || true
-          wineserver -k 2>/dev/null || true
-          sleep 3
-
-          run_extra() {
+          run_song() {
             local idx=$1
             local tag=$2
-            echo "extra $tag start" >> "$PROGRESS"
+            local prefix="/tmp/wine_${tag}"
+            export WINEPREFIX="$prefix"
             cd "$EXEDIR"
             WID=""
-            wine64 PsychEngine.exe >> "$GITHUB_WORKSPACE/validation/wine_extra_${tag}.log" 2>&1 &
+            echo "run $tag start" >> "$PROGRESS"
+            wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine_${tag}.log" 2>&1 &
             local pid=$!
             wait_window
-            sleep 12
-            snap "extra_${tag}_00_start.png"
-            press Escape; sleep 1
-            press Return; sleep 2
-            press Return; sleep 2
-            press Escape; sleep 3
-            press Return; sleep 4
-            snap "extra_${tag}_01_story.png"
-            for i in $(seq 1 $idx); do press Down; done
-            sleep 1
-            snap "extra_${tag}_02_week.png"
+            sleep 14
+            xwininfo -root -tree > "$GITHUB_WORKSPACE/validation/xwininfo_${tag}.txt" 2>&1 || true
+            echo "window $tag: $WID" >> "$LOG"
+            snap "${tag}_00_start.png"
+            press Escape
+            sleep 5
+            snap "${tag}_01_title.png"
             press Return
-            sleep 18; snap "extra_${tag}_03_cutscene.png"
-            sleep 10; snap "extra_${tag}_04_gameplay.png"
-            sleep 7; snap "extra_${tag}_05_gameplay2.png"
-            press Escape; sleep 2
-            snap "extra_${tag}_06_pause.png"
-            echo "extra $tag done" >> "$PROGRESS"
+            sleep 3
+            press Return
+            sleep 6
+            snap "${tag}_02_mainmenu.png"
+            press Return
+            sleep 5
+            snap "${tag}_03_storymenu.png"
+            for i in $(seq 1 $idx); do press Down; done
+            sleep 2
+            snap "${tag}_04_week.png"
+            press Return
+            sleep 16
+            snap "${tag}_05_cutscene.png"
+            sleep 10
+            snap "${tag}_06_gameplay.png"
+            sleep 7
+            snap "${tag}_07_gameplay2.png"
+            press Escape
+            sleep 2
+            snap "${tag}_08_pause.png"
+            echo "run $tag done" >> "$PROGRESS"
             kill $pid || true
-            wineserver -k 2>/dev/null || true
+            WINEPREFIX="$prefix" wineserver -k 2>/dev/null || true
+            pkill -9 -f 'chrome' 2>/dev/null || true
             sleep 3
           }
-          run_extra 9 bopeebo
-          run_extra 13 satinpanties
+          run_song 14 darnell
+          run_song 9 bopeebo
+          run_song 13 satinpanties
+          run_song 10 spookeez
+          run_song 12 pico
 
-          tail -n 200 "$GITHUB_WORKSPACE/validation/wine.log" > "$GITHUB_WORKSPACE/validation/wine_tail.txt" || true
-          for f in "$GITHUB_WORKSPACE"/validation/wine_extra_*.log; do
+          for f in "$GITHUB_WORKSPACE"/validation/wine_*.log; do
             if [ -f "$f" ]; then
-              tail -n 120 "$f" > "${f%.log}_tail.txt" || true
+              tail -n 200 "$f" > "${f%.log}_tail.txt" || true
             fi
           done
+          grep -hE "__(ds|DS)|ERROR \(|ERROR:|Tried to access|Unknown variable|Invalid |Null Object|Null Function" "$GITHUB_WORKSPACE"/validation/wine_*.log > "$GITHUB_WORKSPACE/validation/script_errors.txt" 2>/dev/null || true
           ls -la "$GITHUB_WORKSPACE/validation"
           echo "step done" >> "$PROGRESS"
           exit 0
