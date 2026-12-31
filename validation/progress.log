@@ -11,4 +11,14 @@ run monster start
 run monster done
 run pico start
 run pico done
+run tutorial start
+run tutorial done
+run tryharder start
+run tryharder done
+run endless start
+run endless done
+run tooslow start
+run tooslow done
+run execution start
+run execution done
 step done

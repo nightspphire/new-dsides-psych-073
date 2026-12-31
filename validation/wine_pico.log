@@ -39,3 +39,6 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_3.hx
+__dsDiag gf x=380 y=65 w=-1869 h=-746 aw=0 ah=0 off=0,-10 fr=613,311,0,0
+__dsDiag dad x=65 y=440 w=-1251 h=-1462 aw=0 ah=0 off=0,1 fr=298,675,0,0
+__dsDiag bf x=1010 y=510 w=-2842 h=-1297 aw=0 ah=0 off=-4,0 fr=1247,746,0,0
