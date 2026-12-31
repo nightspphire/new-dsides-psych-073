@@ -46,6 +46,8 @@ Wine validation test). No engine edits are required.
   (ice freeze, egg/gum/axe/reload notes play as normal notes with their type), `NoteUtil` colour
   quantisation (`funnyquants`), some tutorial/cutscene event effects and custom audio/visual
   flourishes (`RGBSprite`, `PlayField`, `FunkinVideoSprite` effects).
+- Charts that use a third strumline in the source (`Legacy`, `Monster`: `lanes: 3`) are played on
+  Psych's two strumlines; the extra automatic strumline's notes are omitted.
 
 ## Repository layout
 

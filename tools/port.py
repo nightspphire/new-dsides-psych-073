@@ -630,6 +630,7 @@ def build_songs(src: Path) -> dict:
                 if "altAnim" not in sec:
                     sec["altAnim"] = False
                 clean = []
+                dropped_extra = 0
                 for n in sec["sectionNotes"]:
                     if not isinstance(n, list) or len(n) < 3:
                         continue
@@ -639,10 +640,19 @@ def build_songs(src: Path) -> dict:
                         sus = float(n[2]) if n[2] not in (None, "") else 0.0
                     except (TypeError, ValueError):
                         continue
+                    if lane >= 8:
+                        # NMV multi-playfield charts (e.g. SONG.lanes == 3) use lanes 8-11
+                        # for a third strumline that stock Psych 0.7.3 cannot display.
+                        dropped_extra += 1
+                        continue
+                    if lane < 0:
+                        continue
                     if sus < 0:
                         sus = 0.0
                     nt = n[3] if len(n) > 3 and isinstance(n[3], str) else ""
                     clean.append([t, lane, sus, nt])
+                if dropped_extra:
+                    warn(f"song {folder} {d}: dropped {dropped_extra} notes from extra strumline (Psych has 2 playfields)")
                 sec["sectionNotes"] = clean
             sobj["notes"] = notes
             dump_json(out_song_dir / f"{formatted}{diff_suffix[d]}.json", data)

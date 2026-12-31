@@ -127,6 +127,7 @@ jobs:
           run_song 9 bopeebo
           run_song 13 satinpanties
           run_song 10 spookeez
+          run_song 11 monster
           run_song 12 pico
 
           for f in "$GITHUB_WORKSPACE"/validation/wine_*.log; do
