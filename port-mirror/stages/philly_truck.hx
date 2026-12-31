@@ -91,6 +91,21 @@ function __dsNewSound() {
 	return null;
 }
 
+function __dsNewSpectogram(sound, color, size, thickness, dir) {
+	var s = new FlxSprite(0, 0);
+	try {
+		var w = size == null ? 100 : size;
+		var h = thickness == null ? 2 : thickness;
+		if (w < 1) w = 1;
+		if (h < 1) h = 1;
+		s.makeGraphic(w, h, color);
+	} catch(e:Dynamic) {
+		try { s.makeGraphic(100, 2, color); } catch(e2:Dynamic) {}
+	}
+	s.alpha = 0.4;
+	return s;
+}
+
 function __dsNewObject(?x, ?y) {
 	try {
 		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
@@ -106,6 +121,10 @@ function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
 		try { cb(tm, tm); } catch(e:Dynamic) {}
 	}, 1);
+}
+
+function __dsEndSongCb() {
+	try { game.endSong(); } catch(e:Dynamic) {}
 }
 
 function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
@@ -645,11 +664,11 @@ function onCreate() {try {
 
 		darnell_cutscene = new Character(0, 0, 'darnell-cutscene');
 		                                             
-		game.dadGroup.addChar(darnell_cutscene);
+		game.dadGroup.add(darnell_cutscene);
 
 		pico_cutscene = new Character(0, 0, 'pico-playable-cutscene', true);
 		                                          
-		game.boyfriendGroup.addChar(pico_cutscene);
+		game.boyfriendGroup.add(pico_cutscene);
 
 		darnell_cutscene.alpha = 0;
 		pico_cutscene.alpha = 0;
@@ -658,7 +677,7 @@ function onCreate() {try {
 	black_screen = new FlxSprite().makeGraphic(1280, 720, FlxColor.BLACK);
 	black_screen.camera = game.camOther;
 
-	songStartCallback = startCountdown;
+	songStartCallback = game.startCountdown;
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {

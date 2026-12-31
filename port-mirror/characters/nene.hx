@@ -87,6 +87,21 @@ function __dsNewSound() {
 	return null;
 }
 
+function __dsNewSpectogram(sound, color, size, thickness, dir) {
+	var s = new FlxSprite(0, 0);
+	try {
+		var w = size == null ? 100 : size;
+		var h = thickness == null ? 2 : thickness;
+		if (w < 1) w = 1;
+		if (h < 1) h = 1;
+		s.makeGraphic(w, h, color);
+	} catch(e:Dynamic) {
+		try { s.makeGraphic(100, 2, color); } catch(e2:Dynamic) {}
+	}
+	s.alpha = 0.4;
+	return s;
+}
+
 function __dsNewObject(?x, ?y) {
 	try {
 		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
@@ -102,6 +117,10 @@ function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
 		try { cb(tm, tm); } catch(e:Dynamic) {}
 	}, 1);
+}
+
+function __dsEndSongCb() {
+	try { game.endSong(); } catch(e:Dynamic) {}
 }
 
 function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
@@ -527,10 +546,10 @@ function onCreatePost(){
 
     if(ClientPrefs.data.lowQuality || false) return;
 
-    viz = new PolygonSpectogram(game.inst, 0xFF00FF00, a_bot_screen.width - 35, 1, SPECDIRECTION.HORIZONTAL);
-    viz.thickness = 2;
+    viz = __dsNewSpectogram(game.inst, 0xFF00FF00, a_bot_screen.width - 35, 1, 0);
+    __dsNoop(2);
     viz.alpha = 0.4;
-    viz.waveAmplitude *= 0.75;
+    __dsNoop(0.75);
     viz.setPosition(55, 380);
 
     green = new FlxSprite(55, 380).makeGraphic(a_bot_screen.width - 35, 1, 0xFF00FF00);
@@ -538,7 +557,7 @@ function onCreatePost(){
     abot.insert(1, viz);
     abot.insert(1, green);
 
-        var vizDarnell = new PolygonSpectogram(game.opponentVocals.members[0], __dsHealthColour(game.dad), a_bot_screen.height, 2, SPECDIRECTION.HORIZONTAL);
+        var vizDarnell = __dsNewSpectogram(game.opponentVocals, __dsHealthColour(game.dad), a_bot_screen.height, 2, 0);
         vizDarnell.setPosition(55, 345);
         vizDarnell.alpha = 0.8;
         abot.insert(1, vizDarnell);
@@ -546,7 +565,7 @@ function onCreatePost(){
         purp = new FlxSprite(55, 345).makeGraphic(a_bot_screen.width, 1, __dsHealthColour(game.dad));
         abot.insert(1, purp);
 
-        var vizPico = new PolygonSpectogram(game.vocals.members[0], __dsHealthColour(game.boyfriend), a_bot_screen.height, 2, SPECDIRECTION.HORIZONTAL);
+        var vizPico = __dsNewSpectogram(game.vocals, __dsHealthColour(game.boyfriend), a_bot_screen.height, 2, 0);
         vizPico.setPosition(55, 417);
         vizPico.alpha = 0.8;
         abot.insert(1, vizPico);

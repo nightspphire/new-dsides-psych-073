@@ -88,6 +88,21 @@ function __dsNewSound() {
 	return null;
 }
 
+function __dsNewSpectogram(sound, color, size, thickness, dir) {
+	var s = new FlxSprite(0, 0);
+	try {
+		var w = size == null ? 100 : size;
+		var h = thickness == null ? 2 : thickness;
+		if (w < 1) w = 1;
+		if (h < 1) h = 1;
+		s.makeGraphic(w, h, color);
+	} catch(e:Dynamic) {
+		try { s.makeGraphic(100, 2, color); } catch(e2:Dynamic) {}
+	}
+	s.alpha = 0.4;
+	return s;
+}
+
 function __dsNewObject(?x, ?y) {
 	try {
 		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
@@ -103,6 +118,10 @@ function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
 		try { cb(tm, tm); } catch(e:Dynamic) {}
 	}, 1);
+}
+
+function __dsEndSongCb() {
+	try { game.endSong(); } catch(e:Dynamic) {}
 }
 
 function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
@@ -644,7 +663,7 @@ function end2() {
 
 	FlxG.sound.play(Paths.sound('spaghetti/end2'), 0.4);
 
-	__dsWait(5, endSong);
+	__dsWait(5, __dsEndSongCb);
 }
 
 var can = false;
