@@ -39,6 +39,16 @@ function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+function __dsSanitize(s) {
+	try {
+		s = ('' + s).toLowerCase();
+		s = s.split(' ').join('-');
+		for (ch in ['~', '&', '\\', ';', ':', '<', '>', '#', "'", '"', '?', '!', '%']) {
+			s = s.split(ch).join('');
+		}
+	} catch(e:Dynamic) {}
+	return s;
+}
 
 function __dsTryClass(path, fallbackObj) {
 	try {
@@ -129,6 +139,64 @@ function __dsNewHSL() {
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
 	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewRGBPalette() {
+	try {
+		var c = Type.resolveClass("shaders.RGBPalette");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { r: 0xFFFF0000, g: 0xFF00FF00, b: 0xFF0000FF, mult: 1.0, enabled: true, shader: s };
+}
+
+function __dsNewGreenScreen() {
+	try {
+		var c = Type.resolveClass("shaders.GreenScreenShader");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewHealthIcon(?char, ?isPlayer) {
+	try {
+		var c = Type.resolveClass("objects.HealthIcon");
+		if (c != null) return Type.createInstance(c, [char == null ? 'face' : char, isPlayer == true]);
+	} catch(e:Dynamic) {}
+	return new FlxSprite();
+}
+
+function __dsNewStringMap() {
+	try {
+		var c = Type.resolveClass("haxe.ds.StringMap");
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return { set: function(k, v) { return v; }, get: function(k) { return null; } };
+}
+
+function __dsNewTypeText(?x, ?y, ?w, ?txt, ?size) {
+	try {
+		var c = Type.resolveClass("flixel.addons.text.FlxTypeText");
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y, w == null ? 0 : w, txt == null ? "" : txt, size == null ? 8 : size]);
+	} catch(e:Dynamic) {}
+	return __dsNewText(x, y, w, txt, size);
+}
+
+function __dsNewRect(?x, ?y, ?w, ?h) {
+	try {
+		var c = Type.resolveClass("flixel.math.FlxRect");
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y, w == null ? 0 : w, h == null ? 0 : h]);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewBlurFilter(?x, ?y) {
+	try {
+		var c = Type.resolveClass("openfl.filters.BlurFilter");
+		if (c != null) return Type.createInstance(c, [x == null ? 4 : x, y == null ? 4 : y]);
+	} catch(e:Dynamic) {}
 	return null;
 }
 
@@ -661,13 +729,13 @@ var frontCameos = null;
 
 
 
-final curSong = Paths.formatToSongPath(PlayState.SONG.song);
+final curSong = __dsSanitize(PlayState.SONG.song);
 
 var skew = __dsNewShader('3D Floor');
 var sand:FlxSprite;
 var bgCameos;
-var camBeach:FunkinCamera;
-var camSkew:FunkinCamera;
+var camBeach;
+var camSkew;
 
 var boom_bash_cameos:Array<Array<String>> = [
 	['MattandShaggy', 'Jim', 'licorice', 'niblet', 'nikku'],              
@@ -683,9 +751,9 @@ var ys = [485, 425, 540, 590, 480];
 
 function onCreate() {try {
 	game.camGame.bgColor = 0x0;
-	camBeach = new FunkinCamera(0, 0, 1280, 720);
+	camBeach = new FlxCamera(0, 0, 1280, 720);
 	camBeach.bgColor = 0x0;
-	camSkew = new FunkinCamera(0, 0, 1280, 720);
+	camSkew = new FlxCamera(0, 0, 1280, 720);
 	camSkew.bgColor = 0x0;
 	FlxG.cameras.insert(camBeach, 0, false);
 	FlxG.cameras.insert(camSkew, 1, false);
