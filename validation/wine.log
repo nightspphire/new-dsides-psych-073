@@ -34,11 +34,7 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/states/LoadingState.hx:159: Setting asset folder to shared
 source/backend/Conductor.hx:124: new BPM map BUDDY []
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
-mods/new-dsides/stages/philly_truck.hx:662: __ds onCreate error: Null Function Pointer
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly_truck.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/nene.hx
-mods/new-dsides/characters/darnell.hx:485: hello
+mods/new-dsides/characters/darnell.hx:504: hello
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/darnell.hx
-ERROR (onStartCountdown) - mods/new-dsides/stages/philly_truck.hx:732: Tried to access a null variable alpha
-ERROR (onCreatePost) - mods/new-dsides/characters/nene.hx:530: Unknown variable: SPECDIRECTION
-ERROR (onSongStart) - mods/new-dsides/characters/nene.hx:561: Tried to access a null variable visible
