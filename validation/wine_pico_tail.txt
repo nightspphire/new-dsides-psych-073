@@ -39,9 +39,3 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_3.hx
-mods/new-dsides/scripts/UI.hx:108: DSREF ok=1
-mods/new-dsides/scripts/UI.hx:109: DSCLS color=true wiggle=false rgb=true shadow=false bg=true health=true
-mods/new-dsides/scripts/UI.hx:120: DSCHAR dad=pico animate=true atlas=true anim=idle alpha=1 visible=true x=65 y=440 w=0 h=0 frames=false
-mods/new-dsides/scripts/UI.hx:122: DSATLAS w=0 h=0 alpha=1 visible=true x=65 y=440
-mods/new-dsides/scripts/UI.hx:128: DSCHAR bf=bf animate=true atlas=true anim=idle alpha=1 visible=true x=1010 y=510
-mods/new-dsides/scripts/UI.hx:134: DSCHAR gf=gf animate=true atlas=true anim=danceLeft alpha=1 visible=true x=380 y=65

@@ -31,15 +31,8 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/states/LoadingState.hx:159: Setting asset folder to shared
 source/backend/Conductor.hx:124: new BPM map BUDDY []
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
-source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/backgrounds/week4/henchmen.png)
-mods/new-dsides/stages/plane.hx:1135: __ds onCreate error: Null Function Pointer
+mods/new-dsides/stages/plane.hx:35: __ds onCreate error: Null Function Pointer
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/plane.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_4.hx
-mods/new-dsides/stages/plane.hx:1437: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1232: Tried to access a null variable y
-mods/new-dsides/stages/plane.hx:1194: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1177: Tried to access a null variable y
-mods/new-dsides/scripts/UI.hx:108: DSREF ok=1
-mods/new-dsides/scripts/UI.hx:109: DSCLS color=true wiggle=false rgb=true shadow=false bg=true health=true
-mods/new-dsides/scripts/UI.hx:120: DSCHAR dad=mom animate=true atlas=true anim=idle alpha=1 visible=true x=220 y=340 w=0 h=0 frames=false
-mods/new-dsides/scripts/UI.hx:122: DSATLAS w=68.4 h=204 alpha=1 visible=true x=220 y=340
-mods/new-dsides/scripts/UI.hx:128: DSCHAR bf=bf-plane animate=false atlas=false anim=idle alpha=1 visible=true x=1440 y=810
-mods/new-dsides/scripts/UI.hx:134: DSCHAR gf=gf-plane animate=true atlas=true anim=danceLeft alpha=1 visible=true x=880 y=265
+mods/new-dsides/stages/plane.hx:35: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1341: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:35: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1286: Tried to access a null variable y
