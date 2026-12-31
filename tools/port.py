@@ -418,16 +418,36 @@ def _inject_marks(text: str) -> str:
     lines = text.split("\n")
     out = []
     inside = False
+    paren = 0
+    bracket = 0
+    prev_code = ""
     for i, l in enumerate(lines):
         if not inside:
             out.append(l)
             if re.search(r"function\s+onCreate\s*\(\s*\)", l):
                 inside = True
             continue
-        if l.strip():
+        stripped = l.strip()
+        starts_cont = bool(re.match(r"^(?:[)\].,?:|&+*/%<>=!-]|\.)", stripped))
+        prev_ok = (not prev_code) or prev_code[-1] in ";{}:"
+        if stripped and paren == 0 and bracket == 0 and not starts_cont and prev_ok:
             indent = l[: len(l) - len(l.lstrip())]
             out.append(f"{indent}__dsMarkAt({i + 1});")
         out.append(l)
+        if stripped:
+            prev_code = stripped
+        # track paren/bracket nesting so markers are only placed at statement boundaries
+        s = re.sub(r"\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'", "", l)
+        s = s.split("//", 1)[0]
+        for ch in s:
+            if ch == "(":
+                paren += 1
+            elif ch == ")":
+                paren = max(0, paren - 1)
+            elif ch == "[":
+                bracket += 1
+            elif ch == "]":
+                bracket = max(0, bracket - 1)
         if "catch(__dsErr:Dynamic)" in l and "onCreate" in l:
             inside = False
     return "\n".join(out)
