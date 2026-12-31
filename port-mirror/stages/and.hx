@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,19 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var sky = null;
+var stones = null;
+var cum = null;
+var floor = null;
+var sky2 = null;
+var stone2 = null;
+var floor2 = null;
+var shitold = null;
+var skrinkly = null;
+var crowdChart = null;
+var dumb = null;
+var death = null;
+var volumeMult = null;
 
 
 var shitcumfartbg:FlxSprite;
@@ -358,7 +400,7 @@ var p2 = [];
 var ohmygodstop = true;
 
 function makeSpr(x, y, anim) {
-	var spr = new FlxSprite(x, y)__dsSetFrames(new FlxSprite(x, y), Paths.getSparrowAtlas('backgrounds/and'));
+	var spr = __dsSetFrames(new FlxSprite(x, y), Paths.getSparrowAtlas('backgrounds/and'));
 	spr.animation.addByPrefix('idle', anim, 24, false);
 	spr.animation.play('idle');
 
@@ -376,7 +418,7 @@ function onCreate() {try {
 	stones.antialiasing = true;
 	add(stones);
 
-	cum = new FlxSprite(470, 180)__dsSetFrames(new FlxSprite(470, 180), Paths.getSparrowAtlas('backgrounds/cumlordenter'));
+	cum = __dsSetFrames(new FlxSprite(470, 180), Paths.getSparrowAtlas('backgrounds/cumlordenter'));
 	cum.animation.addByPrefix('whatever', 'cumlord enter', 24, false);
 	cum.animation.play('whatever');
 	cum.setScale(.4,.4);
@@ -476,7 +518,7 @@ function onEvent(eventName, value1, value2) {
 				if(!ClientPrefs.data.lowQuality)
 				{
 					ohmygodstop = false;
-					dumb__dsPlayAnim(dumb, 'stare', true);
+					__dsPlayAnim(dumb, 'stare', true);
 					dumb.specialAnim = true;
 				}
 			}
@@ -527,10 +569,10 @@ function onCountdownTick()
 		return;
 
 	if(!dumb.specialAnim)
-		dumb__dsDance(dumb);
+		__dsDance(dumb);
 
 	if (!StringTools.contains(__dsAnimName(skrinkly), 'sing') && curBeat % 2 == 0)
-		skrinkly__dsDance(skrinkly);
+		__dsDance(skrinkly);
 }
 
 function onBeatHit() {
@@ -539,10 +581,10 @@ function onBeatHit() {
 
 
 	if(ohmygodstop)
-		dumb__dsDance(dumb);
+		__dsDance(dumb);
 
 	if (!StringTools.contains(__dsAnimName(skrinkly), 'sing') && curBeat % 2 == 0)
-		skrinkly__dsDance(skrinkly);
+		__dsDance(skrinkly);
 }
 
 var singAnimations:Array<String> = ['singLEFT', 'singDOWN', 'singUP', 'singRIGHT'];
@@ -555,7 +597,7 @@ function onUpdate(elapsed) {
 		if (anim.time <= Conductor.songPosition) {
 			var animToPlay:String = singAnimations[anim.data];
 			skrinkly.holdTimer = 0;
-			skrinkly__dsPlayAnim(skrinkly, animToPlay, true);
+			__dsPlayAnim(skrinkly, animToPlay, true);
 			var holdingTime = Conductor.songPosition - anim.time;
 			if (anim.length == 0 || anim.length < holdingTime)
 				anims.remove(anim);

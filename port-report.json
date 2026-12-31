@@ -1056,57 +1056,57 @@
  ],
  "scriptWarnings": {
   "stages/and.hx": [
-   "line 111: FunkinVideoSprite();"
+   "line 124: FunkinVideoSprite();"
   ],
   "stages/feddy_stage.hx": [
-   "line 54: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
+   "line 55: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
   ],
   "stages/foreverland.hx": [
-   "line 310: FunkinVideoSprite();",
-   "line 314: FunkinVideoSprite.muted]);",
-   "line 322: FunkinVideoSprite();",
-   "line 326: FunkinVideoSprite.muted]);"
+   "line 355: FunkinVideoSprite();",
+   "line 359: FunkinVideoSprite.muted]);",
+   "line 367: FunkinVideoSprite();",
+   "line 371: FunkinVideoSprite.muted]);"
   ],
   "stages/ifu.hx": [
-   "line 334: FunkinVideoSprite;",
-   "line 404: FunkinVideoSprite();",
-   "line 423: FunkinVideoSprite.muted]);"
+   "line 362: FunkinVideoSprite;",
+   "line 432: FunkinVideoSprite();",
+   "line 451: FunkinVideoSprite.muted]);"
   ],
   "stages/jammer.hx": [
-   "line 57: FunkinVideoSprite(-200,260);",
-   "line 61: FunkinVideoSprite.looping]);"
+   "line 64: FunkinVideoSprite(-200,260);",
+   "line 68: FunkinVideoSprite.looping]);"
   ],
   "stages/launch_base.hx": [
-   "line 261: FunkinVideoSprite();"
+   "line 287: FunkinVideoSprite();"
   ],
   "stages/manifest.hx": [
-   "line 175: Bopper);"
+   "line 187: Bopper);"
   ],
   "stages/plane.hx": [
-   "line 16: Bopper;",
-   "line 17: Bopper;",
-   "line 38: Bopper"
+   "line 38: Bopper;",
+   "line 39: Bopper;",
+   "line 60: Bopper"
   ],
   "stages/retros.hx": [
-   "line 52: FunkinVideoSprite(0, 0, false);"
+   "line 54: FunkinVideoSprite(0, 0, false);"
   ],
   "stages/spaghetti.hx": [
-   "line 158: Bopper;"
+   "line 169: Bopper;"
   ],
   "stages/spookyEvil.hx": [
-   "line 33: FunkinVideoSprite;",
-   "line 34: FunkinVideoSprite;",
-   "line 247: FunkinVideoSprite();",
-   "line 253: FunkinVideoSprite.muted]);",
+   "line 45: FunkinVideoSprite;",
+   "line 46: FunkinVideoSprite;",
    "line 259: FunkinVideoSprite();",
-   "line 265: FunkinVideoSprite.muted]);"
+   "line 265: FunkinVideoSprite.muted]);",
+   "line 271: FunkinVideoSprite();",
+   "line 277: FunkinVideoSprite.muted]);"
   ],
   "stages/starlight_zone.hx": [
-   "line 300: PlayField.characterSing(game.dad, note, false);"
+   "line 326: PlayField.characterSing(game.dad, note, false);"
   ],
   "stages/zanta.hx": [
-   "line 16: Bopper;",
-   "line 17: Bopper;"
+   "line 19: Bopper;",
+   "line 20: Bopper;"
   ],
   "data/execution/funnyquants.hx": [
    "line 5: NoteUtil.quantDefaultColors.copy();",
@@ -1129,22 +1129,22 @@
    "line 53: NoteUtil.getCurColors(strum.noteData, 0, player).getColors()"
   ],
   "data/milf/modchart.hx": [
-   "line 366: NoteUtil.defaultColors[choice].r;"
+   "line 369: NoteUtil.defaultColors[choice].r;"
   ],
   "data/manifest/cutscene.hx": [
-   "line 6: Bopper;"
+   "line 15: Bopper;"
   ],
   "data/try-harder/Misc stuff.hx": [
-   "line 112: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
-   "line 113: DiscordClient.username;"
+   "line 116: DiscordClient.username != 'Unknown' && !__dsGetOption(\"Strea",
+   "line 117: DiscordClient.username;"
   ],
   "data/tutorial/events.hx": [
-   "line 12: RGBSprite;",
-   "line 75: RGBSprite(380, 250).loadGraphic(Paths.image('UI/dsidesuparro"
+   "line 18: RGBSprite;",
+   "line 81: RGBSprite(380, 250).loadGraphic(Paths.image('UI/dsidesuparro"
   ],
   "data/zanta/gameover.hx": [
-   "line 23: FunkinVideoSprite();",
-   "line 69: openSubState(new GameOverSubstate(char));"
+   "line 28: FunkinVideoSprite();",
+   "line 74: openSubState(new GameOverSubstate(char));"
   ],
   "custom_notetypes/Ice Note.hx": [
    "line 5: Bopper;"
@@ -1245,7 +1245,7 @@
  ],
  "missingAssets": [],
  "buildFiles": 1971,
- "zipBytes": 1094544192,
+ "zipBytes": 1094566261,
  "counts": {
   "songs": 44,
   "weeks": 23,

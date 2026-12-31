@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,16 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var lights = null;
+var overlay3 = null;
+var cyclops = null;
+var alucard = null;
+var nene = null;
+var darnell = null;
+var overlay2 = null;
+var scene = null;
+var cars = null;
+var blur = null;
 
 
 
@@ -358,7 +397,7 @@ var dark = PlayState.SONG.song.toLowerCase() == 'blammed';
 
 function makeStageSprite(x, y, name, path) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas(path));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas(path));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -532,9 +571,9 @@ function onCreatePost() {
 
 	if (dark) {
 		scene = new FlxSprite();
-		scene__dsLoadAtlas(scene, 'cutscenes/blammed');
+		__dsLoadAtlas(scene, 'cutscenes/blammed');
 		scene.animation.addByPrefix('idle', 'blamletters', 24, false);
-		scene__dsPlayAnim(scene, 'idle');
+		__dsPlayAnim(scene, 'idle');
 		scene.visible = false;
 		scene.zIndex = 2;
 		scene.x += 280;
@@ -612,18 +651,18 @@ function endCutscene() {
 	game.camHUD.visible = false;
 
 	changeCharacter('bf-cutscene', 0);
-	boyfriend__dsPlayAnim(game.boyfriend, 'bf', true);
+	__dsPlayAnim(game.boyfriend, 'bf', true);
 	game.boyfriend.specialAnim = true;
 
 	changeCharacter('pico-cutscene', 1);
-	dad__dsPlayAnim(game.dad, 'pico', true);
+	__dsPlayAnim(game.dad, 'pico', true);
 	game.dad.specialAnim = true;
 
 	game.dadGroup.visible = true;
 	game.boyfriendGroup.visible = true;
 
 	scene.visible = true;
-	scene__dsPlayAnim(scene, 'idle', true);
+	__dsPlayAnim(scene, 'idle', true);
 
 	__dsSnapCam(845, 500, true);
 
@@ -650,11 +689,11 @@ function car_drive(local_curBeat) {
 		car_sound.play();
 
 		__dsWait(1.53, () -> {
-			gf__dsPlayAnimForDuration(game.gf, 'hairBlow', 0.6);
+			__dsPlayAnimForDuration(game.gf, 'hairBlow', 0.6);
 			game.gf.skipDance = true;
 
 			__dsWait(0.6, () -> {
-				gf__dsPlayAnimForDuration(game.gf, 'hairFall', 0.7);
+				__dsPlayAnimForDuration(game.gf, 'hairFall', 0.7);
 				game.gf.skipDance = false;
 				game.gf.animation.finishCallback = function(hairfall:String) {
 					canDrive = true;
@@ -705,14 +744,14 @@ function onBeatHit() {
 function opponentNoteHit(note) {
 	switch (note.noteType) {
 		case 'GunshotNote':
-			dad__dsPlayAnim(game.dad, 'shoot', true);
+			__dsPlayAnim(game.dad, 'shoot', true);
 			game.dad.specialAnim = true;
 		case 'ReloadNote':
-			dad__dsPlayAnim(game.dad, 'singRELOAD', true);
+			__dsPlayAnim(game.dad, 'singRELOAD', true);
 			game.dad.specialAnim = true;
 
 			__dsWatchAnim(game.dad, true, () -> {
-				dad__dsPlayAnim(game.dad, 'singRELOAD', true);
+				__dsPlayAnim(game.dad, 'singRELOAD', true);
 				game.dad.specialAnim = true;
 			});
 	}
@@ -735,7 +774,7 @@ function onEvent(eventName, value1, value2) {
 		case 'Play Animation':
 			if (value1 == 'burp') {
 				__dsWatchAnim(game.dad, true, () -> {
-					dad__dsPlayAnim(game.dad, 'shit', true);
+					__dsPlayAnim(game.dad, 'shit', true);
 					game.dad.specialAnim = true;
 					game.dad.skipDance = true;
 				});

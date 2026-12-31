@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,8 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var red = null;
+var overlay = null;
 
 
 final intro = true;
@@ -483,7 +514,7 @@ function onCreatePost()
 				i.visible = false;
 
 			game.dadGroup.visible = true;
-			dad__dsPlayAnim(game.dad, "intro-flash", true);
+			__dsPlayAnim(game.dad, "intro-flash", true);
 
 			FlxTween.cancelTweensOf(game.camGame);
 			FlxTween.tween(game.camGame, {zoom: 0.79}, 0.1, {ease: FlxEase.circOut});
@@ -502,7 +533,7 @@ function onCreatePost()
 			game.gf.skipDance = false;
 			game.gf.idleSuffix = '';
 			game.gf.recalculateDanceIdle();
-			gf__dsDance(game.gf);
+			__dsDance(game.gf);
 
 			game.isCameraOnForcedPos = false;
 			game.camHUD.visible = true;
@@ -517,7 +548,7 @@ function onCreatePost()
 				switch(frame)
 				{
 					case 204:
-						gf__dsPlayAnim(game.gf, 'intro-thumb', true);
+						__dsPlayAnim(game.gf, 'intro-thumb', true);
 						game.gf.specialAnim = true;
 						game.gf.skipDance = true;
 				}
@@ -535,14 +566,14 @@ function onCreatePost()
 				game.dad.idleSuffix = '-alt';
 				game.dad.recalculateDanceIdle();
 			case 'end':
-				dad__dsPlayAnim(game.dad, "end-loop", true);
+				__dsPlayAnim(game.dad, "end-loop", true);
 				game.dad.specialAnim = true;
 		}
 	});
 
 	__dsModFuncOnce(464, ()->{
 		game.dad.canPlayAnimations = true;
-		dad__dsPlayAnim(game.dad, 'trans', true);
+		__dsPlayAnim(game.dad, 'trans', true);
 		game.dad.specialAnim = true;
 		game.dad.canPlayAnimations = false;
 	});
@@ -567,7 +598,7 @@ function onCreatePost()
 	__dsModFuncOnce(2128, ()->{
 		for(i in [game.dad, game.gf, game.boyfriend])
 		{
-			i__dsPlayAnim(i, 'end', true);
+			__dsPlayAnim(i, 'end', true);
 			i.specialAnim = true;
 			i.skipDance = true;
 		}
@@ -583,13 +614,13 @@ function onSongStart()
 {
 	if (intro)
 	{
-		boyfriend__dsPlayAnim(game.boyfriend, 'intro', true);
+		__dsPlayAnim(game.boyfriend, 'intro', true);
 		game.boyfriend.specialAnim = true;
 
 		game.gf.idleSuffix = '-intro';
 		game.gf.recalculateDanceIdle();
 
-		dad__dsPlayAnim(game.dad, "intro-loop", true);
+		__dsPlayAnim(game.dad, "intro-loop", true);
 		game.dad.specialAnim = true;
 		game.dad.skipDance = true;
 
@@ -635,13 +666,13 @@ function goodNoteHit(note)
 	if(note.noteType == "AxeNote")
 	{
 		if(__dsAnimName(game.dad) != 'trans')
-			dad__dsPlayAnimForDuration(game.dad, (game.dad.idleSuffix == '-alt' ? 'swing2' : 'swing'), 0.15, true);
+			__dsPlayAnimForDuration(game.dad, (game.dad.idleSuffix == '-alt' ? 'swing2' : 'swing'), 0.15, true);
 
 		if(ClientPrefs.data.flashing)
 			flash();
 
 		for(i in __dsField(0).singers)
-			i__dsPlayAnimForDuration(i, 'block', 0.2, true);
+			__dsPlayAnimForDuration(i, 'block', 0.2, true);
 	}
 }
 
@@ -651,10 +682,10 @@ function noteMiss(note)
 	if(note.noteType == "AxeNote")
 	{
 		if(__dsAnimName(game.dad) != 'trans')
-			dad__dsPlayAnimForDuration(game.dad, (game.dad.idleSuffix == '-alt' ? 'swing2' : 'swing'), 0.15, true);
+			__dsPlayAnimForDuration(game.dad, (game.dad.idleSuffix == '-alt' ? 'swing2' : 'swing'), 0.15, true);
 
 			for(i in __dsField(0).singers)
-				i__dsPlayAnimForDuration(i, 'hit', 0.3, true);
+				__dsPlayAnimForDuration(i, 'hit', 0.3, true);
 
 			game.health -= 0.3;
 	}

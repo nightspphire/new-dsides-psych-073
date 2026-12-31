@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg = null;
+var mountains = null;
+var fence = null;
+var ground = null;
+var spookyAnim = null;
+var spookyDeath = null;
+var isDead = null;
+var volumeMult = null;
 
 
 
@@ -351,7 +388,7 @@ var mesmer = __dsNewShader('mesmerize');
 
 mesmer.setFloat('u_alpha', 0);
 function makeSpr(x, y, anim) {
-	var spr = new FlxSprite(x, y)__dsSetFrames(new FlxSprite(x, y), Paths.getSparrowAtlas('backgrounds/zardy/zard'));
+	var spr = __dsSetFrames(new FlxSprite(x, y), Paths.getSparrowAtlas('backgrounds/zardy/zard'));
 	spr.animation.addByPrefix('idle', anim, 24, false);
 	spr.animation.play('idle');
 	spr.updateHitbox();
@@ -448,10 +485,10 @@ function onCreatePost() {
 		spookyAnim.shader = colorcorrection;
 	}
 
-	spookyDeath = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('backgrounds/zardy/dead'));
+	spookyDeath = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('backgrounds/zardy/dead'));
 	spookyDeath.animation.addByPrefix('dead', 'spooky DEATH', 24, true);
 	spookyDeath.animation.addByPrefix('retry', 'spooky RETRY', 24, false);
-	spookyDeath__dsPlayAnim(spookyDeath, 'dead');
+	__dsPlayAnim(spookyDeath, 'dead');
 	spookyDeath.camera = game.camOther;
 	spookyDeath.screenCenter();
 	spookyDeath.visible = false;
@@ -462,7 +499,7 @@ function onCreatePost() {
 		game.camGame.visible = true;
 	});
 	__dsModFuncOnce(8, (s, s2) -> {
-		gf__dsPlayAnimForDuration(game.gf, 'line', 2.5, true);
+		__dsPlayAnimForDuration(game.gf, 'line', 2.5, true);
 	});
 	__dsModFuncOnce(32, (s, s2) -> {
 		game.camFollow.setPosition(400, 300);
@@ -491,7 +528,7 @@ function onCreatePost() {
 		spookyAnim.anim.pause();
 		spookyAnim.visible = false;
 		game.boyfriend.visible = true;
-		boyfriend__dsDance(game.boyfriend);
+		__dsDance(game.boyfriend);
 		game.isCameraOnForcedPos = false;
 
 		FlxTween.tween(game.camHUD, {zoom: 1, alpha: 1}, 0.625, {ease: FlxEase.quintOut});
@@ -521,13 +558,13 @@ function onCreatePost() {
 	});
 
 	__dsModFuncOnce(3168, () -> {
-		boyfriend__dsPlayAnim(game.boyfriend, 'end', true);
+		__dsPlayAnim(game.boyfriend, 'end', true);
 		game.boyfriend.specialAnim = true;
 		__dsWatchAnim(game.boyfriend, false, () -> {
 			game.boyfriend.visible = false;
 		});
 
-		gf__dsPlayAnim(game.gf, 'end', true);
+		__dsPlayAnim(game.gf, 'end', true);
 		game.gf.specialAnim = true;
 		game.gf.skipDance = true;
 
@@ -585,7 +622,7 @@ function onUpdate(elapsed) {
 		if (FlxG.keys.justPressed.ENTER) {
 			fuck = true;
 			FlxG.sound.play(Paths.sound("skidyeah"));
-			spookyDeath__dsPlayAnim(spookyDeath, 'retry');
+			__dsPlayAnim(spookyDeath, 'retry');
 			spookyDeath.y -= 100;
 
 			game.camOther.fade(FlxColor.BLACK, 2);

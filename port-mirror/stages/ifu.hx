@@ -249,6 +249,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +269,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +372,34 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var ifuCore = null;
+var bgIfu = null;
+var pillar1 = null;
+var pillar2 = null;
+var idi_small = null;
+var black = null;
+var toaster = null;
+var pillar3 = null;
+var imp_group = null;
+var imp = null;
+var idi_medium = null;
+var idi_big = null;
+var idi_big2 = null;
+var idi_big3 = null;
+var add2 = null;
+var fucker1 = null;
+var black_bg = null;
+var fatty = null;
+var dress = null;
+var palm = null;
+var spotlight = null;
+var fingers = null;
+var fucker2 = null;
+var vig = null;
+var fx = null;
+var idi_chudlings = null;
+var beatsPerZoom = null;
+var cameraSpeed = null;
 
 
 
@@ -419,10 +476,10 @@ function onCreate()
 		add(pillar2);
 
 		idi_small = new FlxSprite();
-		idi_small__dsLoadAtlas(idi_small, 'backgrounds/crunchin/legacy/idi');
+		__dsLoadAtlas(idi_small, 'backgrounds/crunchin/legacy/idi');
 		idi_small.setPosition(1100, 0);
 		idi_small.animation.addByPrefix("idi", 'idismallfull', 16, false);
-		idi_small__dsPlayAnim(idi_small, 'idi');
+		__dsPlayAnim(idi_small, 'idi');
 		idi_small.alpha = 0;
 		idi_small.setScale(1.6, 1.6);
 		idi_small.scrollFactor.set(0.4,0.4);
@@ -535,32 +592,32 @@ function onCreate()
 		}
 
 		idi_medium = new FlxSprite();
-		idi_medium__dsLoadAtlas(idi_medium, 'backgrounds/crunchin/legacy/idi');
+		__dsLoadAtlas(idi_medium, 'backgrounds/crunchin/legacy/idi');
 		idi_medium.setPosition(-1200, -450);
 		idi_medium.animation.addByPrefix("idi", 'idimeidumfull', 24, false);
-		idi_medium__dsPlayAnim(idi_medium, 'idi');
+		__dsPlayAnim(idi_medium, 'idi');
 		idi_medium.setScale(1.4, 1.4);
 		idi_medium.scrollFactor.set(0.58,0.58);
 		idi_medium.alpha = 0;
 
 		idi_big = new FlxSprite();
-		idi_big__dsLoadAtlas(idi_big, 'backgrounds/crunchin/legacy/idi');
+		__dsLoadAtlas(idi_big, 'backgrounds/crunchin/legacy/idi');
 		idi_big.setPosition(500, -700);
 		idi_big.ID = 1;
 
 		idi_big2 = new FlxSprite();
-		idi_big2__dsLoadAtlas(idi_big2, 'backgrounds/crunchin/legacy/idi');
+		__dsLoadAtlas(idi_big2, 'backgrounds/crunchin/legacy/idi');
 		idi_big2.setPosition(-300, -100);
 		idi_big2.ID = 2;
 
 		idi_big3 = new FlxSprite();
-		idi_big3__dsLoadAtlas(idi_big3, 'backgrounds/crunchin/legacy/idi');
+		__dsLoadAtlas(idi_big3, 'backgrounds/crunchin/legacy/idi');
 		idi_big3.setPosition(700, -320);
 		idi_big3.ID = 3;
 
 		for(i in [idi_big, idi_big2, idi_big3]){
 			i.animation.addByPrefix("idi", 'idibig' + i.ID, 16, false);
-			i__dsPlayAnim(i, 'idi');
+			__dsPlayAnim(i, 'idi');
 			i.setScale(0.8, 0.8);
 			i.zIndex = 100;
 			i.scrollFactor.set();
@@ -613,7 +670,7 @@ function onCreate()
 
 	                                                      
 	palm = new Character(fatty.x + 880, fatty.y + 390, 'fingers');
-	palm__dsPlayAnim(palm, 'palm', true);
+	__dsPlayAnim(palm, 'palm', true);
 	__dsNoop((anim, frame)->{
 		if(anim == 'palm close' && frame == 11) game.boyfriendGroup.visible = false;
 	});
@@ -625,7 +682,7 @@ function onCreate()
 
 	                                                      
 	fingers = new Character(palm.x - 90, palm.y + 300, 'fingers');
-	fingers__dsPlayAnim(fingers, 'fingers', true);
+	__dsPlayAnim(fingers, 'fingers', true);
 	fingers.zIndex = 6;
 
 	add(dress);
@@ -952,7 +1009,7 @@ function onCreatePost()
 	}
 
 	__dsModFuncOnce(1262, ()->{
-		gf__dsPlayAnim(game.gf, 'tele', true);
+		__dsPlayAnim(game.gf, 'tele', true);
 		game.gf.specialAnim = true;
 		game.gfGroup.visible = true;
 		if(!ClientPrefs.data.lowQuality) FlxG.sound.play(Paths.sound('crunchin/tele2'), 1.3);
@@ -974,7 +1031,7 @@ function onCreatePost()
 	});
 
 	__dsModFuncOnce(1976, ()->{
-		gf__dsPlayAnim(game.gf, 'trans', true);
+		__dsPlayAnim(game.gf, 'trans', true);
 		game.gf.canPlayAnimations = false;
 		game.gf.specialAnim = true;
 
@@ -984,32 +1041,32 @@ function onCreatePost()
 
 	if(!ClientPrefs.data.lowQuality){
 		__dsModFuncOnce(1987, ()->{
-			idi_small__dsPlayAnim(idi_small, 'idi');
+			__dsPlayAnim(idi_small, 'idi');
 			idi_small.alpha = 1;
 		});
 
 		__dsModFuncOnce(2006, ()->{
-			idi_medium__dsPlayAnim(idi_medium, 'idi');
+			__dsPlayAnim(idi_medium, 'idi');
 			idi_medium.alpha = 1;
 		});
 
 		__dsModFuncOnce(2032, ()->{
 			for(i in [idi_big, idi_big2, idi_big3]){
-				i__dsPlayAnim(i, 'idi');
+				__dsPlayAnim(i, 'idi');
 				i.alpha = 1;
 			}
 		});
 
 		__dsModFuncOnce(2040, ()->{
 			idi_chudlings.alpha = 1;
-			idi_chudlings__dsPlayAnim(idi_chudlings, 'intro');
+			__dsPlayAnim(idi_chudlings, 'intro');
 			__dsWatchAnim(idi_chudlings, false, (anim)->{
-				idi_chudlings__dsPlayAnim(idi_chudlings, 'idle');
+				__dsPlayAnim(idi_chudlings, 'idle');
 			});
 		});
 
 		__dsModFuncOnce(2112, ()->{
-			idi_chudlings__dsPlayAnim(idi_chudlings, 'outro');
+			__dsPlayAnim(idi_chudlings, 'outro');
 			__dsWatchAnim(idi_chudlings, false, (anim)->{
 				idi_chudlings.alpha = 0;
 			});
@@ -1017,7 +1074,7 @@ function onCreatePost()
 	}
 
 	__dsModFuncOnce(2256, ()->{
-		dad__dsPlayAnim(game.dad, 'slash', true);
+		__dsPlayAnim(game.dad, 'slash', true);
 		game.dad.specialAnim = true;
 		game.dad.shader = null;
 		game.dad.color = FlxColor.WHITE;
@@ -1060,13 +1117,13 @@ function onCreatePost()
 
 	__dsModFuncOnce(2418, ()->{
 		beatsPerZoom = 999999;
-		fatty__dsPlayAnim(fatty, 'smile', true);
+		__dsPlayAnim(fatty, 'smile', true);
 		fatty.specialAnim = true;
 		fatty.skipDance = true;
 		fatty.canPlayAnimations = false;
 
-		fingers__dsPlayAnim(fingers, 'close fingers', true);
-		palm__dsPlayAnim(palm, 'palm close', true);
+		__dsPlayAnim(fingers, 'close fingers', true);
+		__dsPlayAnim(palm, 'palm close', true);
 	});
 
 	__dsModFuncOnce(2434, ()->{

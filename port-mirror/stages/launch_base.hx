@@ -249,6 +249,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +269,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +372,32 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg1 = null;
+var bg2 = null;
+var meat1 = null;
+var meat2 = null;
+var fire = null;
+var firecolor = null;
+var illegal1 = null;
+var illegal2 = null;
+var floor = null;
+var spikes = null;
+var tube1 = null;
+var tube2 = null;
+var bushes = null;
+var deathegg = null;
+var ocean = null;
+var mountain = null;
+var cloud = null;
+var sky = null;
+var tailscorpse = null;
+var amycorpse = null;
+var orgh = null;
+var orgh2 = null;
+var cooleffect = null;
+var cooleffect2 = null;
+var death = null;
+var volumeMult = null;
                                      
 
 
@@ -375,15 +430,15 @@ function onCreate() {try {
 	fakebg.push(bg1);
 	fakebg.push(bg2);
 	if (!ClientPrefs.data.lowQuality) {
-		meat1 = new FlxSprite(1375, -385)__dsLoadAtlas(new FlxSprite(1375, -385), 'backgrounds/exe/execution/trees');
+		meat1 = __dsLoadAtlas(new FlxSprite(1375, -385), 'backgrounds/exe/execution/trees');
 		meat1.animation.addByPrefix('idle', 'BG/BG1', 28, true);
-		meat1__dsPlayAnim(meat1, 'idle');
+		__dsPlayAnim(meat1, 'idle');
 		meat1.scale.set(0.9, 0.9);
 		meat1.zIndex = -5;
 
-		meat2 = new FlxSprite(-885, -385)__dsLoadAtlas(new FlxSprite(-885, -385), 'backgrounds/exe/execution/trees');
+		meat2 = __dsLoadAtlas(new FlxSprite(-885, -385), 'backgrounds/exe/execution/trees');
 		meat2.animation.addByPrefix('idle', 'BG/BG2', 28, true);
-		meat2__dsPlayAnim(meat2, 'idle');
+		__dsPlayAnim(meat2, 'idle');
 		meat2.scale.set(0.9, 0.9);
 		meat2.zIndex = -5;
 
@@ -629,7 +684,7 @@ function onEvent(eventName, value1, value2) {
 					FlxTween.tween(fire, {alpha: 0}, 7, {ease: FlxEase.quintOut});
 
 				case 'he transforms':
-					dad__dsPlayAnim(game.dad, 'Transform1');
+					__dsPlayAnim(game.dad, 'Transform1');
 					game.dad.specialAnim = true;
 
 					notes.forEachAlive((note) -> {
@@ -657,7 +712,7 @@ function onEvent(eventName, value1, value2) {
 						note.reloadNote();
 					});
 
-					dad__dsPlayAnim(game.dad, 'Transform2');
+					__dsPlayAnim(game.dad, 'Transform2');
 					game.dad.specialAnim = true;
 
 					if (!ClientPrefs.data.lowQuality) {

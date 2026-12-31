@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var screen = null;
+var bgPlatforms = null;
+var gfPlatform = null;
+var dadPlatform = null;
+var bfPlatform = null;
+var gameovervoiceline = null;
+var subtitleTxt = null;
 
 
 
@@ -382,9 +418,9 @@ function onCreate()
     bg.antialiasing = false;
 	add(bg);
 
-    screen = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas(("" + (path) + "caution")));
+    screen = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas(("" + (path) + "caution")));
     screen.animation.addByPrefix('hacking', 'caution', 24, true);
-    screen__dsPlayAnim(screen, "hacking");
+    __dsPlayAnim(screen, "hacking");
     screen.scrollFactor.set(0.19,0.19);
     screen.screenCenter();
     screen.x -= 56;
@@ -430,7 +466,7 @@ function onCreatePost()
     });
 
     __dsModFuncOnce(1614, ()->{
-        dad__dsPlayAnim(game.dad, 'glitch');
+        __dsPlayAnim(game.dad, 'glitch');
         game.dad.specialAnim = true;
         game.dad.canPlayAnimations = false;
     });
@@ -520,14 +556,14 @@ function spawnPopUp(){
         popup.animation.addByPrefix('variant', 'Variant' + Std.string(FlxG.random.int(1, 7)), 12, false);
         __dsWatchAnim(popup, false, (anim)->{
             if(anim.startsWith('appear'))
-                popup__dsPlayAnim(popup, 'variant', true);
+                __dsPlayAnim(popup, 'variant', true);
         });
 
         popup.camera = game.camOther;
         popup.antialiasing = false;
         popup.scale.set(2, 2);
         popup.setPosition(FlxG.random.float(10, FlxG.width - popup.width), FlxG.random.float(10, FlxG.height - popup.height));
-        popup__dsPlayAnim(popup, 'appear');
+        __dsPlayAnim(popup, 'appear');
         add(popup);
         if(!popupSpam) {
             notSpamPopups.push(popup);

@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var songStartCallback = null;
+var jammer1 = null;
+var jammer2 = null;
+var pingas = null;
+var pingas2 = null;
+var fade = null;
+var nathan = null;
 
 
 
@@ -365,16 +401,16 @@ function onCreate()
 
 	FlxTween.tween(game, {defaultCamZoom: 0.7}, 15, {ease: FlxEase.linear});
 
-	jammer1 = new FlxSprite(0, 250)__dsLoadAtlas(new FlxSprite(0, 250), "backgrounds/jammer");
+	jammer1 = __dsLoadAtlas(new FlxSprite(0, 250), "backgrounds/jammer");
 	jammer1.animation.addByPrefix('idle', 'jammer', 0, true);
-	jammer1__dsPlayAnim(jammer1, 'idle');
+	__dsPlayAnim(jammer1, 'idle');
 	jammer1.zIndex = -1;
 	jammer1.animation.curAnim.curFrame = 0;
 	add(jammer1);
 
-	jammer2 = new FlxSprite(0, 248)__dsLoadAtlas(new FlxSprite(0, 248), "backgrounds/jammer");
+	jammer2 = __dsLoadAtlas(new FlxSprite(0, 248), "backgrounds/jammer");
 	jammer2.animation.addByPrefix('idle', 'jammer', 0, true);
-	jammer2__dsPlayAnim(jammer2, 'idle');
+	__dsPlayAnim(jammer2, 'idle');
 	jammer2.zIndex = -1;
 	jammer2.animation.curAnim.curFrame = 1;
 	jammer2.blend = BlendMode.COLOR;

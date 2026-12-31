@@ -8,7 +8,6 @@ import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
-import flixel.addons.effects.FlxBackdrop;
 using StringTools;
 
 // ===== D-Sides Psych 0.7.3 compatibility layer (generated) =====
@@ -249,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +371,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var errSky = null;
+var bg_fog = null;
+var dark_overlay = null;
+var red = null;
+var redG = null;
+var redB = null;
+var countdownDelay = null;
 
 
 var bg_string:String = 'backgrounds/tricky/';
@@ -358,7 +393,7 @@ function onCreate() {try {
 
 	if(!ClientPrefs.data.lowQuality){
 		var f = ['correction', 'improb', 'incorrect', 'invalid'];
-		errSky = new FlxBackdrop();
+		errSky = __dsNewBackdrop();
 		errSky.frames = Paths.getSparrowAtlas(bg_string + 'signs');
 		for (i in 0...4)
 			errSky.animation.addByPrefix(i, f[i], 24, false);
@@ -369,7 +404,7 @@ function onCreate() {try {
 	}
 
 
-	bg_fog = new FlxBackdrop(Paths.image(bg_string + '/tricky_fog'), FlxAxes.X, 0);
+	bg_fog = __dsNewBackdrop(Paths.image(bg_string + '/tricky_fog'), FlxAxes.X, 0);
 	bg_fog.y = sky.y - 400;
 	bg_fog.scrollFactor.set(0.53, 0.2);
 	bg_fog.blend = BlendMode.ADD;

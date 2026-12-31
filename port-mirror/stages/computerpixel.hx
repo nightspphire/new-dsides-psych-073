@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,13 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var screen = null;
+var bgPlatforms = null;
+var gfPlatform = null;
+var dadPlatform = null;
+var bfPlatform = null;
+var gameovervoiceline = null;
+var subtitleTxt = null;
 
 
 
@@ -373,13 +409,13 @@ function onCreate()
     bg.antialiasing = false;
 	add(bg);
 
-    screen = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas(("" + (path) + "torrent_hacked")));
+    screen = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas(("" + (path) + "torrent_hacked")));
     screen.animation.addByPrefix('hacking', 'Hacking In', 24, true);
     screen.animation.addByPrefix('loading', 'Loading Bar', 24, true);
     screen.animation.addByPrefix('laugh', 'Laugh Pop Up', 24, false);
     screen.animation.addByPrefix('torrent', 'Torrent', 24, true);
     screen.animation.addByPrefix('bf', 'BF_GF', 24, true);
-    screen__dsPlayAnim(screen, "hacking");
+    __dsPlayAnim(screen, "hacking");
     screen.scrollFactor.set(0.19,0.19);
     screen.screenCenter();
     screen.x -= 56;
@@ -430,10 +466,10 @@ function onCreatePost()
         __dsSnapCam(__dsCharCamPos(game.dad).x + 100, __dsCharCamPos(game.dad).y - 200, true);
 
         __dsModFuncOnce(38, ()->{
-            screen__dsPlayAnim(screen, 'loading', true);
+            __dsPlayAnim(screen, 'loading', true);
         });
         __dsModFuncOnce(56, ()->{
-            screen__dsPlayAnim(screen, 'laugh', true);
+            __dsPlayAnim(screen, 'laugh', true);
             game.isCameraOnForcedPos = false;
             game.defaultCamZoom = 2.6;
         });
@@ -452,7 +488,7 @@ function onSectionHit()
 {
     if(automatedScreens)
     {
-        screen__dsPlayAnim(screen, PlayState.SONG.notes[curSection].mustHitSection ? 'bf' : 'torrent', true);
+        __dsPlayAnim(screen, PlayState.SONG.notes[curSection].mustHitSection ? 'bf' : 'torrent', true);
     }
 }
 

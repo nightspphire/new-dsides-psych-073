@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,12 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var glow = null;
+var speakers = null;
+var speaker1 = null;
+var speaker2 = null;
+var fakeIcon = null;
+var crowdChart = null;
 
 
 
@@ -455,14 +490,14 @@ function onCreatePost() {
 		speaker1 = new FlxSprite();
 		speaker1.frames = Paths.getSparrowAtlas('backgrounds/speakers');
 		speaker1.animation.addByPrefix('idle', 'BGSpeaker0', 24, false);
-		speaker1__dsPlayAnim(speaker1, 'idle');
+		__dsPlayAnim(speaker1, 'idle');
 		speaker1.setPosition(100, -400);
 		speakers.add(speaker1);
 
 		speaker2 = new FlxSprite();
 		speaker2.frames = Paths.getSparrowAtlas('backgrounds/speakers');
 		speaker2.animation.addByPrefix('idle', 'BGSpeaker2', 24, false);
-		speaker2__dsPlayAnim(speaker2, 'idle');
+		__dsPlayAnim(speaker2, 'idle');
 		speaker2.setPosition(1050, -400);
 		speakers.add(speaker2);
 
@@ -525,7 +560,7 @@ function onCreatePost() {
 
 	__dsModFuncOnce(345, () -> {
 		game.defaultCamZoom += 0.2;
-		gf__dsPlayAnim(game.gf, 'phone', true);
+		__dsPlayAnim(game.gf, 'phone', true);
 		game.gf.specialAnim = true;
 	});
 
@@ -559,7 +594,7 @@ function onCreatePost() {
 		game.dad.idleSuffix = '-alt';
 
 		game.dad.recalculateDanceIdle();
-		dad__dsPlayAnim(game.dad, 'pop');
+		__dsPlayAnim(game.dad, 'pop');
 		game.dad.specialAnim = true;
 	});
 
@@ -579,7 +614,7 @@ function onUpdate(elapsed) {
 			if (anim.time <= Conductor.songPosition) {
 				var animToPlay:String = ['singLEFT-alt', 'singDOWN-alt', 'singUP-alt', 'singRIGHT-alt'][anim.data];
 				game.gf.holdTimer = 0;
-				gf__dsPlayAnim(game.gf, animToPlay, true);
+				__dsPlayAnim(game.gf, animToPlay, true);
 				var holdingTime = Conductor.songPosition - anim.time;
 				if (anim.length == 0 || anim.length < holdingTime)
 					anims.remove(anim);

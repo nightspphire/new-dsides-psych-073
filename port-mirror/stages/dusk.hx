@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var purple2 = null;
+var uber = null;
+var black = null;
+var purple = null;
+var overlay = null;
+var countdownDelay = null;
+var greenHUD = null;
+var mosaic = null;
 
 
 
@@ -356,11 +393,11 @@ var vig:FlxSprite;
 var isBumpVig:Bool = false;
 
 function onCreate() {try {
-	var sky = new FlxSprite(-520, -400).loadFromSheet('backgrounds/dusk/dusk', 'skysky');
+	var sky = __dsLoadFromSheet(new FlxSprite(-520, -400), 'backgrounds/dusk/dusk', 'skysky');
 	sky.scrollFactor.set(0.4, 0.4);
 	sky.setScale(1.1, 1.1);
 
-	var back = new FlxSprite(-550).loadFromSheet('backgrounds/dusk/dusk', 'skybackity');
+	var back = __dsLoadFromSheet(new FlxSprite(-550), 'backgrounds/dusk/dusk', 'skybackity');
 	back.scrollFactor.set(0.6, 0.6);
 	back.setScale(1.1, 1.1);
 
@@ -371,14 +408,14 @@ function onCreate() {try {
 	purple2.blend = BlendMode.MULTIPLY;
 	purple2.alpha = 0.3;
 
-	var floor = new FlxSprite(-550, -290).loadFromSheet('backgrounds/dusk/dusk', 'skyfront');
+	var floor = __dsLoadFromSheet(new FlxSprite(-550, -290), 'backgrounds/dusk/dusk', 'skyfront');
 	floor.setScale(1.1, 1.1);
 
-	var cream = new FlxSprite(700, -60).loadFromSheet('backgrounds/dusk/dusk', 'skycreampng');
+	var cream = __dsLoadFromSheet(new FlxSprite(700, -60), 'backgrounds/dusk/dusk', 'skycreampng');
 	cream.setScale(0.9, 0.9);
 
 	uber = new FlxSprite(1200, 196);
-	uber__dsLoadAtlas(uber, 'backgrounds/dusk/uberkid');
+	__dsLoadAtlas(uber, 'backgrounds/dusk/uberkid');
 	uber.animation.addByPrefix('idle', 'uberkid', 24, false);
 	uber.danceEveryNumBeats = 1;
 
@@ -422,7 +459,7 @@ var poo2 = -1;
 
 function onBeatHit() {
 	if (curBeat % 2 == 0)
-		uber__dsDance(uber);
+		__dsDance(uber);
 
 	if (!ClientPrefs.data.lowQuality) {
 		if (isBumpVig && curBeat % 2 == 0)
@@ -543,7 +580,7 @@ function onEvent(name, v1, v2) {
 			if (v1 == 'throw') {
 				game.dad.specialAnim = true;
 				__dsWatchAnim(game.dad, true, () -> {
-					dad__dsPlayAnim(game.dad, 'throw-loop', true);
+					__dsPlayAnim(game.dad, 'throw-loop', true);
 					game.dad.specialAnim = true;
 				});
 			}

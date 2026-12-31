@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,30 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var speaker = null;
+var girl = null;
+var sanford = null;
+var gf2 = null;
+var l5 = null;
+var l7 = null;
+var l6 = null;
+var l8 = null;
+var bl = null;
+var redTricky = null;
+var lightTricky1 = null;
+var lightTricky2 = null;
+var whit = null;
+var l1 = null;
+var l3 = null;
+var l2 = null;
+var l4 = null;
+var fgGrunt = null;
+var fgGrunt2 = null;
+var jeebus = null;
+var agent1 = null;
+var scrape = null;
+var yellow_sub = null;
+var fadeActive = null;
 
 
 
@@ -357,7 +410,7 @@ function onCreate() {try {
 	bg.scrollFactor.set(0.7, 0.6);
 	add(bg);
 
-	speaker = new FlxSprite(75, 50)__dsLoadAtlas(new FlxSprite(75, 50), 'backgrounds/accel/GruntSpeakers');
+	speaker = __dsLoadAtlas(new FlxSprite(75, 50), 'backgrounds/accel/GruntSpeakers');
 	speaker.animation.addByPrefix('idle', 'DJ Set', 24, false);
 	speaker.setScale(0.7, 0.7);
 	speaker.scrollFactor.set(0.7, 0.6);
@@ -366,24 +419,24 @@ function onCreate() {try {
 	if (!ClientPrefs.data.lowQuality) {
 		var path = Paths.getSparrowAtlas('backgrounds/accel/AccelerantScreens');
 
-		var screen = new FlxSprite(-810, -205)__dsSetFrames(new FlxSprite(-810, -205), path);
+		var screen = __dsSetFrames(new FlxSprite(-810, -205), path);
 		screen.animation.addByPrefix('idle', 'ScreensLeftHank', 24, true);
 		screen.animation.addByPrefix('static', 'ScreensLeftStatic', 24, true);
 		screen.animation.addByPrefix('tricky', 'ScreensLeftTricky', 24, true);
-		screen__dsPlayAnim(screen, 'idle');
+		__dsPlayAnim(screen, 'idle');
 		screen.scrollFactor.set(0.7, 0.6);
 		screen.setScale(1.125, 1.125);
 		screen.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
 		add(screen);
 
-		var screen2 = new FlxSprite(1235, -300)__dsSetFrames(new FlxSprite(1235, -300), path);
+		var screen2 = __dsSetFrames(new FlxSprite(1235, -300), path);
 		screen2.animation.addByPrefix('idle', 'ScreensRightHank', 24, true);
 		screen2.animation.addByPrefix('static', 'ScreensRightStatic', 24, true);
 		screen2.animation.addByPrefix('tricky', 'ScreensRightTricky', 24, true);
-		screen2__dsAddOffset(screen2, 'tricky', 32, -5);
-		screen2__dsAddOffset(screen2, 'static', -40, -52);
-		screen2__dsAddOffset(screen2, 'idle', -40, -60);
-		screen2__dsPlayAnim(screen2, 'idle');
+		__dsAddOffset(screen2, 'tricky', 32, -5);
+		__dsAddOffset(screen2, 'static', -40, -52);
+		__dsAddOffset(screen2, 'idle', -40, -60);
+		__dsPlayAnim(screen2, 'idle');
 		screen2.scrollFactor.set(0.7, 0.6);
 		screen2.setScale(1.125, 1.125);
 		screen2.alpha = !ClientPrefs.data.flashing ? 0.2 : 1;
@@ -394,7 +447,7 @@ function onCreate() {try {
 
 	girl = new Character(0, 0, 'grunt_gf_accel');
 	girl.scrollFactor.set(0.7, 0.6);
-	girl__dsPlayAnim(girl, 'dieTRICK-2');
+	__dsPlayAnim(girl, 'dieTRICK-2');
 	add(girl);
 
 	if (!ClientPrefs.data.lowQuality) {
@@ -519,22 +572,22 @@ function onCreate() {try {
 		add(fgGrunt2);
 
 		jeebus = new FlxSprite(260, -800);
-		jeebus__dsLoadAtlas(jeebus, 'backgrounds/accel/ending');
+		__dsLoadAtlas(jeebus, 'backgrounds/accel/ending');
 		jeebus.animation.addByPrefix('braaap', 'JebusFullEntrance', 24, false);
-		jeebus__dsPlayAnim(jeebus, 'braaap', true);
+		__dsPlayAnim(jeebus, 'braaap', true);
 		add(jeebus);
 
 		agent1 = new FlxSprite(1600, -800);
-		agent1__dsLoadAtlas(agent1, 'backgrounds/accel/ending');
+		__dsLoadAtlas(agent1, 'backgrounds/accel/ending');
 		agent1.animation.addByPrefix('braaap', 'Agent1Cameo', 24, false);
-		agent1__dsPlayAnim(agent1, 'braaap', true);
+		__dsPlayAnim(agent1, 'braaap', true);
 		agent1.scrollFactor.set(0.7, 0.6);
 		add(agent1);
 
 		scrape = new FlxSprite(-750, -1060);
-		scrape__dsLoadAtlas(scrape, 'backgrounds/accel/ending');
+		__dsLoadAtlas(scrape, 'backgrounds/accel/ending');
 		scrape.animation.addByPrefix('braaap', 'ScrapefaceCameo', 24, false);
-		scrape__dsPlayAnim(scrape, 'braaap', true);
+		__dsPlayAnim(scrape, 'braaap', true);
 		scrape.scrollFactor.set(0.7, 0.6);
 		add(scrape);
 
@@ -586,14 +639,14 @@ function triggerFGGrunt(dir:String) {
 
 	__dsClearWatch(grunt);
 
-	grunt__dsPlayAnim(grunt, 'enter-' + dir, true);
+	__dsPlayAnim(grunt, 'enter-' + dir, true);
 	grunt.visible = true;
 
 	__dsWatchAnim(grunt, true, () -> {
 		__dsWait(0.2, () -> {
 			enemy.skipDance = true;
-			enemy__dsPlayAnim(enemy, enemyAnim + 'gun', true);
-			grunt__dsPlayAnim(grunt, 'die-' + dir, true);
+			__dsPlayAnim(enemy, enemyAnim + 'gun', true);
+			__dsPlayAnim(grunt, 'die-' + dir, true);
 			__dsWatchAnim(grunt, true, () -> {
 				grunt.visible = false;
 				enemy.skipDance = false;
@@ -619,10 +672,10 @@ function onCreatePost() {
 		game.isCameraOnForcedPos = true;
 		game.camFollow.setPosition(__dsCharCamPos(game.gf).x, __dsCharCamPos(game.gf).y + 215);
 
-		boyfriend__dsPlayAnim(game.boyfriend, 'scene', true);
+		__dsPlayAnim(game.boyfriend, 'scene', true);
 		game.boyfriend.specialAnim = true;
 
-		gf__dsPlayAnim(game.gf, 'scene', true);
+		__dsPlayAnim(game.gf, 'scene', true);
 		game.gf.specialAnim = true;
 		game.gf.idleSuffix = '-tricky';
 		game.gf.recalculateDanceIdle();
@@ -635,42 +688,42 @@ function onEvent(name, v1, v2) {
 			case 'end':
 				if (!ClientPrefs.data.lowQuality) {
 					for (i in [agent1, scrape]) {
-						i__dsPlayAnim(i, 'braaap', true);
+						__dsPlayAnim(i, 'braaap', true);
 						i.visible = true;
 					}
 				}
 
 				canMoveLeft = canMoveRight = false;
 
-				boyfriend__dsPlayAnim(game.boyfriend, 'end', true);
+				__dsPlayAnim(game.boyfriend, 'end', true);
 				game.boyfriend.specialAnim = true;
 				game.boyfriend.skipDance = true;
 
 				game.dad.skipDance = true;
 				__dsWatchAnim(game.dad, true, () -> {
-					dad__dsPlayAnim(game.dad, 'End', true);
+					__dsPlayAnim(game.dad, 'End', true);
 					game.dad.specialAnim = true;
 
 					if (!ClientPrefs.data.lowQuality) {
-						jeebus__dsPlayAnim(jeebus, 'braaap', true);
+						__dsPlayAnim(jeebus, 'braaap', true);
 						jeebus.visible = true;
 					}
 				});
 			case 'screen':
 				for (i in screens)
-					i__dsPlayAnim(i, v2, true);
+					__dsPlayAnim(i, v2, true);
 			case 'tricky die':
 				girl.visible = true;
-				girl__dsPlayAnim(girl, 'dieTRICK-2', true);
+				__dsPlayAnim(girl, 'dieTRICK-2', true);
 				girl.specialAnim = true;
 
 				if (!ClientPrefs.data.lowQuality) {
 					__dsWait(1, () -> {
 						sanford.visible = true;
-						sanford__dsPlayAnim(sanford, 'entrance', true);
+						__dsPlayAnim(sanford, 'entrance', true);
 						__dsWatchAnim(sanford, true, () -> {
-							sanford__dsDance(sanford);
-							gf2__dsDance(gf2);
+							__dsDance(sanford);
+							__dsDance(gf2);
 							gf2.visible = true;
 
 							extraBopping = true;
@@ -680,7 +733,7 @@ function onEvent(name, v1, v2) {
 
 			case 'gf die':
 				girl.visible = true;
-				girl__dsPlayAnim(girl, 'dieGF', true);
+				__dsPlayAnim(girl, 'dieGF', true);
 				girl.specialAnim = true;
 		}
 		__dsWatchAnim(girl, false, () -> {
@@ -725,14 +778,14 @@ function opponentNoteHit(note) {
 }
 
 function onBeatHit() {
-	speaker__dsDance(speaker, true);
+	__dsDance(speaker, true);
 
 	if (ClientPrefs.data.lowQuality)
 		return Function_Continue;
 
 	if (extraBopping) {
-		sanford__dsDance(sanford);
-		gf2__dsDance(gf2);
+		__dsDance(sanford);
+		__dsDance(gf2);
 
 		if (FlxG.random.bool(20)) {
 			var choice = ['left', 'right'][FlxG.random.int(0, 1)];

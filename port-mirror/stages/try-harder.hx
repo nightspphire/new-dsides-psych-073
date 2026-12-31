@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,14 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var p1 = null;
+var bg2 = null;
+var iceback = null;
+var plat = null;
+var floor = null;
+var icefront = null;
+var p2 = null;
+var mighty_gameover = null;
 
 
 
@@ -390,7 +427,7 @@ var snowAtlas;
 
 function makeSpr(x, y, name, folder) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/exe/zeph/try-harder/' + folder));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/exe/zeph/try-harder/' + folder));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -492,9 +529,9 @@ function onCreate() {try {
 
 	if(!ClientPrefs.data.lowQuality){
 		snowAtlas = new FlxSprite(-250, -150);
-		snowAtlas__dsLoadAtlas(snowAtlas, "backgrounds/exe/zeph/try-harder/Snow");
+		__dsLoadAtlas(snowAtlas, "backgrounds/exe/zeph/try-harder/Snow");
 		snowAtlas.animation.addByPrefix('Idle', 'SnowFall', 40, true);
-		snowAtlas__dsPlayAnim(snowAtlas, 'Idle');
+		__dsPlayAnim(snowAtlas, 'Idle');
 		snowAtlas.scale.set(1.8,1.8);
 		snowAtlas.scrollFactor.set(1.5, 1.5);
 		snowAtlas.zIndex = 50;
@@ -579,7 +616,7 @@ function onCreatePost() {
 			game.gf.shader = introcc;
 		}
 
-		bust = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('characters/BF/wolf/im boutta nust'));
+		bust = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('characters/BF/wolf/im boutta nust'));
 		bust.animation.addByPrefix('idle', 'fucking', 25, true);
 		bust.animation.play('idle');
 		bust.setPosition(FlxG.width - (bust.width * 0.8), FlxG.height - (bust.height * 0.8));
@@ -854,7 +891,7 @@ function onEvent(eventName, value1, value2) {
 					fog1.alpha = 1;
 					fog2.alpha = 1;
 
-					dad__dsPlayAnim(game.dad, "rhyme",true);
+					__dsPlayAnim(game.dad, "rhyme",true);
 					game.dad.specialAnim = true;
 
 				case 'transition tuah':
@@ -894,7 +931,7 @@ function onEvent(eventName, value1, value2) {
 
 					for(i in [game.gf, game.dad, game.boyfriend]){
 						i.skipDance = false;
-						i__dsDance(i);
+						__dsDance(i);
 					}
 
 					if(snowAtlas != null)

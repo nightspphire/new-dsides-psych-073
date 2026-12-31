@@ -8,7 +8,6 @@ import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
-import flixel.addons.effects.FlxBackdrop;
 using StringTools;
 
 // ===== D-Sides Psych 0.7.3 compatibility layer (generated) =====
@@ -249,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +371,9 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var cameraSpeed = null;
+var canFirework = null;
+var firework = null;
 
 
 
@@ -414,7 +445,7 @@ function onCreatePost() {
 	black.alpha = 0.0001;
 	add(black);
 
-	stars = new FlxBackdrop(null, FlxAxes.XY, -30, -15);
+	stars = __dsNewBackdrop(null, FlxAxes.XY, -30, -15);
 	stars.frames = Paths.getSparrowAtlas("backgrounds/week4/stars");
 	stars.animation.addByPrefix("idle", 'PATTERN', 24, true);
 	stars.animation.play('idle');
@@ -628,7 +659,7 @@ function onCreatePost() {
 			i.x -= 150;
 			i.color = FlxColor.WHITE;
 			i.visible = true;
-			i__dsPlayAnim(i, 'start', true);
+			__dsPlayAnim(i, 'start', true);
 		}
 
 		__dsWait(1.1, ()->{
@@ -707,9 +738,9 @@ function onBeatHit() {
 		final choice = FlxG.random.int(0,3);
 		firework.visible = true;
 		firework.color = NoteUtil.defaultColors[choice].r;
-		firework__dsPlayAnim(firework, 'start', true);
+		__dsPlayAnim(firework, 'start', true);
 		__dsWait(1.1, ()->{
-			firework__dsPlayAnim(firework, choice+1, true);
+			__dsPlayAnim(firework, choice+1, true);
 			__dsWait(0.3, ()->{canFirework = !STOPIT;});
 		});
 	}

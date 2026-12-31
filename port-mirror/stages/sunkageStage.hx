@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,19 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg = null;
+var hole = null;
+var cum = null;
+var paintings_group = null;
+var paintings = null;
+var hole2 = null;
+var amy = null;
+var yolk = null;
+var miteeDead = null;
+var hole_foreground = null;
+var countdownDelay = null;
+var isDead = null;
+var volumeMult = null;
 
 
 var holeMilk:FlxSprite;
@@ -355,7 +397,7 @@ var current_painting:Int = 0;
 
 function makeSpr(x, y, name) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/exe/milk/sunky'));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/exe/milk/sunky'));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -512,7 +554,7 @@ function onEvent(eventName, value1, value2) {
 				game.dad.angle = 0;
 			}
 			if (value2 == 'eggdick-flip')
-				boyfriend__dsDance(game.boyfriend);
+				__dsDance(game.boyfriend);
 
 		case 'Song Events':
 			switch (value1) {
@@ -537,7 +579,7 @@ function onEvent(eventName, value1, value2) {
 					FlxTween.tween(game.boyfriendGroup, {x: game.dad.x + 100}, 0.3, {ease: FlxEase.quadInOut});
 				case 'kick':
 					game.dad.skipDance = true;
-					dad__dsPlayAnim(game.dad, 'die');
+					__dsPlayAnim(game.dad, 'die');
 
 					sunky_spin = true;
 					                             
@@ -574,14 +616,14 @@ function onEvent(eventName, value1, value2) {
 
 					for (i in [amy, yolk]) {
 						i.skipDance = true;
-						i__dsPlayAnim(i, 'shockLeft', true);
+						__dsPlayAnim(i, 'shockLeft', true);
 
 						__dsWait(5, () -> {
 							i.idleSuffix = '-alt';
 							i.recalculateDanceIdle();
 
 							i.skipDance = false;
-							i__dsDance(i);
+							__dsDance(i);
 						});
 					}
 
@@ -589,7 +631,7 @@ function onEvent(eventName, value1, value2) {
 					game.dad.visible = false;
 
 				case 'mitee kick':
-					dad__dsPlayAnim(game.dad, 'kick', true);
+					__dsPlayAnim(game.dad, 'kick', true);
 					game.dad.specialAnim = true;
 					__dsWatchAnim(game.dad, true, () -> {
 						changeCharacter('mitee-play', 0);
@@ -647,14 +689,14 @@ function onEvent(eventName, value1, value2) {
 
 					for (i in [amy, yolk]) {
 						i.skipDance = true;
-						i__dsPlayAnim(i, 'shockRight', true);
+						__dsPlayAnim(i, 'shockRight', true);
 					}
 					game.camGame.shake(0.015, 0.06125);
 					game.defaultCamZoom += 0.2;
 
 				case 'mitee die':
 					game.boyfriend.skipDance = true;
-					boyfriend__dsPlayAnim(game.boyfriend, 'die');
+					__dsPlayAnim(game.boyfriend, 'die');
 					FlxTween.tween(game.camHUD, {alpha: 0}, 0.325);
 
 					game.isCameraOnForcedPos = true;
@@ -706,7 +748,7 @@ function onGameOver() {
 			game.camFollow.setPosition(__dsCharCamPos(game.boyfriend).x, __dsCharCamPos(game.boyfriend).y);
 
 			game.boyfriend.skipDance = true;
-			boyfriend__dsPlayAnim(game.boyfriend, 'pop');
+			__dsPlayAnim(game.boyfriend, 'pop');
 			FlxG.sound.play(Paths.sound('pop'));
 
 			__dsWait(1, () -> {

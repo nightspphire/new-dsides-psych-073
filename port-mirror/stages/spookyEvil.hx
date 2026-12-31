@@ -251,6 +251,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -262,6 +271,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -345,6 +374,18 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgOld = null;
+var bg = null;
+var creatureFeature = null;
+var monsterPos = null;
+var warning = null;
+var warningTxt = null;
+var cameraSpeed = null;
+var monsterAnims = null;
+var bfAnim = null;
+var thoughtBubble = null;
+var defaultHudZoom = null;
+var beatsPerZoom = null;
 
 
 
@@ -380,7 +421,7 @@ var cutscene2:FunkinVideoSprite;
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/week2/week2evil'));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/week2/week2evil'));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -403,7 +444,7 @@ function onCreate() {try {
 		game.camGame.bgColor = 0x0;
 	}
 
-	bgOld = new FlxSprite(-526, -318)__dsSetFrames(new FlxSprite(-526, -318), Paths.getSparrowAtlas('backgrounds/week2/week2'));
+	bgOld = __dsSetFrames(new FlxSprite(-526, -318), Paths.getSparrowAtlas('backgrounds/week2/week2'));
 	bgOld.animation.addByPrefix('week2', 'week_22', 24, true);
 	bgOld.animation.play('week2');
 	bgOld.scale.set(1.2, 1.2);
@@ -458,7 +499,7 @@ function onCreatePost() {
 	warning.camera = game.camOther;
 	warning.scale.set(0.65, 0.65);
 	warning.updateHitbox();
-	warning.screenCenter(FlxAxes.Y);
+	__dsCenterY(warning);
 	warning.x = FlxG.width - warning.width - 20;
 	warning.alpha = 0;
 	add(warning);
@@ -467,7 +508,7 @@ function onCreatePost() {
 	warningTxt.setFormat(Paths.font('Pixim.otf'), 60, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	warningTxt.text = '0:00';
 	warningTxt.camera = game.camOther;
-	warningTxt.screenCenter(FlxAxes.Y);
+	__dsCenterY(warningTxt);
 	warningTxt.x = warning.x + (warning.width - warningTxt.width) / 2;
 	warningTxt.alpha = 0;
 	add(warningTxt);
@@ -487,7 +528,7 @@ function onCreatePost() {
 
 		bambino.y = -550;
 		bambino.skipDance = true;
-		bambino__dsPlayAnim(bambino, 'intro', true);
+		__dsPlayAnim(bambino, 'intro', true);
 		__dsWait(1, () -> {
 			bambino.skipDance = false;
 		});
@@ -495,7 +536,7 @@ function onCreatePost() {
 
 	__dsModFuncOnce(1638, (s, s2) -> {
 		bambino.skipDance = true;
-		bambino__dsPlayAnim(bambino, 'intro', true, true);
+		__dsPlayAnim(bambino, 'intro', true, true);
 
 		__dsWait(1.425, () -> {
 			bambino.visible = false;
@@ -574,7 +615,7 @@ function onCreatePost() {
 		add(monsterAnims);
 		game.gfGroup.camera = bgCam;
 
-		bfAnim = new FlxSprite(game.boyfriendGroup.x + 55, game.boyfriendGroup.y + game.boyfriend.y - 150)__dsSetFrames(new FlxSprite(game.boyfriendGroup.x + 55, game.boyfriendGroup.y + game.boyfriend.y - 150), Paths.getSparrowAtlas('cutscenes/monster/BFAnims'));
+		bfAnim = __dsSetFrames(new FlxSprite(game.boyfriendGroup.x + 55, game.boyfriendGroup.y + game.boyfriend.y - 150), Paths.getSparrowAtlas('cutscenes/monster/BFAnims'));
 		bfAnim.animation.addByPrefix('taunt', 'BFCooCoo', 24, true);
 		bfAnim.animation.addByPrefix('laugh', 'BFLaugh', 24, true);
 		bfAnim.animation.addByPrefix('blah', 'BFBlah', 24, true);
@@ -582,7 +623,7 @@ function onCreatePost() {
 		bfAnim.visible = false;
 		add(bfAnim);
 
-		thoughtBubble = new FlxSprite(500, 150)__dsSetFrames(new FlxSprite(500, 150), Paths.getSparrowAtlas('cutscenes/monster/bubble'));
+		thoughtBubble = __dsSetFrames(new FlxSprite(500, 150), Paths.getSparrowAtlas('cutscenes/monster/bubble'));
 		thoughtBubble.animation.addByPrefix('bubble', 'bub', 24, false);
 		thoughtBubble.animation.addByPrefix('pop', 'pop', 24, false);
 		thoughtBubble.animation.play('bubble');
@@ -630,7 +671,7 @@ function onCreatePost() {
 
 		__dsModFuncOnce(240 - 16, (s, s2) -> {
 			monsterAnims.visible = true;
-			monsterAnims__dsPlayAnim(monsterAnims, 'intro');
+			__dsPlayAnim(monsterAnims, 'intro');
 		});
 		__dsModFuncOnce(256, (s, s2) -> {
 			game.camZooming = true;
@@ -645,7 +686,7 @@ function onCreatePost() {
 			FlxG.camera.zoom = 1.3;
 			game.defaultCamZoom = 1.3;
 			__dsSnapCam(1250, 575);
-			boyfriend__dsPlayAnim(game.boyfriend, 'singUP');
+			__dsPlayAnim(game.boyfriend, 'singUP');
 		});
 		__dsModFuncOnce(372, (s, s2) -> {
 			__dsSnapCam(200, 450);
@@ -751,7 +792,7 @@ function onCreatePost() {
 			game.dad.visible = false;
 			monsterAnims.revive();
 			monsterAnims.visible = true;
-			monsterAnims__dsPlayAnim(monsterAnims, 'anim2');
+			__dsPlayAnim(monsterAnims, 'anim2');
 
 			FlxTween.tween(PlayState.instance, {defaultCamZoom: 1.125}, 5.25, {ease: FlxEase.quadInOut});
 			for (i in creatureFeature.members)
@@ -785,7 +826,7 @@ function onCreatePost() {
 		__dsModFuncOnce(2170, (s, s2) -> {
 			__dsSnapCam(1250, 635, true);
 			game.boyfriend.visible = true;
-			boyfriend__dsPlayAnimForDuration(game.boyfriend, 'hey', 0.6, true);
+			__dsPlayAnimForDuration(game.boyfriend, 'hey', 0.6, true);
 		});
 
 		__dsModFuncOnce(2176, (s, s2) -> {

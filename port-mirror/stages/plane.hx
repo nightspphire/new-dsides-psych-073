@@ -9,7 +9,6 @@ import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import flixel.math.FlxAngle;
 import openfl.display.BlendMode;
-import flixel.addons.effects.FlxBackdrop;
 import flixel.group.FlxTypedGroup;
 using StringTools;
 
@@ -251,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -262,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -345,6 +373,28 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var sky = null;
+var cloudSky = null;
+var cloudBack = null;
+var cloud4 = null;
+var sun = null;
+var cloudFront = null;
+var seat = null;
+var speakers = null;
+var screen = null;
+var bgPlane = null;
+var cloud3 = null;
+var cloud1 = null;
+var cloud2 = null;
+var overlayLight = null;
+var overlayDark = null;
+var countdownDelay = null;
+var holdSubdivisions = null;
+var flowers_group = null;
+var skyDupe = null;
+var cloudSkyDupe = null;
+var cloudBackDupe = null;
+var cloudFrontDupe = null;
 
 
 
@@ -364,11 +414,11 @@ var bgHenchmen:FlxTypedGroup;
 var henchmenMoving:Bool = curSong != 'satin-panties';
 var moveEase:Float = 1;
 
-public var frontDoods = new FlxSprite();
-public var frontPlane:FlxSprite;
-public var clouds = [];
-public var fireworks = [];
-public var canFirework = true;
+var frontDoods = new FlxSprite();
+var frontPlane:FlxSprite;
+var clouds = [];
+var fireworks = [];
+var canFirework = true;
 var rims = [];
 var bgbros = [];
 
@@ -383,7 +433,7 @@ final OVERLAYCOLORS = [FlxColor.fromRGB(248, 69, 88, 0.3), FlxColor.fromRGB(94, 
 function fromHenchmen():Bopper
 {
 	var henchmen = new FlxSprite();
-	henchmen__dsLoadAtlas(henchmen, 'backgrounds/week4/henchmen');
+	__dsLoadAtlas(henchmen, 'backgrounds/week4/henchmen');
 
 	return henchmen;
 }
@@ -421,7 +471,7 @@ function onCreate()
 	cloudBack.zIndex = -5;
 	add(cloudBack);
 	
-	cloud4 = new FlxBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud4 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
 	cloud4.scrollFactor.set(0.1, 0.4);
 	cloud4.y = -80;
 	cloud4.scale.set(3, 2);
@@ -456,21 +506,21 @@ function onCreate()
 		seat = fromHenchmen();
 		seat.setPosition(seat.x + 75, seat.y - 70);
 		seat.animation.addByPrefix('idle', 'SpeakerSeatBACK', 24, false);
-		seat__dsPlayAnim(seat, 'idle');
+		__dsPlayAnim(seat, 'idle');
 		seat.setScale(0.5,0.5);
 		bgHenchmen.add(seat);
 
 		speakers = fromHenchmen();
 		speakers.animation.addByPrefix("idle", "HenchmenBoomBoxBACK", 24, false);
-		speakers__dsPlayAnim(speakers, 'idle');
+		__dsPlayAnim(speakers, 'idle');
 		speakers.setScale(0.5, 0.5);
 		bgHenchmen.add(speakers);
 		bgDoods.push(speakers);
 
 		henchmen = fromHenchmen();
 		henchmen.setPosition(henchmen.x + 50, henchmen.y - 130);
-		henchmen.addAnimByIndices(offsetDancers ? 'danceLeft' : 'danceRight', 'DJHENCHMENIDLE', [0, 1, 2, 3, 4], 24, false);
-		henchmen.addAnimByIndices(offsetDancers ? 'danceRight' : 'danceLeft', 'DJHENCHMENIDLE', [5, 6, 7, 8, 9], 24, false);
+		__dsAddAnimByIndices(henchmen, offsetDancers ? 'danceLeft' : 'danceRight', 'DJHENCHMENIDLE', [0, 1, 2, 3, 4], 24, false);
+		__dsAddAnimByIndices(henchmen, offsetDancers ? 'danceRight' : 'danceLeft', 'DJHENCHMENIDLE', [5, 6, 7, 8, 9], 24, false);
 		henchmen.animation.addByPrefix('ending', 'DJHENCHMENENDING', 24, false);
 		henchmen.setScale(0.75, 0.75);
 		bgHenchmen.add(henchmen);
@@ -479,7 +529,7 @@ function onCreate()
 		screen = fromHenchmen();
 		screen.setPosition(screen.x + 137.5, screen.x + 65);
 		screen.animation.addByPrefix("idle", 'JUMBOTRON', 24, true);
-		screen__dsPlayAnim(screen, 'idle');
+		__dsPlayAnim(screen, 'idle');
 		screen.setScale(0.5,0.5);
 		bgHenchmen.add(screen);
 		
@@ -488,7 +538,7 @@ function onCreate()
 
 		bgHenchmen.setPosition(825,-40);
 
-		bgPlane = new FlxSprite(200, 250)__dsSetFrames(new FlxSprite(200, 250), Paths.getSparrowAtlas('backgrounds/week4/bgPlane'));
+		bgPlane = __dsSetFrames(new FlxSprite(200, 250), Paths.getSparrowAtlas('backgrounds/week4/bgPlane'));
 		bgPlane.animation.addByPrefix('fuck', 'BG limo PINK', 20, true);
 		bgPlane.animation.play('fuck');
 		bgPlane.scrollFactor.set(0.3, 0.25);
@@ -504,13 +554,13 @@ function onCreate()
 			
 			var dood = new FlxSprite();
 			dood.frames = (Paths.getSparrowAtlas("backgrounds/week4/back henchmen"));
-			dood.addAnimByIndices(offsetDancers ? 'danceLeft' : 'danceRight', 'HenchmanIdle' + id, [0, 1, 2, 3, 4], 24, false);
-			dood.addAnimByIndices(offsetDancers ? 'danceRight' : 'danceLeft', 'HenchmanIdle' + id, [5, 6, 7, 8, 9], 24, false);
+			__dsAddAnimByIndices(dood, offsetDancers ? 'danceLeft' : 'danceRight', 'HenchmanIdle' + id, [0, 1, 2, 3, 4], 24, false);
+			__dsAddAnimByIndices(dood, offsetDancers ? 'danceRight' : 'danceLeft', 'HenchmanIdle' + id, [5, 6, 7, 8, 9], 24, false);
 			dood.animation.addByPrefix("oh", "HenchmanOh" + id, 24, false);
-			dood.addAnimByIndices("oh-loop", "HenchmanOh" + id, [2,3,4,5], 24, true);
-			dood__dsAddOffset(dood, "oh", -10, -45);
-			dood__dsAddOffset(dood, "oh-loop", -10, -45);
-			dood__dsPlayAnim(dood, 'danceLeft');
+			__dsAddAnimByIndices(dood, "oh-loop", "HenchmanOh" + id, [2,3,4,5], 24, true);
+			__dsAddOffset(dood, "oh", -10, -45);
+			__dsAddOffset(dood, "oh-loop", -10, -45);
+			__dsPlayAnim(dood, 'danceLeft');
 			dood.danceEveryNumBeats = 2;
 			dood.scrollFactor.set(bgPlane.scrollFactor.x, bgPlane.scrollFactor.y);
 			dood.setPosition(bgPlane.x + 400 + (350 * i), bgPlane.y - (id == '1' ? 310 : 360));
@@ -522,13 +572,13 @@ function onCreate()
 
 			__dsWatchAnim(dood, false, (anim)->{
 				if(anim == 'oh')
-					dood__dsPlayAnim(dood, "oh-loop", true);
+					__dsPlayAnim(dood, "oh-loop", true);
 			});
 		}	
 	
 		if (!dark)
 		{
-			cloud3 = new FlxBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+			cloud3 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
 			cloud3.scrollFactor.set(0.2, 0.6);
 			cloud3.y = 150;
 			cloud3.scale.set(2.7, 1.8);
@@ -545,9 +595,9 @@ function onCreate()
 			henchmenMoving = false;
 			
 			henchmenIntro = new FlxSprite(450, -700);
-			henchmenIntro__dsLoadAtlas(henchmenIntro, 'backgrounds/week4/henchmen');
+			__dsLoadAtlas(henchmenIntro, 'backgrounds/week4/henchmen');
 			henchmenIntro.animation.addByPrefix('intro', 'INTRO', 24, false);
-			henchmenIntro__dsPlayAnim(henchmenIntro, 'intro');
+			__dsPlayAnim(henchmenIntro, 'intro');
 			henchmenIntro.pauseAnim();
 			add(henchmenIntro);
 
@@ -625,16 +675,16 @@ function onCreate()
 		}
 	}
 
-	frontPlane = new FlxSprite(-640, 650)__dsLoadAtlas(new FlxSprite(-640, 650), 'backgrounds/week4/frontPlane');
+	frontPlane = __dsLoadAtlas(new FlxSprite(-640, 650), 'backgrounds/week4/frontPlane');
 	frontPlane.animation.addByPrefix('idle', 'Henchmen/limoDrive', 20, true);
-	frontPlane__dsPlayAnim(frontPlane, 'idle');
+	__dsPlayAnim(frontPlane, 'idle');
 	add(frontPlane);
 
 	frontDoods = new Character(520, -70, 'henchmen');
 	add(frontDoods);
 	bgDoods.push(frontDoods);
 	
-	cloud1 = new FlxBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud1 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
 	cloud1.scrollFactor.set(0.45, 1);
 	cloud1.zIndex = 998;
 	cloud1.y = 500;
@@ -645,7 +695,7 @@ function onCreate()
 	cloud1.alpha = 0.26;
 	add(cloud1);
 	
-	cloud2 = new FlxBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
+	cloud2 = __dsNewBackdrop(Paths.image('backgrounds/week4/cloud'), FlxAxes.X, 0);
 	cloud2.scrollFactor.set(0.45, 1);
 	cloud2.zIndex = 999;
 	cloud2.y = 700;
@@ -678,7 +728,7 @@ function onCreate()
 
 
 	for (i in bgDoods)
-		i__dsDance(i);
+		__dsDance(i);
 
 	if (songName.toLowerCase() == 'satin panties' || songName.toLowerCase() == 'awooga')
 	{
@@ -701,13 +751,13 @@ function onCreate()
 function onBeatHit()
 {
 	for (i in bgDoods)
-		i__dsDance(i, true);
+		__dsDance(i, true);
 }
 
 function onCountdownTick()
 {
 	for (i in bgDoods)
-		i__dsDance(i, true);
+		__dsDance(i, true);
 }
 
 function onUpdate(elapsed)
@@ -732,7 +782,7 @@ function onSongStart()
 	{
 		case 'satin-panties':
 			if(ClientPrefs.data.lowQuality) return;
-			henchmenIntro__dsPlayAnim(henchmenIntro, 'intro');
+			__dsPlayAnim(henchmenIntro, 'intro');
 
 			                                      
 
@@ -800,20 +850,20 @@ function onCreatePost()
 			game.camHUD.alpha = 0;
 
 			__dsModFuncOnce(744, ()->{
-				henchmen__dsPlayAnim(henchmen, 'ending', true);
+				__dsPlayAnim(henchmen, 'ending', true);
 				henchmen.skipDance = true;
 
-				dad__dsPlayAnim(game.dad, 'fail', true);
+				__dsPlayAnim(game.dad, 'fail', true);
 				game.dad.specialAnim = true;
 
-				gf__dsPlayAnim(game.gf, 'fail', true);
+				__dsPlayAnim(game.gf, 'fail', true);
 				game.gf.specialAnim = true;
 
 				for(i in bgDoods)
 				{
 					if(i != speakers)
 					{
-						i__dsPlayAnim(i, "oh", true);
+						__dsPlayAnim(i, "oh", true);
 						i.skipDance = true;
 					}
 				}
@@ -844,7 +894,7 @@ function onCreatePost()
 				game.dad.idleSuffix = '-mad';
 				game.dad.recalculateDanceIdle();
 
-				gf__dsPlayAnim(game.gf, 'mad', true);
+				__dsPlayAnim(game.gf, 'mad', true);
 				game.gf.specialAnim = true;
 				game.gf.skipDance = true;
 
@@ -854,7 +904,7 @@ function onCreatePost()
 				for(i in bgDoods)
 					if (i != henchmen && i != bgHenchmen.members[1] && i != frontDoods) FlxTween.tween(i, {alpha: 1}, 1.3);
 
-				boyfriend__dsPlayAnim(game.boyfriend, "laugh", true);
+				__dsPlayAnim(game.boyfriend, "laugh", true);
 				game.boyfriend.specialAnim = true;
 				game.dad.idleSuffix = '-mad';
 
@@ -867,7 +917,7 @@ function onCreatePost()
 			});
 
 			__dsModFuncOnce(885, ()->{
-				gf__dsPlayAnim(game.gf, 'end', true);
+				__dsPlayAnim(game.gf, 'end', true);
 				game.gf.specialAnim = true;
 				game.gf.skipDance = false;
 			});

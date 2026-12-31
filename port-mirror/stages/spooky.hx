@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var window = null;
+var eyeball = null;
+var songStartCallback = null;
+var beatsPerZoom = null;
 
 
 
@@ -362,7 +395,7 @@ var shaders = (!ClientPrefs.data.lowQuality) && ClientPrefs.data.shaders;
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/week2/week2'));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas('backgrounds/week2/week2'));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -445,7 +478,7 @@ function onCreatePost() {
 		bf_dark.alpha = bgdark.alpha;
 		game.boyfriendGroup.add(bf_dark);
 		bf_dark.shader = fuck.shader;
-		bf_dark__dsPlayAnim(bf_dark, 'idle', true);
+		__dsPlayAnim(bf_dark, 'idle', true);
 
 		kids_dark = new Character(0, 0, 'spooky-dark');
 		startCharacterPos(kids_dark, true);
@@ -530,16 +563,16 @@ function onUpdate(elapsed) {
 	if(ClientPrefs.data.lowQuality) return;
 
 	if (dark)
-		gf_dark__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
+		__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
 }
 
 function onUpdatePost(elapsed) {
 	if(ClientPrefs.data.lowQuality) return;
 
 	if (dark) {
-		bf_dark__dsPlayAnim(bf_dark, __dsAnimName(game.boyfriend), true, false, __dsCurFrame(game.boyfriend));
-		gf_dark__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
-		kids_dark__dsPlayAnim(kids_dark, __dsAnimName(game.dad), true, false, __dsCurFrame(game.dad));
+		__dsPlayAnim(bf_dark, __dsAnimName(game.boyfriend), true, false, __dsCurFrame(game.boyfriend));
+		__dsPlayAnim(gf_dark, __dsAnimName(game.gf), true, false, __dsCurFrame(game.gf));
+		__dsPlayAnim(kids_dark, __dsAnimName(game.dad), true, false, __dsCurFrame(game.dad));
 	}
 }
 
@@ -553,7 +586,7 @@ function opponentNoteHit(note) {
 
 	if (dark) {
 		if (note.noteType == 'Hey!') {
-			dad__dsPlayAnim(game.dad, 'hey', 0.6);
+			__dsPlayAnim(game.dad, 'hey', 0.6);
 			game.dad.specialAnim = true;
 		}
 	}
@@ -575,11 +608,11 @@ function strike_lightning() {
 	FlxG.sound.play(Paths.sound('thunder_' + FlxG.random.int(1, 2)), 0.4);
 
 	for (i in [game.boyfriend, game.gf]) {
-		i__dsPlayAnimForDuration(i, 'scared', 1.6);
+		__dsPlayAnimForDuration(i, 'scared', 1.6);
 		i.skipDance = true;
 	}
-	boyfriend__dsPlayAnimForDuration(game.boyfriend, 'scared', 1.6);
-	gf__dsPlayAnimForDuration(game.gf, 'scared', 1.6);
+	__dsPlayAnimForDuration(game.boyfriend, 'scared', 1.6);
+	__dsPlayAnimForDuration(game.gf, 'scared', 1.6);
 
 	for (i in [game.dad, game.gf, game.boyfriend])
 		i.alpha = 1;
@@ -608,11 +641,11 @@ function strike_lightning() {
 
 		__dsWait(lightning_timer / 3, () -> {
 			game.gf.skipDance = false;
-			gf__dsDance(game.gf);
+			__dsDance(game.gf);
 
 			game.boyfriend.skipDance = false;
 			if (__dsAnimName(game.boyfriend) == 'scared')
-				boyfriend__dsDance(game.boyfriend);
+				__dsDance(game.boyfriend);
 		});
 	});
 

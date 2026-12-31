@@ -249,6 +249,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +269,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -387,7 +416,7 @@ var dodge_notes:Array<String> = ['sing_dodgeLEFT', 'sing_dodgeDOWN', 'sing_dodge
 
 function goodNoteHit(note) {
 	if (note.noteType == 'Accelerant Gun') {
-		boyfriend__dsPlayAnim(game.boyfriend, dodge_notes[note.noteData], true);
+		__dsPlayAnim(game.boyfriend, dodge_notes[note.noteData], true);
 		game.boyfriend.holdTimer = 0;
 	}
 }
@@ -396,10 +425,10 @@ function opponentNoteHit(note) {
 	if (note.noteType == 'Accelerant Gun') {
 		shoot();
 		var poop = (StringTools.replace(dodge_notes[note.noteData], 'dodge', 'shoot'));
-		dad__dsPlayAnim(game.dad, poop, true);
+		__dsPlayAnim(game.dad, poop, true);
 		game.dad.holdTimer = 0;
 		if (!true) {
-			boyfriend__dsPlayAnim(game.boyfriend, dodge_notes[note.noteData], true);
+			__dsPlayAnim(game.boyfriend, dodge_notes[note.noteData], true);
 			game.boyfriend.holdTimer = 0;
 		}
 	}

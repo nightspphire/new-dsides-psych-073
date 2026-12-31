@@ -249,6 +249,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +269,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +372,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bg = null;
+var bright_lighting = null;
+var dark_lighting = null;
+var orange_lighting = null;
 
 
 
@@ -358,7 +391,7 @@ var dark = (PlayState.SONG.song.toLowerCase() == 'dad battle') || (PlayState.SON
 
 function makeStageSprite(x, y, name) {
 	var sprite = new FlxSprite(x, y);
-	sprite__dsSetFrames(sprite, Paths.getSparrowAtlas(bg_string));
+	__dsSetFrames(sprite, Paths.getSparrowAtlas(bg_string));
 	sprite.animation.addByPrefix(name, name, 24, false);
 	sprite.animation.play(name);
 
@@ -666,14 +699,14 @@ function onEvent(eventName, value1, value2) {
 					game.isCameraOnForcedPos = true;
 					FlxTween.tween(game.camFollow, {x: (__dsCharCamPos(game.gf).x), y: 450}, 0.3, {ease: FlxEase.quartOut});
 					FlxTween.tween(game, {defaultCamZoom: game.defaultCamZoom + 0.08}, 0.35, {ease: FlxEase.elasticOut});
-					boyfriend__dsPlayAnim(game.boyfriend, 'laugh');
-					gf__dsPlayAnim(game.gf, 'ending', true);
-					dad__dsPlayAnim(game.dad, 'ending', true);
+					__dsPlayAnim(game.boyfriend, 'laugh');
+					__dsPlayAnim(game.gf, 'ending', true);
+					__dsPlayAnim(game.dad, 'ending', true);
 
 					for (item in [game.dad, game.boyfriend, game.gf]) {
 						item.specialAnim = true;
 						__dsWatchAnim(item, true, () -> {
-							item__dsPlayAnim(item, __dsAnimName(item) + '-loop', true);
+							__dsPlayAnim(item, __dsAnimName(item) + '-loop', true);
 							item.specialAnim = true;
 						});
 					}

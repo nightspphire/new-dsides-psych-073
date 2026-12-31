@@ -10,7 +10,6 @@ import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
 import openfl.display.BlendMode;
-import flixel.addons.effects.FlxBackdrop;
 using StringTools;
 
 // ===== D-Sides Psych 0.7.3 compatibility layer (generated) =====
@@ -251,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -262,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -345,6 +373,51 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var bgCam2 = null;
+var bgCam3 = null;
+var bgCam4 = null;
+var monitor = null;
+var staticCam = null;
+var overlayCam = null;
+var overlayCam2 = null;
+var bg = null;
+var cactus = null;
+var house1 = null;
+var house2 = null;
+var house3 = null;
+var house4 = null;
+var house5 = null;
+var door = null;
+var gradientBg = null;
+var blackOverlay = null;
+var fadeEnd = null;
+var introText = null;
+var logo = null;
+var scare = null;
+var computer2 = null;
+var blackfade = null;
+var colorbg3 = null;
+var colorbg1 = null;
+var invert = null;
+var colorbg2 = null;
+var bgblack1 = null;
+var vid = null;
+var ending = null;
+var heads = null;
+var didy2 = null;
+var didy3 = null;
+var sonisending = null;
+var dance2 = null;
+var dance = null;
+var poop = null;
+var spawnTime = null;
+var eye = null;
+var staticOverlay = null;
+var messages = null;
+var cameraSpeed = null;
+var beatsPerZoom = null;
+var i = null;
+var defaultHudZoom = null;
 
 
 
@@ -478,7 +551,7 @@ function onCreate()
 		
 	bg = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/floor'));
 	bg.setScale(1.8, 1.8);
-	bg.screenCenter(FlxAxes.X);
+	__dsCenterX(bg);
 	bg.x += 80;
 	bg.y -= 600;
 	bg.antialiasing = false;
@@ -511,7 +584,7 @@ function onCreate()
 	door = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/door'));
 	door.zIndex = -1;
 	door.setScale(1.8, 1.8);
-	door.screenCenter(FlxAxes.X);
+	__dsCenterX(door);
 	door.x += 80;
 	door.y -= 600;
 	door.antialiasing = false;
@@ -519,7 +592,7 @@ function onCreate()
 
 	for(i in housepoop){
 		i.setScale(1.8, 1.8);
-		i.screenCenter(FlxAxes.X);
+		__dsCenterX(i);
 		i.x += 80;
 		i.y -= 600;
 		i.antialiasing = false;
@@ -605,7 +678,7 @@ function onCreate()
 	
 	computer = new FlxSprite().loadGraphic(Paths.image('backgrounds/roots/no-take-backs/intro/screen'));
 	computer.origin.set(computer.width / 2, computer.height / 2);
-	computer.screenCenter(FlxAxes.X);
+	__dsCenterX(computer);
 	computer.x -= 20;
 	computer.cameras = [monitor];
 	                     
@@ -674,7 +747,7 @@ function onCreate()
 	                        
 	add(ending);
 
-	heads = new FlxBackdrop(Paths.image(""), FlxAxes.XY, 0, 0);
+	heads = __dsNewBackdrop(Paths.image(""), FlxAxes.XY, 0, 0);
 	                           
 	heads.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/head spin");
 	heads.scale.set(1.5, 1.5);
@@ -717,7 +790,7 @@ function onCreate()
 	sonisending.alpha = 0;
 	add(sonisending);
 
-	dance2 = new FlxBackdrop(Paths.image(""), FlxAxes.X, 50, 0);
+	dance2 = __dsNewBackdrop(Paths.image(""), FlxAxes.X, 50, 0);
 	dance2.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/ntb dance");
 	dance2.scale.set(0.9, 0.9);
 	dance2.antialiasing = false;
@@ -730,7 +803,7 @@ function onCreate()
 	dance2.visible = false;
 	add(dance2);
 
-	dance = new FlxBackdrop(Paths.image(""), FlxAxes.X, 150, 0);
+	dance = __dsNewBackdrop(Paths.image(""), FlxAxes.X, 150, 0);
 	dance.frames = Paths.getSparrowAtlas("backgrounds/roots/no-take-backs/ntb dance");
 	dance.scale.set(1.1, 1.1);
 	dance.antialiasing = false;
@@ -774,7 +847,7 @@ function onCreate()
 	
 	for (i in 0...20)
 	{
-		eye = new FlxSprite(0, 250)__dsLoadAtlas(new FlxSprite(0, 250), 'backgrounds/roots/no-take-backs/eyes');
+		eye = __dsLoadAtlas(new FlxSprite(0, 250), 'backgrounds/roots/no-take-backs/eyes');
 		eye.animation.addByPrefix('open', 'Intro', 20, false);
 		eye.animation.addByPrefix('1', 'Loop1', 10 + FlxG.random.int(0, 15), true);
 		eye.animation.addByPrefix('2', 'Loop2', 10 + FlxG.random.int(0, 15), true);
@@ -793,9 +866,9 @@ function onCreate()
 		add(eye);
 	}
 	
-	staticOverlay = new FlxSprite(0, 0)__dsLoadAtlas(new FlxSprite(0, 0), 'backgrounds/roots/no-take-backs/staticNTB');
+	staticOverlay = __dsLoadAtlas(new FlxSprite(0, 0), 'backgrounds/roots/no-take-backs/staticNTB');
 	staticOverlay.animation.addByPrefix('idle', 'static', 30, true);
-	staticOverlay__dsPlayAnim(staticOverlay, 'idle');
+	__dsPlayAnim(staticOverlay, 'idle');
 	staticOverlay.zIndex = 5;
 	staticOverlay.cameras = [staticCam];
 	staticOverlay.blend = BlendMode.OVERLAY;
@@ -877,7 +950,7 @@ function onSpawnSustainSplash(splash)
 
 function onCreatePost()
 {
-	messages = new FlxSprite(0, 250)__dsLoadAtlas(new FlxSprite(0, 250), "backgrounds/roots/no-take-backs/messages");
+	messages = __dsLoadAtlas(new FlxSprite(0, 250), "backgrounds/roots/no-take-backs/messages");
 	messages.animation.addByPrefix('intro', 'Intro', 24, false);
 	messages.animation.addByPrefix('idle', 'Message1', 24, true);
 	messages.animation.addByPrefix('delete', 'Delete', 24, false);
@@ -1086,9 +1159,9 @@ function onEvent(eventName, value1, value2)
 							{
 								__dsWait(i.ID, () -> {
 									i.visible = true;
-									i__dsPlayAnim(i, "open");
+									__dsPlayAnim(i, "open");
 									i.animation.onFinish.add((anim) -> {
-										i__dsPlayAnim(i, FlxG.random.int(1, 3));
+										__dsPlayAnim(i, FlxG.random.int(1, 3));
 									});
 								});
 							}
@@ -1193,19 +1266,19 @@ function onEvent(eventName, value1, value2)
 						case 'popup':
 							                      
 							messages.visible = true;
-							messages__dsPlayAnim(messages, "intro");
+							__dsPlayAnim(messages, "intro");
 							messages.animation.onFinish.add((anim) ->{
-								messages__dsPlayAnim(messages, "idle"+popupcounter);
+								__dsPlayAnim(messages, "idle"+popupcounter);
 								messages.visible = true;
 								                                                     
 							});
 
 						case 'popup end':
 							popupcounter += 1;
-							messages__dsPlayAnim(messages, "delete");
+							__dsPlayAnim(messages, "delete");
 							messages.animation.onFinish.add((anim) ->{
 								messages.visible = false;
-								messages__dsPlayAnim(messages, "idle");
+								__dsPlayAnim(messages, "idle");
 							});
 													
 						case 'scarytrue':

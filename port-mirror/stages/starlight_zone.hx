@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,32 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var songStartCallback = null;
+var blackOverlay = null;
+var mountain = null;
+var fog = null;
+var road = null;
+var shit1 = null;
+var shit2 = null;
+var thing = null;
+var lights = null;
+var lightoverlay = null;
+var fg = null;
+var bg1 = null;
+var sky = null;
+var shadow = null;
+var floorshadow = null;
+var lightIntro = null;
+var moon = null;
+var overlay = null;
+var staticEvil = null;
+var uiJumpscare = null;
+var xenoAhh = null;
+var poster = null;
+var chicken = null;
+var penguin = null;
+var bird = null;
+var introDone = null;
 
 
 
@@ -498,7 +553,7 @@ function onCreate()
 	
 	if(__dsGetOption("Jumpscares"))
 	{
-		uiJumpscare = new FlxSprite(0, 0)__dsLoadAtlas(new FlxSprite(0, 0), 'characters/exe/xenophanes');
+		uiJumpscare = __dsLoadAtlas(new FlxSprite(0, 0), 'characters/exe/xenophanes');
 		uiJumpscare.animation.addByPrefix('ahh', 'JumpscareUI', 24, false);
 		uiJumpscare.scale.set(0.8, 0.8);
 		                           
@@ -614,7 +669,7 @@ function onCreatePost()
 	opp = __dsField(1);
 	game.iconP2.changeIcon("xenoback");
 	
-	dad__dsPlayAnim(game.dad, "idle-alt", false);
+	__dsPlayAnim(game.dad, "idle-alt", false);
 	game.dad.specialAnim = true;
 	
 	game.boyfriend.color = 0xff695C59;
@@ -685,7 +740,7 @@ function onEvent(eventName, value1, value2)
 							FlxTween.tween(game.camFollow, {x: game.dad.x + 150, y: game.dad.y + 185}, 4.5, {startDelay: 1.5, ease: FlxEase.quadOut});
 							FlxTween.tween(game, {defaultCamZoom: game.defaultCamZoom + 0.12}, 4.5, {startDelay: 1.5, ease: FlxEase.quadIn});
 						case 'xeno_turn':
-							dad__dsPlayAnim(game.dad, "turn", true);
+							__dsPlayAnim(game.dad, "turn", true);
 							game.dad.specialAnim = true;
 
 							if(!__dsGetOption("Jumpscares"))
@@ -697,9 +752,9 @@ function onEvent(eventName, value1, value2)
 						case 'xeno_jumpscare':
 							if(__dsGetOption("Jumpscares"))
 							{
-								dad__dsPlayAnim(game.dad, "jumpscare", true);
+								__dsPlayAnim(game.dad, "jumpscare", true);
 								game.dad.specialAnim = true;
-								uiJumpscare__dsPlayAnim(uiJumpscare, 'ahh');
+								__dsPlayAnim(uiJumpscare, 'ahh');
 								uiJumpscare.visible = true;
 							}
 							
@@ -730,7 +785,7 @@ function onEvent(eventName, value1, value2)
 							FlxTween.tween(game, {health: 1}, 1.5, {ease: FlxEase.expoOut});
 							game.iconP2.changeIcon("dxeno");
 
-							boyfriend__dsPlayAnim(game.boyfriend, "scared", true);
+							__dsPlayAnim(game.boyfriend, "scared", true);
 							game.boyfriend.specialAnim = true;
 
 							if(!__dsGetOption("Jumpscares"))
@@ -772,11 +827,11 @@ function onEvent(eventName, value1, value2)
 							tweenColorThing('customblue', 0.1, 0.5);
 							game.defaultCamZoom -= 0.225;
 						case "cutscene_didy":
-							dad__dsPlayAnim(game.dad, "dialogue", true);
+							__dsPlayAnim(game.dad, "dialogue", true);
 							game.dad.specialAnim = true;
 
 							__dsWait(2.3, ()->{
-								boyfriend__dsPlayAnim(game.boyfriend, "dialogue", true);
+								__dsPlayAnim(game.boyfriend, "dialogue", true);
 								game.boyfriend.specialAnim = true;	
 							});
 						case "ui_jumpscare":

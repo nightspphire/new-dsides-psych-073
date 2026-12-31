@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -366,7 +395,7 @@ function onCreatePost() {
 
 	FlxG.worldBounds.set(floor.x, floor.y, floor.width * 3, floor.height * 3);
 
-	snowgrave = new FlxSprite(game.boyfriend.x - 80, game.boyfriend.y - 70)__dsSetFrames(new FlxSprite(game.boyfriend.x - 80, game.boyfriend.y - 70), Paths.getSparrowAtlas('characters/BF/wolf/BF_Ice'));
+	snowgrave = __dsSetFrames(new FlxSprite(game.boyfriend.x - 80, game.boyfriend.y - 70), Paths.getSparrowAtlas('characters/BF/wolf/BF_Ice'));
 	snowgrave.animation.addByPrefix('idle', 'Ice', 0, false);
 	snowgrave.animation.play('idle');
 	snowgrave.zIndex = game.boyfriend.zIndex + 1;
@@ -386,7 +415,7 @@ function onCreatePost() {
 	black.alpha = 0;
 	add(black);
 
-	leftReceptor = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('UI/game/notes/ice/NOTE_assets'));
+	leftReceptor = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('UI/game/notes/ice/NOTE_assets'));
 	leftReceptor.animation.addByPrefix('idle', 'purple', 24, true);
 	leftReceptor.animation.play('idle');
 	leftReceptor.camera = game.camHUD;
@@ -396,7 +425,7 @@ function onCreatePost() {
 	add(leftReceptor);
 	iceReceptors.push(leftReceptor);
 
-	rightReceptor = new FlxSprite()__dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('UI/game/notes/ice/NOTE_assets'));
+	rightReceptor = __dsSetFrames(new FlxSprite(), Paths.getSparrowAtlas('UI/game/notes/ice/NOTE_assets'));
 	rightReceptor.animation.addByPrefix('idle', 'red', 24, true);
 	rightReceptor.animation.play('idle');
 	rightReceptor.camera = game.camHUD;
@@ -433,7 +462,7 @@ function goodNoteHit(note) {
 		frozenCounter = 0;
 
 		game.boyfriend.skipDance = true;
-		boyfriend__dsPlayAnim(game.boyfriend, 'frozen');
+		__dsPlayAnim(game.boyfriend, 'frozen');
 		snowgrave.visible = true;
 
 		__dsField(0).inControl = false;
@@ -476,7 +505,7 @@ function breakout() {
 
 	snowgrave.visible = false;
 	game.boyfriend.skipDance = false;
-	boyfriend__dsDance(game.boyfriend);
+	__dsDance(game.boyfriend);
 
 	__dsField(0).inControl = true;
 	black.alpha = 0;
@@ -539,8 +568,7 @@ function makeIceChunk() {
 	var dir = FlxG.random.bool(50) ? 1 : -1;
 
 	chunkY = (FlxG.random.int(snowgrave.y, snowgrave.y + snowgrave.height));
-	var icechunk = new FlxSprite(dir == 1 ? snowgrave.x + snowgrave.width + 400 : snowgrave.x,
-		chunkY)__dsSetFrames(new FlxSprite(dir == 1 ? snowgrave.x + snowgrave.width + 400 : snowgrave.x,
+	var icechunk = __dsSetFrames(new FlxSprite(dir == 1 ? snowgrave.x + snowgrave.width + 400 : snowgrave.x,
 		chunkY), Paths.getSparrowAtlas('characters/BF/wolf/BF_Ice'));
 	icechunk.animation.addByPrefix('idle', 'ChunkIce', 0, false);
 	icechunk.animation.play('idle');

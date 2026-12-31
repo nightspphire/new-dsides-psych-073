@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,9 +371,10 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var money = null;
 function makeSpr(x,y,anim,factor)
 {
-	var spr = new FlxSprite(x,y)__dsSetFrames(new FlxSprite(x,y), Paths.getSparrowAtlas('backgrounds/ourple/perf'));
+	var spr = __dsSetFrames(new FlxSprite(x,y), Paths.getSparrowAtlas('backgrounds/ourple/perf'));
 	spr.animation.addByPrefix('idle', anim, 24, false);
 	spr.animation.play('idle');
 	spr.scrollFactor.set(factor[0], factor[1]);
@@ -375,7 +405,7 @@ function onCreate() {try {
 	bg.antialiasing = false;
 	add(bg);
 
-	money = new FlxSprite(375, 400)__dsSetFrames(new FlxSprite(375, 400), Paths.getSparrowAtlas('backgrounds/ourple/perf'));
+	money = __dsSetFrames(new FlxSprite(375, 400), Paths.getSparrowAtlas('backgrounds/ourple/perf'));
 	money.updateHitbox();
 	money.animation.addByPrefix('fall', 'Bag Drop', 12, false);
 	money.animation.play('fall');
@@ -408,11 +438,11 @@ function onEvent(eventName, value1, value2)
 {
 	if(eventName == 'Song Events' && value1 == 'money')
 	{
-		boyfriend__dsPlayAnim(game.boyfriend, 'shock');
+		__dsPlayAnim(game.boyfriend, 'shock');
 		game.boyfriend.specialAnim = true;
 
 		__dsWatchAnim(game.boyfriend, true, ()->{
-			boyfriend__dsPlayAnim(game.boyfriend, 'shake');
+			__dsPlayAnim(game.boyfriend, 'shake');
 			game.boyfriend.specialAnim = true;
 			game.boyfriend.skipDance = true;
 

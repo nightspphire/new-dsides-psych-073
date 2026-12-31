@@ -250,6 +250,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -261,6 +270,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -344,6 +373,48 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var sky_backdrop = null;
+var camHenry = null;
+var charles_crash = null;
+var backdrop = null;
+var sky = null;
+var back_leaves = null;
+var leaves = null;
+var palm_trees_upper = null;
+var gf_bg = null;
+var songEndCallback = null;
+var camFollowHenry = null;
+var plan = null;
+var mic_get = null;
+var shot3_sky = null;
+var shot3_trees = null;
+var shot3_hideout = null;
+var shot3_lighting = null;
+var introText = null;
+var shot2_sky = null;
+var shot2_grasssway = null;
+var shot2_plants = null;
+var shot2_coconut = null;
+var shot2_lighting = null;
+var shot1_sea = null;
+var shot1_building = null;
+var shot1_turbines = null;
+var turbine_rim = null;
+var shot1_lighting = null;
+var leaf_transition = null;
+var black_overlay = null;
+var white_fail = null;
+var fail = null;
+var fails = null;
+var fails_count = null;
+var retry_arrow = null;
+var retry_text = null;
+var menu_button = null;
+var menu_text = null;
+var text = null;
+var hud_mouse = null;
+var isDead = null;
+var paused = null;
 
 
 
@@ -512,7 +583,7 @@ function onCreatePost(){
 		camHenry.follow(camFollowHenry, FlxCameraFollowStyle.LOCKON, 1);
 
 		plan = new FlxSprite();
-		plan__dsLoadAtlas(plan, bg_string + '/plan');
+		__dsLoadAtlas(plan, bg_string + '/plan');
 		plan.setPosition(0, 180);
 		plan.animation.addByPrefix("plan", 'planfullanimation', 24, false);
 		plan.alpha = 0.0001;
@@ -543,7 +614,7 @@ function onCreatePost(){
 		introText.setFormat(Paths.font("aller.ttf"), 50, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xff000000);
 		introText.borderSize = 3;
 		introText.delay = 0.08;
-		introText.screenCenter(FlxAxes.X);
+		__dsCenterX(introText);
 		introText.sounds = [FlxG.sound.load(Paths.sound('stickmin_blip'))];
 
 		for(i in [shot3_sky, shot3_trees, shot3_hideout, shot3_lighting, introText]){
@@ -862,7 +933,7 @@ function onEvent(eventName, value1, value2){
 							black_overlay.camera = game.camHUD;
 							FlxTween.tween(black_overlay, {alpha: 0.6}, 0.5);
 							plan.alpha = 1;
-							plan__dsPlayAnim(plan, 'plan');
+							__dsPlayAnim(plan, 'plan');
 						case "off":
 							FlxTween.tween(black_overlay, {alpha: 0}, 0.5);
 							FlxTween.tween(plan, {alpha: 0}, 0.2, {startDelay: 0.3});
@@ -925,7 +996,7 @@ function onGameOver() {
 		sky.alpha = 0;
 		game.boyfriend.stunned = true;
 		game.dad.stunned = true;
-		boyfriend__dsPlayAnim(game.boyfriend, 'gameover');
+		__dsPlayAnim(game.boyfriend, 'gameover');
 		PlayState.deathCounter++;
 
 ;
@@ -948,7 +1019,7 @@ function onGameOver() {
 		});
 
 		__dsWait(3, () -> {
-			dad__dsPlayAnim(game.dad, 'gameover');
+			__dsPlayAnim(game.dad, 'gameover');
 			game.camFollow.setPosition(890, 450);
 			FlxG.camera.snapToTarget();
 			game.camGame.zoom = game.defaultCamZoom = 0.5;

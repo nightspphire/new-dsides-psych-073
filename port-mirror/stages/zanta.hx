@@ -248,6 +248,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -259,6 +268,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -342,6 +371,9 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var gunshot = null;
+var rocks = null;
+var black = null;
 
 
 
@@ -362,9 +394,9 @@ var screens = [];
 function makeScreen(anim:String)
 {
 	var screen = new FlxSprite();
-	screen__dsLoadAtlas(screen, 'backgrounds/zanta/screens');
+	__dsLoadAtlas(screen, 'backgrounds/zanta/screens');
 	screen.animation.addByPrefix('idle', anim, 30, true);
-	screen__dsPlayAnim(screen, 'idle', true);
+	__dsPlayAnim(screen, 'idle', true);
 	screen.setScale(1.125,1.125);
 	screens.push(screen);
 
@@ -375,9 +407,9 @@ function onCreate() {try {
 	game.camGame.bgColor = 0xFF5F5F5F;
 
 	var bg = new FlxSprite(-620, 60);
-	bg__dsLoadAtlas(bg, 'backgrounds/zanta/bg');
+	__dsLoadAtlas(bg, 'backgrounds/zanta/bg');
 	bg.animation.addByPrefix('idle', 'zantabg', 30, true);
-	bg__dsPlayAnim(bg, 'idle');
+	__dsPlayAnim(bg, 'idle');
 	add(bg);
 
 	if(!ClientPrefs.data.lowQuality)
@@ -398,7 +430,7 @@ function onCreate() {try {
 		final cinema = screens[4];
 		cinema.animation.addByPrefix("idle", "cinema-loop", 30, true);
 		cinema.animation.addByPrefix('event', 'cinema-event', 30, true);
-		cinema__dsPlayAnim(cinema, 'idle');
+		__dsPlayAnim(cinema, 'idle');
 
 	}
 
@@ -406,10 +438,10 @@ function onCreate() {try {
 	add(santa);
 
 	cage = new FlxSprite(690, 170);
-	cage__dsLoadAtlas(cage, 'backgrounds/zanta/cageFront');
+	__dsLoadAtlas(cage, 'backgrounds/zanta/cageFront');
 	cage.animation.addByPrefix('idle', 'cageFront-Static', 30, true);
 	cage.animation.addByPrefix('fall', 'cageFront-Fall', 30, false);
-	cage__dsPlayAnim(cage, 'idle');
+	__dsPlayAnim(cage, 'idle');
 	add(cage);
 
 	tom = new Character(-40, 310, "tom", true);
@@ -437,9 +469,9 @@ function onCreate() {try {
 	add(black);
 
 	intro = new FlxSprite();
-	intro__dsLoadAtlas(intro, 'backgrounds/zanta/intro_holdIt');
+	__dsLoadAtlas(intro, 'backgrounds/zanta/intro_holdIt');
 	intro.animation.addByPrefix('anim', 'anim', 30, false);
-	intro__dsPlayAnim(intro, 'anim', true);
+	__dsPlayAnim(intro, 'anim', true);
 	intro.camera = game.camOther;
 	intro.setScale(1.5, 1.5);
 	intro.screenCenter();
@@ -457,11 +489,11 @@ function onCreatePost() {
 				case 'intro-glance':
 					switch (frame) {
 						case 1:
-							santa__dsPlayAnim(santa, 'intro', true);
+							__dsPlayAnim(santa, 'intro', true);
 							setIS(santa, '-intro', true);
 
 						case 15:
-							intro__dsPlayAnim(intro, 'anim', true);
+							__dsPlayAnim(intro, 'anim', true);
 						case 21:
 							intro.visible = true;
 							black.alpha = 1;
@@ -491,7 +523,7 @@ function onCreatePost() {
 					switch (frame) {
 						case 89:
 							                                               
-							cage__dsPlayAnim(cage, 'fall');
+							__dsPlayAnim(cage, 'fall');
 							FlxG.camera.shake(0.0075, 0.05);
 							FlxG.sound.play(Paths.sound("metalhit"), 0.6);
 							            
@@ -525,16 +557,16 @@ function onCreatePost() {
 				if(!ClientPrefs.data.lowQuality)
 				{
 					final cinema = screens[4];
-					cinema__dsPlayAnim(cinema, 'event', true);
+					__dsPlayAnim(cinema, 'event', true);
 					__dsWait(1, ()->{
-						cinema__dsPlayAnim(cinema, 'idle');
+						__dsPlayAnim(cinema, 'idle');
 					});
 				}
 
-				matt__dsPlayAnim(matt, 'gun-to-tom', true);
+				__dsPlayAnim(matt, 'gun-to-tom', true);
 				setIS(matt, '-tom', false);
 
-				boyfriend__dsPlayAnim(game.boyfriend, 'dunno-to-look', true);
+				__dsPlayAnim(game.boyfriend, 'dunno-to-look', true);
 				game.boyfriend.specialAnim = true;
 			case 'turn':
 				suffixes.set('edd', '-gun');
@@ -543,30 +575,30 @@ function onCreatePost() {
 				suffixes.set('edd', '');
 				setIS(game.boyfriend, '', false);
 
-				boyfriend__dsPlayAnim(game.boyfriend, 'wince-to-idiot', true);
+				__dsPlayAnim(game.boyfriend, 'wince-to-idiot', true);
 				game.boyfriend.specialAnim = true;
 			case 'wince-to-idiot':
-				boyfriend__dsPlayAnim(game.boyfriend, 'idiot', true);
+				__dsPlayAnim(game.boyfriend, 'idiot', true);
 				game.boyfriend.specialAnim = true;
 
-				matt__dsPlayAnim(matt, 'react3', true);
+				__dsPlayAnim(matt, 'react3', true);
 				matt.specialAnim = true;
 			case 'idiot':
-				boyfriend__dsPlayAnim(game.boyfriend, 'idiot-loop', true);
+				__dsPlayAnim(game.boyfriend, 'idiot-loop', true);
 				game.boyfriend.specialAnim = true;
 		}
 	});
 
 	tom.idleSuffix = '-eyes';
 	tom.recalculateDanceIdle();
-	tom__dsDance(tom);
+	__dsDance(tom);
 
 	__dsWatchAnim(tom, false, (anim) -> {
 		switch (anim) {
 			case 'which':
 				setIS(tom, '', true);
 			case 'shoot1':
-				tom__dsPlayAnim(tom, 'shoot2', true);
+				__dsPlayAnim(tom, 'shoot2', true);
 				tom.specialAnim = true;
 		}
 	});
@@ -591,23 +623,23 @@ function onCreatePost() {
 	__dsWatchAnim(matt, false, (anim) -> {
 		switch (anim) {
 			case 'gun':
-				matt__dsPlayAnim(matt, 'gun-loop', true);
+				__dsPlayAnim(matt, 'gun-loop', true);
 			case 'react1':
 				__dsWait(0.2, () -> {
-					matt__dsPlayAnim(matt, 'react2', true);
+					__dsPlayAnim(matt, 'react2', true);
 				});
 			case 'react2':
-				matt__dsPlayAnim(matt, 'react2-loop', true);
+				__dsPlayAnim(matt, 'react2-loop', true);
 				matt.specialAnim = true;
 			case 'react3':
-				matt__dsPlayAnim(matt, 'react3-loop', true);
+				__dsPlayAnim(matt, 'react3-loop', true);
 				matt.specialAnim = true;
 			case 'react4':
-				matt__dsPlayAnim(matt, 'react4-loop', true);
+				__dsPlayAnim(matt, 'react4-loop', true);
 				matt.specialAnim = true;
 
 				__dsWait(1, () -> {
-					matt__dsPlayAnim(matt, 'react5', true);
+					__dsPlayAnim(matt, 'react5', true);
 					matt.specialAnim = true;
 
 					setIS(matt, '', false);
@@ -699,7 +731,7 @@ function setIS(char, suffix, forceDance) {
 	char.idleSuffix = suffix;
 	char.recalculateDanceIdle();
 	if (forceDance)
-		char__dsDance(char);
+		__dsDance(char);
 }
 
 function onSongStart() {
@@ -726,7 +758,7 @@ function onEvent(name, v1, v2) {
 					game.camFollow.y = __dsCharCamPos(game.dad).y;
 					FlxTween.tween(game.camFollow, {x: __dsCharCamPos(game.dad).x + 125}, 2.6, {ease: FlxEase.linear});
 
-					santa__dsPlayAnim(santa, 'HatSwap', true);
+					__dsPlayAnim(santa, 'HatSwap', true);
 					setIS(santa, '-swap', false);
 			}
 		case "Song Events":
@@ -757,27 +789,27 @@ function onEvent(name, v1, v2) {
 						ease: FlxEase.sineOut
 					});
 				case 'which':
-					tom__dsPlayAnim(tom, 'which', true);
+					__dsPlayAnim(tom, 'which', true);
 					tom.specialAnim = true;
 
-					boyfriend__dsPlayAnim(game.boyfriend, 'turn', true);
+					__dsPlayAnim(game.boyfriend, 'turn', true);
 					game.boyfriend.specialAnim = true;
 
-					matt__dsPlayAnim(matt, 'turn-tom', true);
+					__dsPlayAnim(matt, 'turn-tom', true);
 					matt.specialAnim = true;
 					setIS(matt, '-tom', false);
 				case 'where':
-					matt__dsPlayAnim(matt, 'gun', true);
+					__dsPlayAnim(matt, 'gun', true);
 					matt.specialAnim = true;
 				case 'dunno':
-					boyfriend__dsPlayAnim(game.boyfriend, 'dunno', true);
+					__dsPlayAnim(game.boyfriend, 'dunno', true);
 					game.boyfriend.specialAnim = true;
 
 				case 'shoot':
-					boyfriend__dsPlayAnim(game.boyfriend, 'wince', true);
+					__dsPlayAnim(game.boyfriend, 'wince', true);
 					game.boyfriend.specialAnim = true;
 
-					tom__dsPlayAnim(tom, 'shoot1', true);
+					__dsPlayAnim(tom, 'shoot1', true);
 					tom.specialAnim = true;
 					tom.skipDance = true;
 
@@ -787,10 +819,10 @@ function onEvent(name, v1, v2) {
 					gunshot.y -= 85;
 					FlxTween.tween(gunshot, {x: gunshot.x + 890}, 0.15, {onComplete: ()->{gunshot.visible = false;}});
 
-					matt__dsPlayAnim(matt, 'react1', true);
+					__dsPlayAnim(matt, 'react1', true);
 					matt.specialAnim = true;
 
-					santa__dsPlayAnim(santa, 'shot', true);
+					__dsPlayAnim(santa, 'shot', true);
 					santa.specialAnim = true;
 					setIS(santa, '-shot', false);
 				case 'gun':
@@ -799,12 +831,12 @@ function onEvent(name, v1, v2) {
 					FlxTween.tween(gunshot, {x: gunshot.x - 890}, 0.15, {onComplete: ()->{gunshot.visible = false;}});
 
 				case 'shot':
-					tom__dsPlayAnim(tom, 'getShot', true);
+					__dsPlayAnim(tom, 'getShot', true);
 					tom.specialAnim = true;
 					tom.skipDance = false;
 
 					__dsWait(1, () -> {
-						matt__dsPlayAnim(matt, 'react4', true);
+						__dsPlayAnim(matt, 'react4', true);
 						matt.specialAnim = true;
 					});
 

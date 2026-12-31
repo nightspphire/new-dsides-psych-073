@@ -249,6 +249,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -260,6 +269,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -343,6 +372,17 @@ function __dsPluginCall(plugin, func, ?args) {
 }
 // ===== end compatibility layer =====
 
+var family = null;
+var mario = null;
+var black = null;
+var flash = null;
+var peppino = null;
+var dust = null;
+var truckLights = null;
+var banner = null;
+var upnext = null;
+var countdownDelay = null;
+var skipTxt = null;
 
 
 
@@ -357,7 +397,7 @@ function onCreate() {try {
 	family = new Character(2380, 580, 'spaghetti-people');
 	family.scale.set(1.3, 1.3);
 	family.updateHitbox();
-	family__dsDance(family);
+	__dsDance(family);
 	add(family);
 
 	var table = new FlxSprite(1820, 670).loadGraphic(Paths.image(str + 'table'));
@@ -400,7 +440,7 @@ function onCreate() {try {
 
 	peppino = new Character(-975, 730, 'spaghetti-people');
 	peppino.setScale(1.25, 1.25);
-	peppino__dsPlayAnim(peppino, 'walk-right', true);
+	__dsPlayAnim(peppino, 'walk-right', true);
 	peppino.zIndex = 3;
 	add(peppino);
 
@@ -459,10 +499,10 @@ function onCreatePost() {
 	__dsModFuncOnce(1330, () -> {
 		FlxTween.tween(peppino, {x: -300}, 2.5, {
 			onComplete: () -> {
-				peppino__dsPlayAnim(peppino, 'shock', true);
+				__dsPlayAnim(peppino, 'shock', true);
 
 				__dsWatchAnim(peppino, true, () -> {
-					peppino__dsPlayAnim(peppino, 'walk-left');
+					__dsPlayAnim(peppino, 'walk-left');
 					FlxTween.tween(peppino, {x: -1000}, 2.5);
 				});
 			}
@@ -512,7 +552,7 @@ function onStartCountdown() {
 		skipTxt.y = FlxG.height;
 		FlxTween.tween(skipTxt, {alpha: 1, y: FlxG.height - skipTxt.height - 10}, 2, {ease: FlxEase.quadOut});
 
-		scene = new FlxSprite()__dsLoadAtlas(new FlxSprite(), 'cutscenes/spaghetti');
+		scene = __dsLoadAtlas(new FlxSprite(), 'cutscenes/spaghetti');
 		scene.animation.addByPrefix('play', 'cutscene', 24, false);
 		scene.camera = game.camOther;
 		scene.setScale(.65, .65);
@@ -538,7 +578,7 @@ function onStartCountdown() {
 		Paths.sound('spaghetti/cutscene');
 
 		__dsWait(0.05, () -> {
-			scene__dsPlayAnim(scene, 'play');
+			__dsPlayAnim(scene, 'play');
 			__dsWait(0.05, () -> {
 				sounds.push(FlxG.sound.play(Paths.sound('spaghetti/cutscene')));
 			});
@@ -595,7 +635,7 @@ function intro() {
 	});
 
 	for (i in [game.gf, game.boyfriend]) {
-		i__dsPlayAnim(i, 'spaghetti', true);
+		__dsPlayAnim(i, 'spaghetti', true);
 		i.specialAnim = true;
 
 		__dsWatchAnim(i, true, () -> {
