@@ -28,6 +28,7 @@ var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
 var __dsAnimTimer = null;
+var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
@@ -294,6 +295,48 @@ function __dsCenterX(s) {
 function __dsCenterY(s) {
 	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
 	return s;
+}
+
+function __dsNewVideoSprite(?x, ?y, ?loop) {
+	var s = new FlxSprite();
+	try {
+		if (x != null) s.x = x;
+		if (y != null) s.y = y;
+	} catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnFormat(s, cb) {
+	try { cb(s, s); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsVideoOnEnd(s, cb) {
+	__dsVideoEnds.push({ s: s, cb: cb, fired: false });
+	return s;
+}
+
+function __dsLoad(s, a, ?flags) {
+	return true;
+}
+
+function __dsVideoFireEnd(s) {
+	for (w in __dsVideoEnds) {
+		if (w.s == s && !w.fired) {
+			w.fired = true;
+			var cbLocal = w.cb;
+			new FlxTimer().start(0.4, function(t) {
+				try { cbLocal(s, s); } catch(e:Dynamic) {}
+			}, 1);
+		}
+	}
+}
+
+function __dsVideoPlay(s) {
+	if (s == null) return;
+	var done = false;
+	try { s.play(); done = true; } catch(e:Dynamic) {}
+	if (!done) __dsVideoFireEnd(s);
 }
 
 function __dsModEnsure() {
@@ -793,6 +836,7 @@ RULES: List[Tuple[str, str]] = [
     (r"\bPlayState\.instance\.playHUD\b", "game"),
     (r"\bPlayState\.camHUD\b", "game.camHUD"),
     (r"\bstage\.stageData\b", "__dsStageData()"),
+    (r"(?<![\w.$])stage\b(?!\s*:)", "game"),
     (r"\bplayHUD\.healthBar\b", "game.healthBar"),
     (r"\bplayHUD\.timeBar\b", "game.timeBar"),
     (r"\bplayHUD\.timeTxt\b", "game.timeTxt"),
@@ -847,12 +891,16 @@ RULES: List[Tuple[str, str]] = [
     (r"(iconP1|iconP2)\.characterName\b", r"\1.getCharacter()"),
     # --- Bopper (becomes FlxSprite) ---
     (r"new Bopper\s*\(", "new FlxSprite("),
+    (r"new FunkinVideoSprite\s*\(", "__dsNewVideoSprite("),
+    (r"\bFunkinVideoSprite\.looping\b", "1"),
+    (r"\bFunkinVideoSprite\.muted\b", "2"),
     (r"new FlxBackdrop\s*\(", "__dsNewBackdrop("),
     (r"([A-Za-z_][\w\.]*)\.screenCenter\(FlxAxes\.X\)", r"__dsCenterX(\1)"),
     (r"([A-Za-z_][\w\.]*)\.screenCenter\(FlxAxes\.Y\)", r"__dsCenterY(\1)"),
     (r"\.addAnimByPrefix\(", ".animation.addByPrefix("),
     # --- misc quirk fixes ---
     (r"([A-Za-z_][\w\.]*)\.lane\b", r"__dsLane(\1)"),
+    (r"([A-Za-z_][\w\.]*)\.play\(\)", r"__dsVideoPlay(\1)"),
     (r"(?<![\w.])(startCountdown|triggerEventNote|endSong)\(", r"game.\1("),
     (r"\bFlxColor\s*=\s*(0x[0-9A-Fa-f]+)", r"\1"),
     (r"\bCameraUtil\.lastCamera\b", "FlxG.camera"),
@@ -936,7 +984,6 @@ FIELD_PREFIX_NAMES = [
     "vocals",
     "inst",
     "health",
-    "stage",
 ]
 
 
@@ -1083,6 +1130,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
     # rewrite method calls whose receiver can be an arbitrary expression
     src = re.sub(r"(?m)^([ \t]*)(?:(?:public|private|static|inline|override)\s+)+", r"\1", src)
     src = _convert_string_interpolation(src)
+    src = re.sub(r"\bClientPrefs\.load\(\)", "ClientPrefs.loadPrefs()", src)
     src = _rewrite_method_calls(src, "setFrames", "__dsSetFrames")
     src = _rewrite_method_calls(src, "loadAtlas", "__dsLoadAtlas")
     src = _rewrite_method_calls(src, "loadFromSheet", "__dsLoadFromSheet")
@@ -1091,6 +1139,12 @@ def convert(source: str, *, mode: str = "play") -> Script:
     src = _rewrite_method_calls(src, "playAnim", "__dsPlayAnim")
     src = _rewrite_method_calls(src, "dance", "__dsDance")
     src = _rewrite_method_calls(src, "addOffset", "__dsAddOffset")
+    src = _rewrite_method_calls(src, "onFormat", "__dsVideoOnFormat")
+    src = _rewrite_method_calls(src, "onEnd", "__dsVideoOnEnd")
+    src = _rewrite_method_calls(src, "delayAndStart", "__dsVideoPlay")
+    src = src.replace("FlxG.sound.load(", "__DS_SNDLOAD_(")
+    src = _rewrite_method_calls(src, "load", "__dsLoad")
+    src = src.replace("__DS_SNDLOAD_(", "FlxG.sound.load(")
     segs = _segments(src)
 
     # Collect imports / usings

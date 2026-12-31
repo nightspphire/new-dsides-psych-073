@@ -22,7 +22,7 @@ jobs:
       - name: Install runtime tools
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends wine64 xvfb openbox xdotool imagemagick unzip curl
+          sudo apt-get install -y --no-install-recommends wine64 xvfb openbox xdotool imagemagick unzip curl x11-utils
           wine64 --version || true
 
       - name: Download Psych Engine 0.7.3 and the mod release
@@ -32,7 +32,7 @@ jobs:
           mkdir -p psychrun validation tmp_mod
           curl -L --retry 3 -o psych.zip https://github.com/ShadowMario/FNF-PsychEngine/releases/download/0.7.3/PsychEngine-Windows64.zip
           unzip -q psych.zip -d psychrun
-          find psychrun -maxdepth 3 | head -60
+          find psychrun -maxdepth 3 | head -60 > validation/psych_zip.txt
           EXE=$(find psychrun -maxdepth 4 -iname 'PsychEngine.exe' | head -n 1)
           EXEDIR=$(dirname "$EXE")
           echo "EXE=$EXE EXEDIR=$EXEDIR"
@@ -56,29 +56,44 @@ jobs:
           cd "$EXEDIR"
           wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine.log" 2>&1 &
           WINE_PID=$!
+          LOG="$GITHUB_WORKSPACE/validation/input.log"
+          : > "$LOG"
           for i in $(seq 1 30); do
             if xdotool search --onlyvisible --name "Psych" >/dev/null 2>&1; then break; fi
             sleep 3
           done
-          sleep 15
-          import -window root "$GITHUB_WORKSPACE/validation/00_title.png" || true
-          WID=$(xdotool search --onlyvisible --name "Psych" | head -n 1)
-          echo "window: $WID"
-          xdotool windowactivate --sync "$WID" || true
-          sleep 1
-          xdotool key Return; sleep 4
-          import -window root "$GITHUB_WORKSPACE/validation/01_mainmenu.png" || true
-          xdotool key Return; sleep 5
-          import -window root "$GITHUB_WORKSPACE/validation/02_storymenu.png" || true
-          xdotool key Return; sleep 14
-          import -window root "$GITHUB_WORKSPACE/validation/03_gameplay_early.png" || true
           sleep 12
-          import -window root "$GITHUB_WORKSPACE/validation/04_gameplay.png" || true
-          xdotool key Escape; sleep 2
-          import -window root "$GITHUB_WORKSPACE/validation/05_pause.png" || true
+          xwininfo -root -tree > "$GITHUB_WORKSPACE/validation/xwininfo.txt" 2>&1 || true
+          snap() { import -window root "$GITHUB_WORKSPACE/validation/$1" || true; }
+          press() {
+            xdotool windowactivate "$WID" 2>/dev/null || true
+            xdotool windowfocus "$WID" 2>/dev/null || true
+            sleep 0.4
+            echo "before $1 active=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
+            xdotool keydown "$1"; sleep 0.25; xdotool keyup "$1"; sleep 0.5
+          }
+          WID=$(xdotool search --onlyvisible --name "Psych" | head -n 1)
+          echo "window: $WID" >> "$LOG"
+          snap 00_start.png
+          press Escape
+          sleep 3; snap 01_after_escape.png
+          press Return
+          sleep 3; snap 02_after_enter1.png
+          press Return
+          sleep 4; snap 03_after_enter2.png
+          press Return
+          sleep 4; snap 04_after_enter3.png
+          press Return
+          sleep 4; snap 05_storymenu.png
+          press Return
+          sleep 8; snap 06_gameplay_early.png
+          sleep 8; snap 07_gameplay.png
+          press Escape
+          sleep 2; snap 08_pause.png
+          echo "active at end=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
           kill $WINE_PID || true
           sleep 2
-          tail -n 120 "$GITHUB_WORKSPACE/validation/wine.log" > "$GITHUB_WORKSPACE/validation/wine_tail.txt" || true
+          tail -n 150 "$GITHUB_WORKSPACE/validation/wine.log" > "$GITHUB_WORKSPACE/validation/wine_tail.txt" || true
           ls -la "$GITHUB_WORKSPACE/validation"
 
       - name: Commit validation artifacts
