@@ -494,7 +494,10 @@ function __dsMakeCard(txt) {
 function __dsPluginCall(plugin, func, ?args) {
 	if (func == "loadJson") return null;
 	if (func == "get") return false;
-	if (func == "menuIntroCard") return __dsMakeCard("Game Over");
+	if (func == "menuIntroCard") {
+		try { if (args != null && args.length > 0) return __dsMakeCard(args[0]); } catch(e:Dynamic) {}
+		return __dsMakeCard("");
+	}
 	if (func == "makeCard") { try { return __dsMakeCard(args[0]); } catch(e:Dynamic) {} return null; }
 	if (func == "getP1Percent" || func == "getV1Percent") return 0;
 	return null;
