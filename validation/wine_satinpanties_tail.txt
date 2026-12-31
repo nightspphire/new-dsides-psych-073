@@ -1,1 +1,45 @@
-wine: '/tmp' is not owned by you, refusing to create a configuration directory there
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCwasapiPlayback_open: Device init failed: 0x80070490
+source/backend/Discord.hx:63: Discord Client initialized
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:109: error: EOF
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:109: error: EOF
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-tutorial.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week20.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week2monster.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week3.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week4.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-weekend1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-shitstop.png)
+source/states/LoadingState.hx:159: Setting asset folder to shared
+source/backend/Conductor.hx:124: new BPM map BUDDY []
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/backgrounds/week4/henchmen.png)
+mods/new-dsides/stages/plane.hx:1135: __ds onCreate error: Null Function Pointer
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/plane.hx
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_4.hx
+mods/new-dsides/stages/plane.hx:1437: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1232: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:1194: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1177: Tried to access a null variable y
+mods/new-dsides/scripts/UI.hx:108: DSREF ok=1
+mods/new-dsides/scripts/UI.hx:109: DSCLS color=true wiggle=false rgb=true shadow=false bg=true health=true
+mods/new-dsides/scripts/UI.hx:120: DSCHAR dad=mom animate=true atlas=true anim=idle alpha=1 visible=true x=220 y=340 w=0 h=0 frames=false
+mods/new-dsides/scripts/UI.hx:122: DSATLAS w=68.4 h=204 alpha=1 visible=true x=220 y=340
+mods/new-dsides/scripts/UI.hx:128: DSCHAR bf=bf-plane animate=false atlas=false anim=idle alpha=1 visible=true x=1440 y=810
+mods/new-dsides/scripts/UI.hx:134: DSCHAR gf=gf-plane animate=true atlas=true anim=danceLeft alpha=1 visible=true x=880 y=265

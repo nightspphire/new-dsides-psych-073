@@ -1,0 +1,3 @@
+mods/new-dsides/stages/plane.hx:1135: __ds onCreate error: Null Function Pointer
+mods/new-dsides/stages/plane.hx:1437: __ds onCreatePost error: mods/new-dsides/stages/plane.hx:1232: Tried to access a null variable y
+mods/new-dsides/stages/plane.hx:1194: __ds onSongStart error: mods/new-dsides/stages/plane.hx:1177: Tried to access a null variable y
