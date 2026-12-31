@@ -543,13 +543,16 @@ def build_songs(src: Path) -> dict:
         if player and opp:
             copy_file(player, out_audio / "Voices-Player.ogg")
             copy_file(opp, out_audio / "Voices-Opponent.ogg")
+            copy_file(player, out_audio / "Voices.ogg")
             has_voices = True
         elif combined:
             copy_file(combined, out_audio / "Voices-Player.ogg")
+            copy_file(combined, out_audio / "Voices.ogg")
             has_voices = True
         elif player or opp:
-            if player:
-                copy_file(player, out_audio / "Voices-Player.ogg")
+            first_v = player or opp
+            copy_file(first_v, out_audio / "Voices-Player.ogg")
+            copy_file(first_v, out_audio / "Voices.ogg")
             if opp:
                 copy_file(opp, out_audio / "Voices-Opponent.ogg")
             has_voices = True
@@ -864,12 +867,9 @@ def build_weeks(src: Path, song_info: dict) -> None:
         first_info = song_info[g["songs"][0]]
         week = {
             "songs": songs_entries,
-            "weekCharacters": [
-                first_info.get("player2") or "dad",
-                first_info.get("player1") or "bf",
-                first_info.get("gfVersion") or "gf",
-            ],
-            "weekBackground": first_info.get("stage") or "stage",
+            # stock Psych menu characters/background (custom NMV ones are not in vanilla assets)
+            "weekCharacters": ["dad", "bf", "gf"],
+            "weekBackground": "stage",
             "weekBefore": "",
             "storyName": pretty_label(g["label"]),
             "weekName": pretty_label(g["label"]),
