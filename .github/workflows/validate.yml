@@ -123,8 +123,12 @@ jobs:
             pkill -9 -f 'chrome' 2>/dev/null || true
             sleep 3
           }
+          run_song 14 darnell
+          run_song 9 bopeebo
           run_song 13 satinpanties
+          run_song 10 spookeez
           run_song 11 monster
+          run_song 12 pico
 
           for f in "$GITHUB_WORKSPACE"/validation/wine_*.log; do
             if [ -f "$f" ]; then

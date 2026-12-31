@@ -31,8 +31,7 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsMark = 0;
-function __dsMarkAt(n) { __dsMark = n; return n; }
+var followingCams = [];
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1744,7 +1743,7 @@ def _wrap_function_body(code: str, funcname: str) -> str:
     wrapped = (
         "try {"
         + body
-        + '} catch(__dsErr:Dynamic) { trace("__ds ' + funcname + ' error @" + __dsMark + ": " + __dsErr); __dsLogErr("' + funcname + '", __dsErr); }'
+        + '} catch(__dsErr:Dynamic) { __dsLogErr("' + funcname + '", __dsErr); }'
     )
     return code[: open_idx + 1] + wrapped + code[close_idx:]
 

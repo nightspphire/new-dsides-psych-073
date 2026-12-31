@@ -414,45 +414,6 @@ def build_characters(src: Path) -> None:
 # ---------------------------------------------------------------------------
 # Stages
 # ---------------------------------------------------------------------------
-def _inject_marks(text: str) -> str:
-    lines = text.split("\n")
-    out = []
-    inside = False
-    paren = 0
-    bracket = 0
-    prev_code = ""
-    for i, l in enumerate(lines):
-        if not inside:
-            out.append(l)
-            if re.search(r"function\s+onCreate\s*\(\s*\)", l):
-                inside = True
-            continue
-        stripped = l.strip()
-        starts_cont = bool(re.match(r"^(?:[)\].,?:|&+*/%<>=!-]|\.)", stripped))
-        prev_ok = (not prev_code) or prev_code[-1] in ";{}:"
-        if stripped and paren == 0 and bracket == 0 and not starts_cont and prev_ok:
-            indent = l[: len(l) - len(l.lstrip())]
-            out.append(f"{indent}__dsMarkAt({i + 1});")
-        out.append(l)
-        if stripped:
-            prev_code = stripped
-        # track paren/bracket nesting so markers are only placed at statement boundaries
-        s = re.sub(r"\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*'", "", l)
-        s = s.split("//", 1)[0]
-        for ch in s:
-            if ch == "(":
-                paren += 1
-            elif ch == ")":
-                paren = max(0, paren - 1)
-            elif ch == "[":
-                bracket += 1
-            elif ch == "]":
-                bracket = max(0, bracket - 1)
-        if "catch(__dsErr:Dynamic)" in l and "onCreate" in l:
-            inside = False
-    return "\n".join(out)
-
-
 def build_stages(src: Path) -> None:
     stages_src = src / "data" / "stages"
     out_dir = BUILD / "stages"
@@ -493,8 +454,6 @@ def build_stages(src: Path) -> None:
         if script.exists():
             text = convert_script(script, f"stages/{name}.hx", mode="stage")
             if text is not None:
-                if name in ("plane", "spookyEvil"):
-                    text = _inject_marks(text)
                 (out_dir / f"{name}.hx").write_text(text, encoding="utf-8")
 
 
@@ -653,6 +612,7 @@ def build_songs(src: Path) -> dict:
             notes = sobj.get("notes")
             if not isinstance(notes, list):
                 notes = []
+            dropped_extra = 0
             for sec in notes:
                 if not isinstance(sec, dict):
                     continue
@@ -671,7 +631,6 @@ def build_songs(src: Path) -> dict:
                 if "altAnim" not in sec:
                     sec["altAnim"] = False
                 clean = []
-                dropped_extra = 0
                 for n in sec["sectionNotes"]:
                     if not isinstance(n, list) or len(n) < 3:
                         continue
@@ -692,9 +651,9 @@ def build_songs(src: Path) -> dict:
                         sus = 0.0
                     nt = n[3] if len(n) > 3 and isinstance(n[3], str) else ""
                     clean.append([t, lane, sus, nt])
-                if dropped_extra:
-                    warn(f"song {folder} {d}: dropped {dropped_extra} notes from extra strumline (Psych has 2 playfields)")
                 sec["sectionNotes"] = clean
+            if dropped_extra:
+                warn(f"song {folder} {d}: dropped {dropped_extra} notes from extra strumline (Psych has 2 playfields)")
             sobj["notes"] = notes
             dump_json(out_song_dir / f"{formatted}{diff_suffix[d]}.json", data)
             info["difficulties"].append(d)
