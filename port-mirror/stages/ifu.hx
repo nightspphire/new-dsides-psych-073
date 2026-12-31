@@ -22,8 +22,18 @@ var __dsRestarting = false;
 var __dsModQueue = [];
 var __dsModTimer = null;
 var __dsAnimWatchers = [];
+var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
+var __dsErrSeen = {};
+
+function __dsLogErr(fn, e) {
+	try {
+		if (Reflect.hasField(__dsErrSeen, fn)) return;
+		Reflect.setField(__dsErrSeen, fn, true);
+		trace("__ds " + fn + " error: " + e);
+	} catch(e2:Dynamic) {}
+}
 
 function __dsNoop() { return null; }
 function __dsAddBehind(obj) {
@@ -58,6 +68,28 @@ function __dsTryClass(path, fallbackObj) {
 		if (fallbackObj != null) return Type.getClass(fallbackObj);
 	} catch(e2:Dynamic) {}
 	return null;
+}
+
+function __dsHasAnimate(s) {
+	if (s == null) return false;
+	try { if (s.anim != null) return true; } catch(e:Dynamic) {}
+	return false;
+}
+
+function __dsNewBopper(?x, ?y) {
+	var xx = x == null ? 0 : x;
+	var yy = y == null ? 0 : y;
+	try {
+		var c = Type.resolveClass("flxanimate.FlxAnimate");
+		if (c != null) {
+			var a = Type.createInstance(c, [xx, yy]);
+			if (a != null) {
+				try { a.x = xx; a.y = yy; } catch(e:Dynamic) {}
+				return a;
+			}
+		}
+	} catch(e2:Dynamic) {}
+	return new FlxSprite(xx, yy);
 }
 
 function __dsNewGroup(?x, ?y, ?maxSize) {
@@ -355,10 +387,34 @@ function __dsEndSongCb() {
 
 function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
 	if (s == null) return;
+	try {
+		if (s.anim != null) {
+			s.anim.play(name, force == true, rev == true, frame == null ? 0 : frame);
+			return;
+		}
+	} catch(e:Dynamic) {}
 	try { s.playAnim(name, force == true, rev == true, frame == null ? 0 : frame); }
-	catch(e:Dynamic) {
-		try { s.animation.play(name, force == true); } catch(e2:Dynamic) {}
+	catch(e2:Dynamic) {
+		try { s.animation.play(name, force == true); } catch(e3:Dynamic) {}
 	}
+}
+
+function __dsPauseAnim(s) {
+	if (s == null) return;
+	try {
+		if (s.anim != null) { s.anim.pause(); return; }
+	} catch(e:Dynamic) {}
+	try { if (s.animation != null && s.animation.curAnim != null) s.animation.curAnim.paused = true; } catch(e2:Dynamic) {}
+	try { s.pauseAnim(); } catch(e3:Dynamic) {}
+}
+
+function __dsResumeAnim(s) {
+	if (s == null) return;
+	try {
+		if (s.anim != null) { s.anim.resume(); return; }
+	} catch(e:Dynamic) {}
+	try { if (s.animation != null && s.animation.curAnim != null) s.animation.curAnim.paused = false; } catch(e2:Dynamic) {}
+	try { s.resumeAnim(); } catch(e3:Dynamic) {}
 }
 
 function __dsPlayAnimForDuration(c, name, dur, ?force) {
@@ -388,15 +444,17 @@ function __dsAnimSuffix(c) { return ""; }
 
 function __dsCurFrame(c) {
 	if (c == null) return 0;
-	try { return c.animation.curAnim.curFrame; } catch(e:Dynamic) {}
-	try { return c.atlas.anim.curFrame; } catch(e2:Dynamic) {}
+	try { if (c.anim != null) return c.anim.curFrame; } catch(e:Dynamic) {}
+	try { if (c.animation != null && c.animation.curAnim != null) return c.animation.curAnim.curFrame; } catch(e2:Dynamic) {}
+	try { return c.atlas.anim.curFrame; } catch(e3:Dynamic) {}
 	return 0;
 }
 
 function __dsAnimName(c) {
 	if (c == null) return "";
-	try { return c.getAnimationName(); } catch(e:Dynamic) {}
-	try { return c.animation.curAnim.name; } catch(e2:Dynamic) {}
+	try { if (c.anim != null) return c.anim.lastPlayedAnim; } catch(e:Dynamic) {}
+	try { return c.getAnimationName(); } catch(e2:Dynamic) {}
+	try { return c.animation.curAnim.name; } catch(e3:Dynamic) {}
 	return "";
 }
 
@@ -409,8 +467,9 @@ function __dsHasAnim(c, n) {
 
 function __dsAnimDone(c) {
 	if (c == null) return false;
-	try { if (c.isAnimationFinished()) return true; } catch(e:Dynamic) {}
-	try { if (c.animation != null && c.animation.finished) return true; } catch(e2:Dynamic) {}
+	try { if (c.anim != null) return c.anim.finished == true; } catch(e:Dynamic) {}
+	try { if (c.isAnimationFinished()) return true; } catch(e2:Dynamic) {}
+	try { if (c.animation != null && c.animation.finished) return true; } catch(e3:Dynamic) {}
 	return false;
 }
 
@@ -431,6 +490,17 @@ function __dsTickAnims() {
 		for (w in fire) {
 			try { w.cb(w.c, null); } catch(e:Dynamic) {}
 		}
+		for (fw in __dsFrameWatchers) {
+			if (fw.c == null) continue;
+			var fr = __dsCurFrame(fw.c);
+			if (fr != fw.last) {
+				fw.last = fr;
+				var an = __dsAnimName(fw.c);
+				try { fw.cb(an, fr); } catch(eF:Dynamic) {
+					try { fw.cb(an, fr, 0); } catch(eF2:Dynamic) {}
+				}
+			}
+		}
 	} catch(e2:Dynamic) {}
 }
 
@@ -439,10 +509,18 @@ function __dsWatchAnim(c, once, cb) {
 	__dsEnsureAnimTimer();
 }
 
+function __dsWatchFrame(c, cb) {
+	__dsFrameWatchers.push({ c: c, cb: cb, last: -999 });
+	__dsEnsureAnimTimer();
+}
+
 function __dsClearWatch(c) {
 	var keep = [];
 	for (w in __dsAnimWatchers) { if (w.c != c) keep.push(w); }
 	__dsAnimWatchers = keep;
+	var keepF = [];
+	for (fw in __dsFrameWatchers) { if (fw.c != c) keepF.push(fw); }
+	__dsFrameWatchers = keepF;
 }
 
 function __dsHealthColour(c) {
@@ -557,11 +635,22 @@ function __dsNewShader(name) {
 }
 
 function __dsLoadAtlas(spr, path) {
+	if (spr == null) return spr;
+	try {
+		var animJson = Paths.modFolders("images/" + path + "/Animation.json");
+		if (FileSystem.exists(animJson) && __dsHasAnimate(spr)) {
+			try { Paths.loadAnimateAtlas(spr, path); } catch(eA:Dynamic) {}
+			return spr;
+		}
+	} catch(e:Dynamic) {}
 	try {
 		var xml = Paths.modFolders("images/" + path + ".xml");
 		if (FileSystem.exists(xml)) spr.frames = Paths.getAtlas(path);
-		else spr.loadGraphic(Paths.image(path));
-	} catch(e:Dynamic) {}
+		else {
+			var g = Paths.image(path);
+			if (g != null) spr.loadGraphic(g);
+		}
+	} catch(e2:Dynamic) {}
 	return spr;
 }
 
@@ -587,8 +676,28 @@ function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
 }
 
+function __dsAddAnimPrefix(s, name, prefix, fps, loop, ?flipX, ?flipY) {
+	if (s == null) return;
+	var spd = (fps == null || fps < 1) ? 24 : Std.int(fps);
+	try {
+		if (s.anim != null) {
+			s.anim.addBySymbol(name, prefix, spd, loop == true);
+			return;
+		}
+	} catch(e:Dynamic) {}
+	try { s.animation.addByPrefix(name, prefix, spd, loop == true); } catch(e2:Dynamic) {}
+}
+
 function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
-	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+	if (s == null) return;
+	var spd = (fps == null || fps < 1) ? 24 : Std.int(fps);
+	try {
+		if (s.anim != null) {
+			s.anim.addBySymbolIndices(name, prefix, indices, spd, loop == true);
+			return;
+		}
+	} catch(e:Dynamic) {}
+	try { s.animation.addByIndices(name, prefix, indices, "", spd, loop == true); } catch(e2:Dynamic) {}
 }
 
 function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
@@ -849,10 +958,10 @@ function onCreate()
 		pillar2.screenCenter();
 		__dsAddBehind(pillar2);
 
-		idi_small = new FlxSprite();
+		idi_small = __dsNewBopper();
 		__dsLoadAtlas(idi_small, 'backgrounds/crunchin/legacy/idi');
 		idi_small.setPosition(1100, 0);
-		idi_small.animation.addByPrefix("idi", 'idismallfull', 16, false);
+		__dsAddAnimPrefix(idi_small, "idi", 'idismallfull', 16, false);
 		__dsPlayAnim(idi_small, 'idi');
 		idi_small.alpha = 0;
 		idi_small.setScale(1.6, 1.6);
@@ -965,32 +1074,32 @@ function onCreate()
 			__dsSetZ(circle, i >= 4 ? 9999 : 0); __dsSetZ(face, i >= 4 ? 9999 : 0);
 		}
 
-		idi_medium = new FlxSprite();
+		idi_medium = __dsNewBopper();
 		__dsLoadAtlas(idi_medium, 'backgrounds/crunchin/legacy/idi');
 		idi_medium.setPosition(-1200, -450);
-		idi_medium.animation.addByPrefix("idi", 'idimeidumfull', 24, false);
+		__dsAddAnimPrefix(idi_medium, "idi", 'idimeidumfull', 24, false);
 		__dsPlayAnim(idi_medium, 'idi');
 		idi_medium.setScale(1.4, 1.4);
 		idi_medium.scrollFactor.set(0.58,0.58);
 		idi_medium.alpha = 0;
 
-		idi_big = new FlxSprite();
+		idi_big = __dsNewBopper();
 		__dsLoadAtlas(idi_big, 'backgrounds/crunchin/legacy/idi');
 		idi_big.setPosition(500, -700);
 		idi_big.ID = 1;
 
-		idi_big2 = new FlxSprite();
+		idi_big2 = __dsNewBopper();
 		__dsLoadAtlas(idi_big2, 'backgrounds/crunchin/legacy/idi');
 		idi_big2.setPosition(-300, -100);
 		idi_big2.ID = 2;
 
-		idi_big3 = new FlxSprite();
+		idi_big3 = __dsNewBopper();
 		__dsLoadAtlas(idi_big3, 'backgrounds/crunchin/legacy/idi');
 		idi_big3.setPosition(700, -320);
 		idi_big3.ID = 3;
 
 		for(i in [idi_big, idi_big2, idi_big3]){
-			i.animation.addByPrefix("idi", 'idibig' + i.ID, 16, false);
+			__dsAddAnimPrefix(i, "idi", 'idibig' + i.ID, 16, false);
 			__dsPlayAnim(i, 'idi');
 			i.setScale(0.8, 0.8);
 			__dsSetZ(i, 100);
@@ -1045,7 +1154,7 @@ function onCreate()
 	                                                      
 	palm = new Character(fatty.x + 880, fatty.y + 390, 'fingers');
 	__dsPlayAnim(palm, 'palm', true);
-	__dsNoop((anim, frame)->{
+	__dsWatchFrame(palm, (anim, frame)->{
 		if(anim == 'palm close' && frame == 11) game.boyfriendGroup.visible = false;
 	});
 
@@ -1103,7 +1212,7 @@ function onCreate()
 	}
 
 	__dsNoop();
-} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
 
 
 
@@ -1530,7 +1639,7 @@ function onCreatePost()
 			game.camOther.fade(FlxColor.BLACK, 2, false);
 		});
 	});
-} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 function onEvent(name, v1, v2)
 {try {
 	switch(name)
@@ -1555,7 +1664,7 @@ function onEvent(name, v1, v2)
 					game.timeBar.setColors(__dsHealthColour(game.dad), FlxColor.BLACK);
 			}
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onEvent error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
 
 function zoomTwn(zoom:Float, time:Float, ease:FlxEase, complete:Void->Void = null) {
 	__dsTween(game.camGame, {zoom: zoom}, time, {
@@ -1601,7 +1710,7 @@ function onUpdate(elapsed)
 	
 	__dsField(2).autoPlayed = true;
 	__dsField(2).playerControls = false;
-} catch(__dsErr:Dynamic) { trace("__ds onUpdate error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
 
 function onSectionHit()
 {try {
@@ -1611,9 +1720,9 @@ function onSectionHit()
 		for(i in 0...4)
 			FlxTween.num(__dsModGetValue('xmod$i', 1), FlxG.random.float(0.6, 2.7), 2, {ease: FlxEase.quadInOut, onUpdate: (t)->{__dsModSetValue('xmod$i', t.value, 1);}});
 	}
-} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onSectionHit", __dsErr); }}
 
 function onBeatHit()
 {try {
 	fatty.onBeatHit(curBeat);
-} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error: " + __dsErr); }}
+} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
