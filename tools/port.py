@@ -394,7 +394,7 @@ def _write_note_atlas(src_xml: Path, src_png: Path, out_stem: Path, skin_data: d
             el.set(k, str(v))
     out_stem.parent.mkdir(parents=True, exist_ok=True)
     ET.ElementTree(out_root).write(str(out_stem) + ".xml", encoding="utf-8", xml_declaration=True)
-    copy_file(src_png, str(out_stem) + ".png")
+    copy_file(src_png, Path(str(out_stem) + ".png"))
     return True
 
 
