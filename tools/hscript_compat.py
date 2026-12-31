@@ -254,6 +254,15 @@ function __dsLoadAtlas(spr, path) {
 	return spr;
 }
 
+function __dsLoadFromSheet(spr, path, animName) {
+	try {
+		spr.frames = Paths.getSparrowAtlas(path);
+		spr.animation.addByPrefix("idle", animName, 24, true);
+		spr.animation.play("idle");
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
 function __dsSpriteAtlas(x, y, path) {
 	return __dsLoadAtlas(new FlxSprite(x, y), path);
 }
@@ -265,6 +274,26 @@ function __dsSetFrames(s, f) {
 
 function __dsAddOffset(s, name, ox, oy) {
 	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsAddAnimByIndices(s, name, prefix, indices, fps, loop, ?flipX, ?flipY) {
+	try { s.animation.addByIndices(name, prefix, indices, "", fps, loop); } catch(e:Dynamic) {}
+}
+
+function __dsNewBackdrop(img, ?axes, ?spacingX, ?spacingY) {
+	var s = new FlxSprite();
+	try { if (img != null) s.loadGraphic(img); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterX(s) {
+	try { s.x = (FlxG.width - s.width) / 2; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCenterY(s) {
+	try { s.y = (FlxG.height - s.height) / 2; } catch(e:Dynamic) {}
+	return s;
 }
 
 function __dsModEnsure() {
@@ -574,12 +603,62 @@ def _split_interp(lit: str, quote: str) -> str:
     return "(" + " + ".join(parts) + ")"
 
 
-def _rewrite_method_calls(src: str, method: str, helper: str) -> str:
-    """Rewrite ``receiver.method(args)`` -> ``helper(receiver, args)`` with balanced parens.
+def _find_receiver_start(src: str, dot_pos: int) -> int:
+    j = dot_pos - 1
+    while j >= 0 and src[j] in " \t":
+        j -= 1
+    if j >= 0 and src[j] == ")":
+        depth = 1
+        j -= 1
+        while j >= 0 and depth > 0:
+            if src[j] == ")":
+                depth += 1
+            elif src[j] == "(":
+                depth -= 1
+            j -= 1
+        while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
+            j -= 1
+        k = j
+        while k >= 0 and src[k] in " \t":
+            k -= 1
+        if k >= 2 and src[max(0, k - 2) : k + 1] == "new":
+            j = k - 3
+        return j + 1
+    while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
+        j -= 1
+    return j + 1
 
-    Strings and comments are skipped while scanning the source.
-    """
-    out = []
+
+def _find_call_end(src: str, start: int) -> int:
+    i = start
+    n = len(src)
+    depth = 1
+    while i < n and depth > 0:
+        ch = src[i]
+        if ch in ('"', "'"):
+            q = ch
+            i += 1
+            while i < n:
+                if src[i] == "\\":
+                    i += 2
+                    continue
+                if src[i] == q:
+                    break
+                i += 1
+        elif ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                return i
+        i += 1
+    return n - 1
+
+
+def _rewrite_method_calls(src: str, method: str, helper: str) -> str:
+    """Rewrite ``receiver.method(args)`` -> ``helper(receiver, args)`` with balanced parens."""
+    out: List[str] = []
+    last = 0
     i = 0
     n = len(src)
     needle = "." + method + "("
@@ -587,91 +666,40 @@ def _rewrite_method_calls(src: str, method: str, helper: str) -> str:
         c = src[i]
         if c == "/" and i + 1 < n and src[i + 1] == "/":
             j = src.find("\n", i)
-            if j == -1:
-                j = n
-            out.append(src[i:j])
-            i = j
+            i = n if j == -1 else j
             continue
         if c == "/" and i + 1 < n and src[i + 1] == "*":
             j = src.find("*/", i + 2)
-            if j == -1:
-                j = n - 2
-            out.append(src[i : j + 2])
-            i = j + 2
+            i = n if j == -1 else j + 2
             continue
         if c in ('"', "'"):
             q = c
-            j = i + 1
-            while j < n:
-                if src[j] == "\\":
-                    j += 2
+            i += 1
+            while i < n:
+                if src[i] == "\\":
+                    i += 2
                     continue
-                if src[j] == q:
-                    j += 1
+                if src[i] == q:
+                    i += 1
                     break
-                j += 1
-            out.append(src[i:j])
-            i = j
+                i += 1
             continue
         if src.startswith(needle, i):
-            # find receiver start (walk back)
-            j = i - 1
-            while j >= 0 and src[j] in " \t":
-                j -= 1
-            start = j + 1
-            if j >= 0 and src[j] == ")":
-                depth = 1
-                j -= 1
-                while j >= 0 and depth > 0:
-                    if src[j] == ")":
-                        depth += 1
-                    elif src[j] == "(":
-                        depth -= 1
-                    j -= 1
-                # consume constructor/function name before '('
-                while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
-                    j -= 1
-                # consume leading 'new'
-                k = j
-                while k >= 0 and src[k] in " \t":
-                    k -= 1
-                if k >= 2 and src[max(0, k - 2) : k + 1] == "new":
-                    j = k - 3
-                start = j + 1
-            else:
-                while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
-                    j -= 1
-                start = j + 1
-            # find end of args
-            k = i + len(needle)
-            depth = 1
-            while k < n and depth > 0:
-                ch = src[k]
-                if ch in ('"', "'"):
-                    q = ch
-                    k += 1
-                    while k < n:
-                        if src[k] == "\\":
-                            k += 2
-                            continue
-                        if src[k] == q:
-                            break
-                        k += 1
-                elif ch == "(":
-                    depth += 1
-                elif ch == ")":
-                    depth -= 1
-                    if depth == 0:
-                        break
-                k += 1
+            start = _find_receiver_start(src, i)
+            end = _find_call_end(src, i + len(needle))
             receiver = src[start:i].strip()
-            args = src[i + len(needle) : k]
+            args = src[i + len(needle) : end]
             if receiver:
-                out.append(f"{helper}({receiver}, {args})" if args.strip() else f"{helper}({receiver})")
-                i = k + 1
+                out.append(src[last:start])
+                if args.strip():
+                    out.append(f"{helper}({receiver}, {args})")
+                else:
+                    out.append(f"{helper}({receiver})")
+                last = end + 1
+                i = end + 1
                 continue
-        out.append(c)
         i += 1
+    out.append(src[last:])
     return "".join(out)
 
 
@@ -819,6 +847,9 @@ RULES: List[Tuple[str, str]] = [
     (r"(iconP1|iconP2)\.characterName\b", r"\1.getCharacter()"),
     # --- Bopper (becomes FlxSprite) ---
     (r"new Bopper\s*\(", "new FlxSprite("),
+    (r"new FlxBackdrop\s*\(", "__dsNewBackdrop("),
+    (r"([A-Za-z_][\w\.]*)\.screenCenter\(FlxAxes\.X\)", r"__dsCenterX(\1)"),
+    (r"([A-Za-z_][\w\.]*)\.screenCenter\(FlxAxes\.Y\)", r"__dsCenterY(\1)"),
     (r"\.addAnimByPrefix\(", ".animation.addByPrefix("),
     # --- misc quirk fixes ---
     (r"([A-Za-z_][\w\.]*)\.lane\b", r"__dsLane(\1)"),
@@ -909,6 +940,80 @@ FIELD_PREFIX_NAMES = [
 ]
 
 
+PRESET_NAMES = {
+    "FlxG", "FlxMath", "FlxSprite", "FlxCamera", "PsychCamera", "FlxTimer", "FlxTween", "FlxEase",
+    "FlxColor", "Countdown", "PlayState", "Paths", "Conductor", "ClientPrefs", "Achievements",
+    "Character", "Alphabet", "Note", "CustomSubstate", "FlxRuntimeShader", "ShaderFilter",
+    "StringTools", "FlxAnimate", "game", "this", "Math", "Std", "Date", "DateTools", "Reflect",
+    "Type", "File", "FileSystem", "Sys", "Bool", "Int", "Float", "String", "Dynamic", "Array",
+    "Map", "IntMap", "StringMap", "ObjectMap", "true", "false", "null", "trace",
+    "add", "insert", "remove", "addBehindGF", "addBehindDad", "addBehindBF",
+    "setVar", "getVar", "removeVar", "debugPrint", "getModSetting",
+    "keyJustPressed", "keyPressed", "keyReleased", "keyboardJustPressed", "keyboardPressed",
+    "keyboardReleased", "anyGamepadJustPressed", "anyGamepadPressed", "anyGamepadReleased",
+    "gamepadAnalogX", "gamepadAnalogY", "gamepadJustPressed", "gamepadPressed", "gamepadReleased",
+    "createGlobalCallback", "createCallback", "addHaxeLibrary", "parentLua", "buildTarget",
+    "customSubstate", "customSubstateName",
+    "Function_Stop", "Function_Continue", "Function_StopLua", "Function_StopHScript", "Function_StopAll",
+    "curStep", "curBeat", "curSection", "curDecStep", "curDecBeat", "songLength", "score", "misses",
+    "hits", "combo", "rating", "startedCountdown", "cameraX", "cameraY", "botPlay", "boyfriendName",
+    "dadName", "gfName", "mustHitSection", "altAnim", "gfSection", "curBpm", "crochet", "stepCrochet",
+    "playbackRate", "FlxText", "FlxTextAlign", "FlxTextBorderStyle", "FlxAxes", "FlxSpriteGroup",
+    "FlxObject", "FlxPoint", "FlxAngle", "BlendMode", "FlxBackdrop", "FlxTypedGroup",
+    "FlxSound", "FlxKey", "FlxStringUtil", "FlxSort", "FlxRect", "FlxColor",
+}
+
+
+def auto_declare_globals(code: str) -> str:
+    """NMV scripts assign implicit globals without declaring them; SScript
+    requires identifiers to exist before assignment. Detect assignment-only
+    identifiers and add ``var x = null;`` declarations."""
+    declared = set()
+    for m in re.finditer(r"\b(?:var|final)\s+([A-Za-z_]\w*)", code):
+        declared.add(m.group(1))
+    for m in re.finditer(r"\bfunction\s+[A-Za-z_]\w*\s*\(([^)]*)\)", code):
+        for part in m.group(1).split(","):
+            part = part.strip()
+            if part.startswith("?"):
+                part = part[1:]
+            name = re.split(r"[:=\s]", part)[0] if part else ""
+            if name and re.match(r"^[A-Za-z_]\w*$", name):
+                declared.add(name)
+    # arrow function params: (a, b) ->
+    for m in re.finditer(r"\(([^()]*)\)\s*->", code):
+        for part in m.group(1).split(","):
+            name = re.split(r"[:=\s]", part.strip())[0]
+            if name and re.match(r"^[A-Za-z_]\w*$", name):
+                declared.add(name)
+    # single-identifier arrow params: x ->
+    for m in re.finditer(r"(?<![\w.])([A-Za-z_]\w*)\s*->", code):
+        declared.add(m.group(1))
+
+    assigned = []
+    seen = set()
+    for line in code.split("\n"):
+        s = line.strip()
+        if not s:
+            continue
+        m = re.match(r"^([A-Za-z_]\w*)\s*(?:=|\+=|-=|\*=|/=|%=|\+\+|--)", s)
+        if not m:
+            m = re.match(r"^(?:if|else\s+if)\s*\([^)]*\)\s*([A-Za-z_]\w*)\s*=", s)
+        if not m:
+            continue
+        name = m.group(1)
+        if name in ("var", "final", "function", "return", "case", "default", "if", "for", "while", "switch", "try", "catch", "else"):
+            continue
+        if name in declared or name in PRESET_NAMES or name.startswith("__ds"):
+            continue
+        if name not in seen:
+            seen.add(name)
+            assigned.append(name)
+    if not assigned:
+        return code
+    decls = "\n".join(f"var {n} = null;" for n in assigned) + "\n"
+    return decls + code
+
+
 def _wrap_function_body(code: str, funcname: str) -> str:
     """Wrap the body of top-level function ``funcname`` in try/catch so an
     exception during script initialisation (Psych destroys the whole script
@@ -976,9 +1081,12 @@ def convert(source: str, *, mode: str = "play") -> Script:
     notes: List[str] = []
     src = source.replace("\r\n", "\n").replace("\r", "\n")
     # rewrite method calls whose receiver can be an arbitrary expression
+    src = re.sub(r"(?m)^([ \t]*)(?:(?:public|private|static|inline|override)\s+)+", r"\1", src)
     src = _convert_string_interpolation(src)
     src = _rewrite_method_calls(src, "setFrames", "__dsSetFrames")
     src = _rewrite_method_calls(src, "loadAtlas", "__dsLoadAtlas")
+    src = _rewrite_method_calls(src, "loadFromSheet", "__dsLoadFromSheet")
+    src = _rewrite_method_calls(src, "addAnimByIndices", "__dsAddAnimByIndices")
     src = _rewrite_method_calls(src, "playAnimForDuration", "__dsPlayAnimForDuration")
     src = _rewrite_method_calls(src, "playAnim", "__dsPlayAnim")
     src = _rewrite_method_calls(src, "dance", "__dsDance")
@@ -1035,6 +1143,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
 
     out = _join(segs)
     out = DROP_ASSIGN.sub(";", out)
+    out = auto_declare_globals(out)
     out = _wrap_function_body(out, "onCreate")
 
     # Compose final script
