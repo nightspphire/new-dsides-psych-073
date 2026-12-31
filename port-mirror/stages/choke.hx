@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1005,7 +1007,7 @@ function onCreate() {try {
 	__dsAddBehind(hud_mouse);
 
 	songStartCallback = intro_stuff;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 curPanel = -1;
 panel_count = 2;
@@ -1047,7 +1049,7 @@ function onCreatePost()
 				}
 		}
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 _e = 0;
 heatAmnt = 0;
@@ -1075,7 +1077,7 @@ function onUpdate(elapsed)
 
 	heatAmnt += (elapsed * 0.9) * (__dsAnimName(game.dad).contains('-alt') ? 1 : -1);
 	heatAmnt = FlxMath.bound(heatAmnt, 0, 1.2);
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function click_button(button:FlxSprite):Bool
 {

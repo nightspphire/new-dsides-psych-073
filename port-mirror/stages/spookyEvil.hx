@@ -29,6 +29,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1025,7 +1027,7 @@ function onCreate() {try {
 		black.scrollFactor.set();
 		__dsAddBehind(black);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/achievements/Modcharts');
@@ -1614,7 +1616,7 @@ function onCreatePost() {try {
 		game.camZooming = true;
 		grayscale.saturation = 0;
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSongStart() {try {
 	if (!skipIntro) {
@@ -1629,7 +1631,7 @@ function onSongStart() {try {
 			}
 		});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
 
 f = 1;
 
@@ -1650,7 +1652,7 @@ function onBeatHit() {try {
 			__dsTween(i, {angle: 0}, 0.2, {ease: FlxEase.circOut});
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 
 timer = 0;
 
@@ -1679,7 +1681,7 @@ function onUpdate(elapsed) {try {
 	for (i in __dsPlayFields().members[2].members) {
 		i.setColors([0xFFfe600, FlxColor.WHITE, 0xFF7d6919]);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function onSpawnNotePost(note) {
 	if (__dsLane(note) == 2)
@@ -1721,7 +1723,7 @@ function onEvent(eventName, value1, value2) {try {
 				game.defaultCamZoom = 0.7;
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 
 
@@ -1757,4 +1759,4 @@ function noteMiss(note)
 		__dsAddBehind(card);
 		                 
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("noteMiss", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds noteMiss error @" + __dsMark + ": " + __dsErr); __dsLogErr("noteMiss", __dsErr); }}

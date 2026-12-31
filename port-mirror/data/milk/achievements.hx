@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -904,7 +906,7 @@ hasDick = false;
 function onCreate() {try {
 	hasGum = __dsPluginCall('AchievementManager', 'get', ['Stimulate your Senses']);
 	hasDick = __dsPluginCall('AchievementManager', 'get', ['Eat a dick.']);
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 count = 0;
 dick = 0;
@@ -936,5 +938,5 @@ function goodNoteHit(note) {try {
 			__dsAddBehind(card);
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
 

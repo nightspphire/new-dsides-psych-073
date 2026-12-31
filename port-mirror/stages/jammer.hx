@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -965,7 +967,7 @@ function onCreate()
 		nathan.shader = __dsNewGreenScreen();
 		__dsAddBehind(nathan);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost()
 {try {
@@ -992,12 +994,12 @@ function onCreatePost()
 				jammer2.color = colorbro;
 		}
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function goodNoteHit(note) {try {
 	colorbro = note.r;
 	                  
-} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
 
 function onBeatHit() {try {
 	switch (game.curBeat) {
@@ -1011,4 +1013,4 @@ function onBeatHit() {try {
 				
 			});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}

@@ -28,6 +28,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1149,7 +1151,7 @@ function onCreate() {try {
 	
 	p2 = [bg2, iceback, plat, floor, icefront];
 	for(i in p2) i.visible = false;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	__dsInitScript('data/scripts/NoteWarning');
@@ -1227,7 +1229,7 @@ function onCreatePost() {try {
 	__dsWait(0.4, ()->{
 		onEvent('intro', '', '');
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 current_focus = '';
 cam_time = 3;
@@ -1237,7 +1239,7 @@ function onSectionHit() {try {
 	var play = PlayState.SONG.notes[curSection].mustHitSection;
 
 	onMoveCamera(play ? 'boyfriend' : 'dad');
-} catch(__dsErr:Dynamic) { __dsLogErr("onSectionHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSectionHit", __dsErr); }}
 
 function onMoveCamera(focus) {
 	if (focus != current_focus && intro_camera && game.isCameraOnForcedPos) {
@@ -1268,7 +1270,7 @@ function onUpdate(elapsed) {try {
 	fog2.x += (0.2 +(snowStorm * 0.2))* (60 * elapsed);
     fog1.x += (0.1 +(snowStorm * 0.3)) * (60 * elapsed);
 	snow.setFloat('time', (Conductor.songPosition / 1000));
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function onEvent(eventName, value1, value2) {try {
 	switch (eventName) {
@@ -1551,7 +1553,7 @@ function onEvent(eventName, value1, value2) {try {
                     game.camHUD.fade(FlxColor.BLACK, 0.01);
 			}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 function onGameOverStart() {try {
 	GameOverSubstate.characterName = 'mobian_bf-dead';
@@ -1568,7 +1570,7 @@ function onGameOverStart() {try {
 	mighty_gameover.alpha = 0;
 
 	__dsTween(FlxG.camera, {zoom: 0.6}, 1.3, {ease: FlxEase.quadOut});
-} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onGameOverStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverStart", __dsErr); }}
 
 
 function deathAnimStart() {
@@ -1580,7 +1582,7 @@ function deathAnimStart() {
 function onGameOverConfirm() {try {
 	__dsCancelTween(mighty_gameover);
 	__dsTween(mighty_gameover, {alpha: 0}, 0.7);
-} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverConfirm", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onGameOverConfirm error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverConfirm", __dsErr); }}
 
 function onGameOverPost() {
 	GameOverSubstate.instance.camFollow.y -= 200;

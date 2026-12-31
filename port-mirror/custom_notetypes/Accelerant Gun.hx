@@ -27,6 +27,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -937,7 +939,7 @@ function noteMiss(note) {try {
 			}
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("noteMiss", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds noteMiss error @" + __dsMark + ": " + __dsErr); __dsLogErr("noteMiss", __dsErr); }}
 
 dodge_notes = ['sing_dodgeLEFT', 'sing_dodgeDOWN', 'sing_dodgeUP', 'sing_dodgeRIGHT'];
 
@@ -946,7 +948,7 @@ function goodNoteHit(note) {try {
 		__dsPlayAnim(game.boyfriend, dodge_notes[note.noteData], true);
 		game.boyfriend.holdTimer = 0;
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
 
 function opponentNoteHit(note) {try {
 	if (note.noteType == 'Accelerant Gun') {
@@ -959,7 +961,7 @@ function opponentNoteHit(note) {try {
 			game.boyfriend.holdTimer = 0;
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
 
 poop = 1;
 

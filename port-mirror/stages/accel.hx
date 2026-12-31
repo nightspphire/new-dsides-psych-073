@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1156,7 +1158,7 @@ function onCreate() {try {
 		__dsSetZ(game.boyfriendGroup, 5);
 		__dsSetZ(game.dadGroup, 6);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 canMoveLeft = true;
 canMoveRight = true;
@@ -1209,7 +1211,7 @@ function onCreatePost() {try {
 		game.gf.idleSuffix = '-tricky';
 		game.gf.recalculateDanceIdle();
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function onEvent(name, v1, v2) {try {
 	if (name == 'Song Events') {
@@ -1269,7 +1271,7 @@ function onEvent(name, v1, v2) {try {
 			girl.visible = false;
 		});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 colors = [FlxColor.RED, FlxColor.GREEN, FlxColor.BLUE, FlxColor.PURPLE, FlxColor.ORANGE];
 
@@ -1292,7 +1294,7 @@ function onSectionHit() {try {
 		lights[i].alpha = 1;
 		__dsTween(lights[i], {alpha: 0}, 1);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onSectionHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSectionHit", __dsErr); }}
 
 function opponentNoteHit(note) {try {
 	if (!note.isSustainNote && note.noteType == 'Accelerant Gun' && !ClientPrefs.data.lowQuality && ClientPrefs.data.flashing) {
@@ -1304,7 +1306,7 @@ function opponentNoteHit(note) {try {
 		bl.alpha = 0.1;
 		__dsTween(bl, {alpha: 0}, 0.4);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onBeatHit() {try {
 	__dsDance(speaker, true);
@@ -1347,5 +1349,5 @@ function onBeatHit() {try {
 
 			__dsTween(redTricky, {alpha: 1}, 4, {type: 4});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 

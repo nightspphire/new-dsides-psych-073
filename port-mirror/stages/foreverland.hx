@@ -28,6 +28,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1486,7 +1488,7 @@ function onCreate()
 		distort.data.to2.value = [0];
 	}
 	bgCam2.visible = false;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onSpawnNotePost(note)
 {
@@ -1570,7 +1572,7 @@ function onCreatePost()
 	cameraSpeed = 2;
 	beatsPerZoom = 0;
 	overlayCam.zoom = 0.8;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 sonicColor = [137 / 255, 0, 137 / 255];
 amyColor = [55 / 255, 89 / 255, 150 / 255];
@@ -1929,7 +1931,7 @@ function onEvent(eventName, value1, value2)
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 e = 0;
 
@@ -1979,12 +1981,12 @@ function onUpdate(elapsed)
 	defaultHudZoom = hudCameraThing;
 	
 	messages.screenCenter();
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function onSongStart()
 {try {
 	__dsTween(blackfade, {alpha: 0}, 24.0, {ease: FlxEase.quadOut});
-} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
 
 function onBeatHit()
 {try {
@@ -2006,12 +2008,12 @@ function onBeatHit()
 	}
 	
 	glitchvalue2 = FlxG.random.float(0.2, 0.625);
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 
 function onStepHit()
 {try {
 	glitchvalue = FlxG.random.int(-1, 1) * 10;
-} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
 
 function tweenShaderThing(variable, value, time)
 {

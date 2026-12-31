@@ -27,6 +27,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1054,7 +1056,7 @@ function onCreate() {try {
 		                                       
 	}
 	__dsCamAddShader(camSkew, skew);
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function makeSpr(x, y, name) {
 	var sprite = new FlxSprite(x, y);
@@ -1106,7 +1108,7 @@ function onCreatePost() {try {
 	}
 
 	return Function_Continue;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function onStepHit(){try {
 	if (curSong == 'overhead') {
@@ -1116,7 +1118,7 @@ function onStepHit(){try {
 				game.defaultCamZoom = 0.8;
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
 
 canMoveBack = true;
 prevBacks = [1];
@@ -1188,7 +1190,7 @@ function onUpdatePost(elapsed) {try {
 	
 	if(!ClientPrefs.data.lowQuality)
 		bgCameos.y = 200 * (skew_pos);
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdatePost", __dsErr); }}
 
 function onBeatHit() {try {
 	if(ClientPrefs.data.lowQuality)
@@ -1199,4 +1201,4 @@ function onBeatHit() {try {
 
 	if (canMoveBack)
 		moveBackChar(FlxG.random.int(0, 4, prevBacks));
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}

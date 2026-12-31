@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1262,7 +1264,7 @@ function onCreate()
 	}
 
 	__dsNoop();
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 
 
@@ -1689,7 +1691,7 @@ function onCreatePost()
 			game.camOther.fade(FlxColor.BLACK, 2, false);
 		});
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 function onEvent(name, v1, v2)
 {try {
 	switch(name)
@@ -1714,7 +1716,7 @@ function onEvent(name, v1, v2)
 					game.timeBar.setColors(__dsHealthColour(game.dad), FlxColor.BLACK);
 			}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 function zoomTwn(zoom:Float, time:Float, ease:FlxEase, complete:Void->Void = null) {
 	__dsTween(game.camGame, {zoom: zoom}, time, {
@@ -1760,7 +1762,7 @@ function onUpdate(elapsed)
 	
 	__dsField(2).autoPlayed = true;
 	__dsField(2).playerControls = false;
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function onSectionHit()
 {try {
@@ -1770,9 +1772,9 @@ function onSectionHit()
 		for(i in 0...4)
 			FlxTween.num(__dsModGetValue('xmod$i', 1), FlxG.random.float(0.6, 2.7), 2, {ease: FlxEase.quadInOut, onUpdate: (t)->{__dsModSetValue('xmod$i', t.value, 1);}});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onSectionHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSectionHit", __dsErr); }}
 
 function onBeatHit()
 {try {
 	fatty.onBeatHit(curBeat);
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}

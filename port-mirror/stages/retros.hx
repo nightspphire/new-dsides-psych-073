@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -905,7 +907,7 @@ function onCreate()
 	game.skipCountdown = true;
 	game.camGame.visible = false;
 	game.camHUD.visible = false;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost()
 {try {
@@ -936,7 +938,7 @@ function onCreatePost()
 		game.camGame.shake(0.006125, 0.5);
 		
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function onStartCountdown()
 {try {
@@ -998,5 +1000,5 @@ function onStartCountdown()
 		__dsAddBehind(cutsceneVid);
 		return Function_Stop;
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onStartCountdown", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onStartCountdown error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStartCountdown", __dsErr); }}
 

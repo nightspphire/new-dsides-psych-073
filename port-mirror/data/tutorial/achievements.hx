@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -906,7 +908,7 @@ function onCreate()
 {try {
                                                                                                             
                                                                                                             
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 list = [];
 accCheck = false;
@@ -945,7 +947,7 @@ function onEndSong()
             return Function_Stop;
         }
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onEndSong", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEndSong error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEndSong", __dsErr); }}
 
 function onGameOverStart()
 {try {
@@ -957,6 +959,6 @@ function onGameOverStart()
         });
 
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onGameOverStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onGameOverStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onGameOverStart", __dsErr); }}
 
 

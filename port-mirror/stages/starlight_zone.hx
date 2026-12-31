@@ -28,6 +28,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1152,7 +1154,7 @@ function onCreate()
 	__dsAddBehind(black);
 
 	__dsNoop();
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onStepHit()
 {try {
@@ -1167,7 +1169,7 @@ function onStepHit()
 		case 2628:
 			blackOverlay.alpha = 1;
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
 
 function onUpdate(elapsed)
 {try {
@@ -1189,7 +1191,7 @@ function onUpdate(elapsed)
 	if(ClientPrefs.data.flashing)
 		staticEvil.alpha = staticCounter ? (FlxG.random.float(0.1, 0.3)) : 0;
 
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 
 
@@ -1221,7 +1223,7 @@ function onCreatePost()
 
 	opp.onNoteHit.removeAll();
 	opp.onNoteHit.add(notehitRep);
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function notehitRep(note, field)
 {
@@ -1251,7 +1253,7 @@ function onSongStart()
 		__dsTween(blackOverlay, {alpha: 0}, 6.4, {ease: FlxEase.cubeOut});
 		                                  
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
 
 function onEvent(eventName, value1, value2)
 {try {
@@ -1379,7 +1381,7 @@ function onEvent(eventName, value1, value2)
 					}
 			}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
 function tweenColorThing(variable, value, time)
 {

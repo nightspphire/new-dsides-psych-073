@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -925,11 +927,11 @@ if(quantsEnabled){
         if(name == 'Execution Events' && v1 == 'real intro fade'){
             __dsQuantColors = quants;
         }
-    } catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+    } catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 
     function onDestroy(){try {
         __dsQuantColors = quants;
-    } catch(__dsErr:Dynamic) { __dsLogErr("onDestroy", __dsErr); }}
+    } catch(__dsErr:Dynamic) { trace("__ds onDestroy error @" + __dsMark + ": " + __dsErr); __dsLogErr("onDestroy", __dsErr); }}
 
     function onSpawnNoteSplash(splash, note){
         if(splash.skin.name == 'old'){
@@ -953,5 +955,5 @@ if(quantsEnabled){
                 });
             }
         }
-    } catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+    } catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 }

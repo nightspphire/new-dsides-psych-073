@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -974,7 +976,7 @@ function onCreate()
     bfPlatform.antialiasing = false;
     bfPlatform.flipX = true;
     __dsAddBehind(bfPlatform);
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 automatedScreens = false;
 
@@ -1008,7 +1010,7 @@ function onCreatePost()
     __dsTween(game.gfGroup, {y: game.gfGroup.y - 7}, 4, {ease: FlxEase.sineInOut, type: 4});
     __dsTween(game.dadGroup, {y: game.dadGroup.y - 10}, 2, {ease: FlxEase.sineInOut, type: 4});
     __dsTween(game.boyfriendGroup, {y: game.boyfriendGroup.y - 12}, 2.4, {ease: FlxEase.sineInOut, type: 4});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function onSectionHit()
 {try {
@@ -1016,7 +1018,7 @@ function onSectionHit()
     {
         __dsPlayAnim(screen, PlayState.SONG.notes[curSection].mustHitSection ? 'bf' : 'torrent', true);
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onSectionHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSectionHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSectionHit", __dsErr); }}
 
 function onSongStart()
 {try {
@@ -1027,14 +1029,14 @@ function onSongStart()
         __dsTween(game.camFollow, {y: __dsCharCamPos(game.dad).y - 20}, 1.2, {ease: FlxEase.quadOut});
         FlxTween.num(1, 0, 0.4, {onComplete: ()->{__dsCamRemoveShader(game.camGame, shader);}, onUpdate: (t)->{shader.setFloat('percent', t.value);}});
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
 
 function onUpdate()
 {try {
     dadPlatform.setPosition(game.dadGroup.x - 100, game.dadGroup.y + 310);
     bfPlatform.setPosition(game.boyfriendGroup.x - 95, game.boyfriendGroup.y + 290);
     gfPlatform.setPosition(game.gfGroup.x - 27, game.gfGroup.y + 66);
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 
 function deathAnimStart() {

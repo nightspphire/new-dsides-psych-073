@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1007,7 +1009,7 @@ function onCreate() {try {
 	intro.screenCenter();
 	intro.visible = false;
 	__dsAddBehind(intro);
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onCreatePost() {try {
 	if (doIntro) {
@@ -1198,7 +1200,7 @@ function onCreatePost() {try {
 
 	__dsNoop();
 	game.reloadHealthBarColors();
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 function bopChar(data, amnt) {
 	final char = data[0];
@@ -1216,7 +1218,7 @@ function onBeatHit() {try {
 					bopChar(data, 7.5);
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 
 function goodNoteHit(note) {try {
 	for (data in boppers) {
@@ -1233,7 +1235,7 @@ function goodNoteHit(note) {try {
 			}
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("goodNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds goodNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("goodNoteHit", __dsErr); }}
 
 function opponentNoteHit(note) {try {
 	for (data in boppers) {
@@ -1245,7 +1247,7 @@ function opponentNoteHit(note) {try {
 			                    
 		}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("opponentNoteHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds opponentNoteHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("opponentNoteHit", __dsErr); }}
 
 function onUpdate(e) {try {
 	for (data in boppers) {
@@ -1255,7 +1257,7 @@ function onUpdate(e) {try {
 		if (!char.stunned)
 			char.y = FlxMath.lerp(char.y, y, e * 5);
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function setIS(char, suffix, forceDance) {
 	char.idleSuffix = suffix;
@@ -1276,7 +1278,7 @@ function onSongStart() {try {
 		__dsTween(game.camGame, {zoom: 1.75}, 3, {ease: FlxEase.circOut});
 		__dsTween(game.camFollow, {y: game.camFollow.y + 190}, 3, {ease: FlxEase.quadOut});
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onSongStart", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onSongStart error @" + __dsMark + ": " + __dsErr); __dsLogErr("onSongStart", __dsErr); }}
 
 function onEvent(name, v1, v2) {try {
 	switch (name) {
@@ -1398,5 +1400,5 @@ function onEvent(name, v1, v2) {try {
 					game.healthBar.setColors(__dsHealthColour(char), __dsHealthColour(game.dad));
 			}
 	}
-} catch(__dsErr:Dynamic) { __dsLogErr("onEvent", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onEvent error @" + __dsMark + ": " + __dsErr); __dsLogErr("onEvent", __dsErr); }}
 

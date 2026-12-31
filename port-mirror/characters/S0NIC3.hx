@@ -26,6 +26,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -911,11 +913,11 @@ function onCreate(){try {
 
     hand.x = game.dadGroup.x+760;
     hand.y = game.dadGroup.y-95;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 function onUpdate(){try {
     hand.animation.curAnim.curFrame = frameloop;
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 function onBeatHit()
 {try {
@@ -927,7 +929,7 @@ function onBeatHit()
         framebool = false;
         frameloop = 1;
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 
 function onStepHit()
 {try {
@@ -938,5 +940,5 @@ function onStepHit()
         case 4160:
 			__dsTween(hand, {alpha: 0}, 4);
     }
-} catch(__dsErr:Dynamic) { __dsLogErr("onStepHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onStepHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onStepHit", __dsErr); }}
 

@@ -29,6 +29,8 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
+var __dsMark = 0;
+function __dsMarkAt(n) { __dsMark = n; return n; }
 
 function __dsLogErr(fn, e) {
 	try {
@@ -1085,7 +1087,7 @@ function onCreate() {try {
 
 	game.skipCountdown = true;
 	countdownDelay = 1;
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreate", __dsErr); }}
 
 dropped = false;
 
@@ -1101,7 +1103,7 @@ function onUpdate(elapsed) {try {
 		purple.setFloat('hueBlend', 0.5 + (purp_a * 0.5));
 
 	purp_a = FlxMath.lerp(purp_a, 0.1, FlxMath.bound(0, 1, elapsed * 4));
-} catch(__dsErr:Dynamic) { __dsLogErr("onUpdate", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onUpdate error @" + __dsMark + ": " + __dsErr); __dsLogErr("onUpdate", __dsErr); }}
 
 purpTimer = 99999;
 purpLvl = 0;
@@ -1158,7 +1160,7 @@ function onCreatePost() {try {
 	__dsModFuncOnce(1167, (s, s2) -> {
 		drop(false);
 	});
-} catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCreatePost error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCreatePost", __dsErr); }}
 
 
 
@@ -1168,11 +1170,11 @@ function onBeatHit() {try {
 	tenmas_dance();
 	if (curBeat % purpTimer == 0)
 		purp_a = (ClientPrefs.data.flashing ? purpLvl : purpLvl * 0.5);
-} catch(__dsErr:Dynamic) { __dsLogErr("onBeatHit", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onBeatHit error @" + __dsMark + ": " + __dsErr); __dsLogErr("onBeatHit", __dsErr); }}
 
 function onCountdownTick() {try {
 	tenmas_dance();
-} catch(__dsErr:Dynamic) { __dsLogErr("onCountdownTick", __dsErr); }}
+} catch(__dsErr:Dynamic) { trace("__ds onCountdownTick error @" + __dsMark + ": " + __dsErr); __dsLogErr("onCountdownTick", __dsErr); }}
 
 function tenmas_dance() {
 	lilGuy1.animation.play('Tenma1', true);
