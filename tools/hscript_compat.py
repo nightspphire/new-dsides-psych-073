@@ -35,6 +35,70 @@ function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+
+function __dsTryClass(path, fallbackObj) {
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return c;
+	} catch(e:Dynamic) {}
+	try {
+		if (fallbackObj != null) return Type.getClass(fallbackObj);
+	} catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewGroup(?x, ?y, ?maxSize) {
+	try {
+		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
+		if (c != null) {
+			var xx = x == null ? 0 : x;
+			var yy = y == null ? 0 : y;
+			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
+			return Type.createInstance(c, [xx, yy]);
+		}
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
+
+function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
+	try {
+		var c = __dsTryClass("flixel.text.FlxText", game.scoreTxt);
+		if (c != null) {
+			return Type.createInstance(c, [
+				x == null ? 0 : x,
+				y == null ? 0 : y,
+				w == null ? 0 : w,
+				txt == null ? "" : txt,
+				size == null ? 8 : size
+			]);
+		}
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewTypedGroup() {
+	try {
+		var c = __dsTryClass("flixel.group.FlxTypedGroup", game.notes);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewSound() {
+	try {
+		var c = __dsTryClass("flixel.system.FlxSound", game.inst);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewObject(?x, ?y) {
+	try {
+		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y]);
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
@@ -894,6 +958,11 @@ RULES: List[Tuple[str, str]] = [
     (r"(iconP1|iconP2)\.characterName\b", r"\1.getCharacter()"),
     # --- Bopper (becomes FlxSprite) ---
     (r"new Bopper\s*\(", "new FlxSprite("),
+    (r"new FlxSpriteGroup\s*\(", "__dsNewGroup("),
+    (r"new FlxTypedGroup\s*(?:<[^>]*>)?\s*\(", "__dsNewTypedGroup("),
+    (r"new FlxText\s*\(", "__dsNewText("),
+    (r"new FlxSound\s*\(", "__dsNewSound("),
+    (r"new FlxObject\s*\(", "__dsNewObject("),
     (r"new FunkinVideoSprite\s*\(", "__dsNewVideoSprite("),
     (r"\bFunkinVideoSprite\.looping\b", "1"),
     (r"\bFunkinVideoSprite\.muted\b", "2"),
