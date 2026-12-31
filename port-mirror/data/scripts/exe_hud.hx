@@ -32,6 +32,70 @@ function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+
+function __dsTryClass(path, fallbackObj) {
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return c;
+	} catch(e:Dynamic) {}
+	try {
+		if (fallbackObj != null) return Type.getClass(fallbackObj);
+	} catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewGroup(?x, ?y, ?maxSize) {
+	try {
+		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
+		if (c != null) {
+			var xx = x == null ? 0 : x;
+			var yy = y == null ? 0 : y;
+			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
+			return Type.createInstance(c, [xx, yy]);
+		}
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
+
+function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
+	try {
+		var c = __dsTryClass("flixel.text.FlxText", game.scoreTxt);
+		if (c != null) {
+			return Type.createInstance(c, [
+				x == null ? 0 : x,
+				y == null ? 0 : y,
+				w == null ? 0 : w,
+				txt == null ? "" : txt,
+				size == null ? 8 : size
+			]);
+		}
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewTypedGroup() {
+	try {
+		var c = __dsTryClass("flixel.group.FlxTypedGroup", game.notes);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewSound() {
+	try {
+		var c = __dsTryClass("flixel.system.FlxSound", game.inst);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewObject(?x, ?y) {
+	try {
+		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y]);
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
@@ -491,7 +555,7 @@ function onCreatePost() {
 	                                            
 	__dsHudAdd(scoreGraphic);
 
-	scoreTextB = new FlxText(0, 0, 0, "99999", 32);
+	scoreTextB = __dsNewText(0, 0, 0, "99999", 32);
 	scoreTextB.scrollFactor.set(0, 0);
 	scoreTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	scoreTextB.borderSize = 2.7;
@@ -499,7 +563,7 @@ function onCreatePost() {
 	__dsSetZ(scoreTextB, 10);
 	__dsHudAdd(scoreTextB);
 
-	scoreTextA = new FlxText(0, 0, 0, "99999", 32);
+	scoreTextA = __dsNewText(0, 0, 0, "99999", 32);
 	scoreTextA.scrollFactor.set(0, 0);
 	scoreTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	scoreTextA.borderSize = 2.7;
@@ -521,7 +585,7 @@ function onCreatePost() {
 	                                           
 	__dsHudAdd(missGraphic);
 
-	missTextB = new FlxText(0, 0, 0, "99999", 32);
+	missTextB = __dsNewText(0, 0, 0, "99999", 32);
 	missTextB.scrollFactor.set(0, 0);
 	missTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	missTextB.borderSize = 2.7;
@@ -529,7 +593,7 @@ function onCreatePost() {
 	__dsSetZ(missTextB, 10);
 	__dsHudAdd(missTextB);
 
-	missTextA = new FlxText(0, 0, 0, "99999", 32);
+	missTextA = __dsNewText(0, 0, 0, "99999", 32);
 	missTextA.scrollFactor.set(0, 0);
 	missTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	missTextA.borderSize = 2.7;
@@ -551,7 +615,7 @@ function onCreatePost() {
 	                                          
 	__dsHudAdd(accGraphic);
 
-	accTextB = new FlxText(0, 0, 0, "99999", 32);
+	accTextB = __dsNewText(0, 0, 0, "99999", 32);
 	accTextB.scrollFactor.set(0, 0);
 	accTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
 	accTextB.borderSize = 2.7;
@@ -559,7 +623,7 @@ function onCreatePost() {
 	__dsSetZ(accTextB, 10);
 	__dsHudAdd(accTextB);
 
-	accTextA = new FlxText(0, 0, 0, "99999", 32);
+	accTextA = __dsNewText(0, 0, 0, "99999", 32);
 	accTextA.scrollFactor.set(0, 0);
 	accTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
 	accTextA.borderSize = 2.7;
@@ -594,7 +658,7 @@ function onCreatePost() {
 	                              
 	__dsHudAdd(timeGraphic);
 
-	timeText = new FlxText(0, 0, 0, "99999", 32);
+	timeText = __dsNewText(0, 0, 0, "99999", 32);
 	                                  
 	timeText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	timeText.borderSize = 3.0;
@@ -604,7 +668,7 @@ function onCreatePost() {
 	                            
 	__dsHudAdd(timeText);
 
-	timeShadow = new FlxText(0, 0, 0, "99999", 32);
+	timeShadow = __dsNewText(0, 0, 0, "99999", 32);
 	                                    
 	timeShadow.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.BLACK, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	timeShadow.borderSize = 3.0;
@@ -629,7 +693,7 @@ function onCreatePost() {
 	for (i in [clockStick, timeShadow, timeText, timeGraphic, clock])
 		i.visible = ClientPrefs.data.timeBarType != 'Disabled';
 
-	ratingsText = new FlxText(0, 0, 0, "DIDY", 32);
+	ratingsText = __dsNewText(0, 0, 0, "DIDY", 32);
 	ratingsText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	ratingsText.borderSize = 4.0;
 	ratingsText.cameras = [game.camHUD];
@@ -639,7 +703,7 @@ function onCreatePost() {
 	                         
 	__dsHudAdd(ratingsText);
 
-	scorePenis = new FlxText(0, 0, 0, "DIDY", 32);
+	scorePenis = __dsNewText(0, 0, 0, "DIDY", 32);
 	scorePenis.setFormat(Paths.font("Sonic Advanced 2.ttf"), 30, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 	scorePenis.borderSize = 4.0;
 	scorePenis.cameras = [game.camHUD];

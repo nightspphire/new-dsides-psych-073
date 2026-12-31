@@ -34,6 +34,70 @@ function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+
+function __dsTryClass(path, fallbackObj) {
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return c;
+	} catch(e:Dynamic) {}
+	try {
+		if (fallbackObj != null) return Type.getClass(fallbackObj);
+	} catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewGroup(?x, ?y, ?maxSize) {
+	try {
+		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
+		if (c != null) {
+			var xx = x == null ? 0 : x;
+			var yy = y == null ? 0 : y;
+			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
+			return Type.createInstance(c, [xx, yy]);
+		}
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
+
+function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
+	try {
+		var c = __dsTryClass("flixel.text.FlxText", game.scoreTxt);
+		if (c != null) {
+			return Type.createInstance(c, [
+				x == null ? 0 : x,
+				y == null ? 0 : y,
+				w == null ? 0 : w,
+				txt == null ? "" : txt,
+				size == null ? 8 : size
+			]);
+		}
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewTypedGroup() {
+	try {
+		var c = __dsTryClass("flixel.group.FlxTypedGroup", game.notes);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewSound() {
+	try {
+		var c = __dsTryClass("flixel.system.FlxSound", game.inst);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewObject(?x, ?y) {
+	try {
+		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y]);
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
@@ -650,7 +714,7 @@ function playCutscene() {
 		return;
 
 	if (__dsHasCompleted('darnell')) {
-		skipTxt = new FlxText(20);
+		skipTxt = __dsNewText(20);
 		skipTxt.setFormat(Paths.font('Pixim.otf'), 32, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
 		skipTxt.camera = game.camOther;
 		skipTxt.text = 'Press space to skip!';
@@ -680,7 +744,7 @@ function playCutscene() {
 	black_screen.alpha = 1;
 
 	cameraSpeed = 5;
-	cutsceneSong = new FlxSound();
+	cutsceneSong = __dsNewSound();
 	cutsceneSong.loadEmbedded(Paths.music("talkin_smack"), false, true);
 	cutsceneSong.volume = 0.1;
 	cutsceneSong.pause();
@@ -688,11 +752,11 @@ function playCutscene() {
 
 	doNeneShit();
 
-	var sound1 = new FlxSound().loadEmbedded(Paths.sound("dPICO_Cig"));
+	var sound1 = __dsNewSound().loadEmbedded(Paths.sound("dPICO_Cig"));
 	sound1.pause();
 	cutsceneSounds.push(sound1);
 
-	var sound2 = new FlxSound().loadEmbedded(Paths.sound("dPICO_FireShoot"));
+	var sound2 = __dsNewSound().loadEmbedded(Paths.sound("dPICO_FireShoot"));
 	sound2.pause();
 	cutsceneSounds.push(sound2);
 

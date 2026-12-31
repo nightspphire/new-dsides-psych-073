@@ -32,6 +32,70 @@ function __dsLane(n) { return 0; }
 function __dsZ(s) { return 0; }
 function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+
+function __dsTryClass(path, fallbackObj) {
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return c;
+	} catch(e:Dynamic) {}
+	try {
+		if (fallbackObj != null) return Type.getClass(fallbackObj);
+	} catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsNewGroup(?x, ?y, ?maxSize) {
+	try {
+		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
+		if (c != null) {
+			var xx = x == null ? 0 : x;
+			var yy = y == null ? 0 : y;
+			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
+			return Type.createInstance(c, [xx, yy]);
+		}
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
+
+function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
+	try {
+		var c = __dsTryClass("flixel.text.FlxText", game.scoreTxt);
+		if (c != null) {
+			return Type.createInstance(c, [
+				x == null ? 0 : x,
+				y == null ? 0 : y,
+				w == null ? 0 : w,
+				txt == null ? "" : txt,
+				size == null ? 8 : size
+			]);
+		}
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewTypedGroup() {
+	try {
+		var c = __dsTryClass("flixel.group.FlxTypedGroup", game.notes);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewSound() {
+	try {
+		var c = __dsTryClass("flixel.system.FlxSound", game.inst);
+		if (c != null) return Type.createInstance(c, []);
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsNewObject(?x, ?y) {
+	try {
+		var c = __dsTryClass("flixel.FlxObject", game.camFollow);
+		if (c != null) return Type.createInstance(c, [x == null ? 0 : x, y == null ? 0 : y]);
+	} catch(e:Dynamic) {}
+	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+}
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
@@ -545,7 +609,7 @@ function onCreate()
 	add(cloudFront);
 
 	if (!ClientPrefs.data.lowQuality) {
-			bgHenchmen = new FlxSpriteGroup(825, -40);
+			bgHenchmen = __dsNewGroup(825, -40);
 		bgHenchmen.scrollFactor.set(0.2, 0.175);
 		add(bgHenchmen);
 
@@ -989,7 +1053,7 @@ function onCreatePost()
 				[770, 535, 0.95],
 				[1170, 95, 0.95]
 			];
-			flowers_group = new FlxTypedGroup();
+			flowers_group = __dsNewTypedGroup();
 			add(flowers_group);
 
 			var black_overlay = new FlxSprite(-FlxG.width, -FlxG.height).makeGraphic(FlxG.width * 3, FlxG.height * 3, FlxColor.BLACK);
