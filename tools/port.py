@@ -414,6 +414,25 @@ def build_characters(src: Path) -> None:
 # ---------------------------------------------------------------------------
 # Stages
 # ---------------------------------------------------------------------------
+def _inject_marks(text: str) -> str:
+    lines = text.split("\n")
+    out = []
+    inside = False
+    for i, l in enumerate(lines):
+        if not inside:
+            out.append(l)
+            if re.search(r"function\s+onCreate\s*\(\s*\)", l):
+                inside = True
+            continue
+        if l.strip():
+            indent = l[: len(l) - len(l.lstrip())]
+            out.append(f"{indent}__dsMarkAt({i + 1});")
+        out.append(l)
+        if "catch(__dsErr:Dynamic)" in l and "onCreate" in l:
+            inside = False
+    return "\n".join(out)
+
+
 def build_stages(src: Path) -> None:
     stages_src = src / "data" / "stages"
     out_dir = BUILD / "stages"
@@ -454,6 +473,8 @@ def build_stages(src: Path) -> None:
         if script.exists():
             text = convert_script(script, f"stages/{name}.hx", mode="stage")
             if text is not None:
+                if name in ("plane", "spookyEvil"):
+                    text = _inject_marks(text)
                 (out_dir / f"{name}.hx").write_text(text, encoding="utf-8")
 
 
