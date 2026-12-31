@@ -575,6 +575,16 @@ def build_songs(src: Path) -> dict:
             "audio": {"inst": bool(inst), "voices": has_voices},
             "difficulties": [],
         }
+        # Collect consistent metadata across difficulties (prefer hard, then normal, then easy)
+        song_meta = {}
+        for meta_key in ("player1", "player2", "player3", "gfVersion", "stage", "speed", "bpm"):
+            for md in ("hard", "normal", "easy"):
+                md_song = charts_data.get(md, {}).get("song") if isinstance(charts_data.get(md), dict) else None
+                if isinstance(md_song, dict):
+                    val = md_song.get(meta_key)
+                    if val not in (None, ""):
+                        song_meta[meta_key] = val
+                        break
         for d in ("easy", "normal", "hard"):
             data = copy.deepcopy(charts_data[d])
             sobj = data.get("song")
@@ -582,6 +592,9 @@ def build_songs(src: Path) -> dict:
                 continue
             sobj["song"] = canonical
             sobj["needsVoices"] = has_voices
+            for meta_key in ("player1", "player2", "player3", "gfVersion", "stage", "speed", "bpm"):
+                if meta_key in song_meta:
+                    sobj[meta_key] = song_meta[meta_key]
             if not sobj.get("player1"):
                 sobj["player1"] = "bf"
             if not sobj.get("player2"):
@@ -618,11 +631,18 @@ def build_songs(src: Path) -> dict:
                     sec["altAnim"] = False
                 clean = []
                 for n in sec["sectionNotes"]:
-                    if not isinstance(n, list):
+                    if not isinstance(n, list) or len(n) < 3:
                         continue
-                    while len(n) < 4:
-                        n.append("")
-                    clean.append(n)
+                    try:
+                        t = float(n[0])
+                        lane = int(n[1])
+                        sus = float(n[2]) if n[2] not in (None, "") else 0.0
+                    except (TypeError, ValueError):
+                        continue
+                    if sus < 0:
+                        sus = 0.0
+                    nt = n[3] if len(n) > 3 and isinstance(n[3], str) else ""
+                    clean.append([t, lane, sus, nt])
                 sec["sectionNotes"] = clean
             sobj["notes"] = notes
             dump_json(out_song_dir / f"{formatted}{diff_suffix[d]}.json", data)

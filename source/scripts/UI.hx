@@ -4,6 +4,7 @@ import flixel.text.FlxText;
 
 var hudImageOk:Bool = false;
 var dsDiagDone:Bool = false;
+var dsDiagFrames:Int = 0;
 
 function onCreatePost()
 {
@@ -96,9 +97,18 @@ function onUpdatePost(elapsed)
 	}
 	catch (e:Dynamic) {}
 
-	if (!dsDiagDone && game != null && game.elapsed != null && game.elapsed > 1.5)
+	if (!dsDiagDone && game != null)
+	{
+		dsDiagFrames++;
+	}
+	if (!dsDiagDone && game != null && dsDiagFrames > 120)
 	{
 		dsDiagDone = true;
+		try
+		{
+			trace("DSREF ok=" + Reflect.fields({ a: 1 }).length);
+		}
+		catch (e:Dynamic) { trace("DSREF err " + e); }
 		try
 		{
 			var c = game.dad;

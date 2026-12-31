@@ -1413,7 +1413,32 @@ def auto_declare_globals(code: str) -> str:
     """NMV scripts assign implicit globals without declaring them; SScript
     requires identifiers to exist before assignment. Detect assignment-only
     identifiers and add ``var x = null;`` declarations."""
-    declared = set()
+    # Hoist top-level var/final declarations so forward references and closures
+    # see the same variable cell, and convert the declarations to assignments.
+    lines = code.split("\n")
+    new_lines = []
+    hoisted = []
+    hoisted_seen = set()
+    for line in lines:
+        m = re.match(r"^(?:var|final)\s+([A-Za-z_]\w*)(?:\s*:\s*[^=;\n]+)?\s*(.*)$", line)
+        if m and not re.search(r",\s*[A-Za-z_]\w*\s*=", m.group(2)):
+            name = m.group(1)
+            rest = m.group(2).strip()
+            if rest.startswith("="):
+                if name not in hoisted_seen:
+                    hoisted_seen.add(name)
+                    hoisted.append(name)
+                new_lines.append(name + " = " + rest[1:].lstrip())
+                continue
+            if rest == "" or rest == ";":
+                if name not in hoisted_seen:
+                    hoisted_seen.add(name)
+                    hoisted.append(name)
+                new_lines.append("")
+                continue
+        new_lines.append(line)
+    code = "\n".join(new_lines)
+    declared = set(hoisted_seen)
     for m in re.finditer(r"\b(?:var|final)\s+([A-Za-z_]\w*)", code):
         declared.add(m.group(1))
     for m in re.finditer(r"\bfunction\s+[A-Za-z_]\w*\s*\(([^)]*)\)", code):
@@ -1453,9 +1478,10 @@ def auto_declare_globals(code: str) -> str:
         if name not in seen:
             seen.add(name)
             assigned.append(name)
-    if not assigned:
+    if not assigned and not hoisted:
         return code
-    decls = "\n".join(f"var {n} = null;" for n in assigned) + "\n"
+    all_decls = list(hoisted) + [n for n in assigned if n not in hoisted_seen]
+    decls = "\n".join(f"var {n} = null;" for n in all_decls) + "\n"
     return decls + code
 
 

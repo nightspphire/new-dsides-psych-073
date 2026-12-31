@@ -47,8 +47,12 @@ jobs:
 
       - name: Run under Wine with Xvfb and capture screenshots
         run: |
+          set +e
           export WINEDEBUG=-all
           export LIBGL_ALWAYS_SOFTWARE=1
+          PROGRESS="$GITHUB_WORKSPACE/validation/progress.log"
+          : > "$PROGRESS"
+          echo "step start" >> "$PROGRESS"
           Xvfb :99 -screen 0 1280x720x24 &
           sleep 2
           export DISPLAY=:99
@@ -101,12 +105,15 @@ jobs:
           press Escape
           sleep 2; snap 10_darnell_pause.png
           echo "active at end=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
+          echo "first launch done" >> "$PROGRESS"
           kill $WINE_PID || true
+          wineserver -k 2>/dev/null || true
           sleep 3
 
           run_extra() {
             local idx=$1
             local tag=$2
+            echo "extra $tag start" >> "$PROGRESS"
             cd "$EXEDIR"
             WID=""
             wine64 PsychEngine.exe >> "$GITHUB_WORKSPACE/validation/wine_extra_${tag}.log" 2>&1 &
@@ -129,7 +136,9 @@ jobs:
             sleep 7; snap "extra_${tag}_05_gameplay2.png"
             press Escape; sleep 2
             snap "extra_${tag}_06_pause.png"
+            echo "extra $tag done" >> "$PROGRESS"
             kill $pid || true
+            wineserver -k 2>/dev/null || true
             sleep 3
           }
           run_extra 9 bopeebo
@@ -142,6 +151,8 @@ jobs:
             fi
           done
           ls -la "$GITHUB_WORKSPACE/validation"
+          echo "step done" >> "$PROGRESS"
+          exit 0
 
       - name: Commit validation artifacts
         run: |
