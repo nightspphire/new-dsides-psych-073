@@ -539,7 +539,7 @@ def build_note_skins(src: Path) -> None:
             "missing_texture": sid in missing_skins,
         }
     REPORT["noteSkins"] = {k: v["path"] for k, v in sorted(NOTE_SKINS.items())}
-    REPORT["noteSplashes"] = {k: v["splash"] for k, v in sorted(SPLASH_INFO.items()) if v}
+    REPORT["noteSplashes"] = {k: v for k, v in sorted(SPLASH_INFO.items()) if v}
 
 
 def normalize_custom_note_atlases(src: Path) -> None:
