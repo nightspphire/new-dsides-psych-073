@@ -33,7 +33,7 @@ jobs:
         if: steps.cache-raw.outputs.cache-hit != 'true'
         run: |
           mkdir -p raw
-          gdown --folder "https://drive.google.com/drive/folders/1Q4AxcmPmUhCM5_PAbDOD7DBKZu7AWMFm" -O raw --remaining-ok
+          gdown --folder "https://drive.google.com/drive/folders/1Q4AxcmPmUhCM5_PAbDOD7DBKZu7AWMFm" -O raw --continue
           echo "--- downloaded tree (depth 2) ---"
           find raw -maxdepth 3 -type d | head -50
           echo "--- meta.json locations ---"
