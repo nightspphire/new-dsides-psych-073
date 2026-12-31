@@ -585,7 +585,7 @@ function onCreate()
 	cloud4.scrollFactor.set(0.1, 0.4);
 	cloud4.y = -80;
 	cloud4.scale.set(3, 2);
-	cloud4.blend = BlendMode.ADD;
+	cloud4.blend = 0;
 	cloud4.alpha = 0.2;
 	cloud4.color = 0xffFFABB8;
 	cloud4.velocity.x = 3000;
@@ -799,7 +799,7 @@ function onCreate()
 	__dsSetZ(cloud1, 998);
 	cloud1.y = 500;
 	cloud1.scale.set(2.7, 1.7);
-	cloud1.blend = BlendMode.ADD;
+	cloud1.blend = 0;
 	cloud1.color = 0xff7D5550;
 	cloud1.velocity.x = 8000;
 	cloud1.alpha = 0.26;
@@ -810,7 +810,7 @@ function onCreate()
 	__dsSetZ(cloud2, 999);
 	cloud2.y = 700;
 	cloud2.scale.set(3.7, 2.7);
-	cloud2.blend = BlendMode.ADD;
+	cloud2.blend = 0;
 	cloud2.color = 0xff73271E;
 	cloud2.velocity.x = 20005;
 	cloud2.alpha = 0.3;
@@ -822,7 +822,7 @@ function onCreate()
 	overlayLight.scrollFactor.set();
 	overlayLight.screenCenter();
 	__dsSetZ(overlayLight, 999);
-	overlayLight.blend = BlendMode.SATURATION;
+	overlayLight.blend = 10;
 	overlayLight.color = OVERLAYCOLORS[0];
 	overlayLight.alpha = dark ? 0 : 0.3;
 	add(overlayLight);
@@ -831,7 +831,7 @@ function onCreate()
 	overlayDark.scrollFactor.set();
 	overlayDark.screenCenter();
 	__dsSetZ(overlayDark, 999);
-	overlayDark.blend = BlendMode.SATURATION;
+	overlayDark.blend = 10;
 	overlayDark.color = OVERLAYCOLORS[1];
 	overlayDark.alpha = dark ? 0.3 : 0.0;
 	add(overlayDark);
@@ -1062,13 +1062,13 @@ function onCreatePost()
 			add(black_overlay);
 
 			var spotlightmm = new FlxSprite(230, -300).loadGraphic(Paths.image('backgrounds/week4/awooga_flair/spotlightmm'));
-			spotlightmm.blend = BlendMode.ADD;
+			spotlightmm.blend = 0;
 			spotlightmm.scale.set(2.2, 2.2);
 			spotlightmm.alpha = 0;
 			add(spotlightmm);
 
 			var spotlightbf = new FlxSprite(1470, -300).loadGraphic(Paths.image('backgrounds/week4/awooga_flair/spotlightbf'));
-			spotlightbf.blend = BlendMode.ADD;
+			spotlightbf.blend = 0;
 			spotlightbf.scale.set(2.2, 2.2);
 			spotlightbf.alpha = 0;
 			add(spotlightbf);
@@ -1077,7 +1077,7 @@ function onCreatePost()
 				var flower = new FlxSprite(flower_data[i][0], flower_data[i][1]).loadGraphic(Paths.image('backgrounds/week4/awooga_flair/flowers' + Std.string(FlxG.random.int(1, 4))));
 				flower.camera = game.camHUD;
 				flower.scale.set(flower_data[i][2], flower_data[i][2]);
-				flower.blend = BlendMode.ADD;
+				flower.blend = 0;
 				flower.angularVelocity = FlxG.random.int(10, 30) * (FlxG.random.bool(50) ? 1 : -1);
 				flower.alpha = 0;
 				flowers_group.add(flower);

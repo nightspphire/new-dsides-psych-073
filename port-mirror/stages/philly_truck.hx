@@ -517,7 +517,7 @@ var building_front:FlxBackdrop;
 var buildings_y:Int = -40;
 var AnimateSprite:FlxAnimate;
 var rainIntensity:Float = 0;
-var rainShader:FlxShader;                
+var rainShader;                
 var rainTime:Float = 0;
 var rain2 = __dsNewShader('rain2');
 var pico_intro_anim:AnimateSprite;
@@ -635,7 +635,7 @@ function onCreate() {try {
 		blend_bg = makeStageSprite(100, 300, 'darnell_gradient', 'weekend1');
 		blend_bg.scrollFactor.set(0.15, 0.15);
 		blend_bg.antialiasing = ClientPrefs.data.antialiasing;
-		blend_bg.blend = BlendMode.ADD;
+		blend_bg.blend = 0;
 		blend_bg.scale.set(2.5, 2.5);
 		blend_bg.updateHitbox();
 		blend_bg.screenCenter();

@@ -523,7 +523,7 @@ function onCreate()
 	__dsPlayAnim(jammer2, 'idle');
 	__dsSetZ(jammer2, -1);
 	jammer2.animation.curAnim.curFrame = 1;
-	jammer2.blend = BlendMode.COLOR;
+	jammer2.blend = 9;
 	add(jammer2);
 
 	pingas = new FlxSprite(jammer1.x -40, jammer1.y - 5).makeGraphic(jammer1.width, jammer1.height, FlxColor.BLACK);

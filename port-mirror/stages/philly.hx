@@ -548,7 +548,7 @@ function onCreate() {try {
 		overlay3.scrollFactor.set();
 		overlay3.setGraphicSize(2400, 2000);
 		overlay3.updateHitbox();
-		overlay3.blend = BlendMode.ADD;
+		overlay3.blend = 0;
 		overlay3.alpha = 0;
 		add(overlay3);
 	}
@@ -619,7 +619,7 @@ function onCreate() {try {
 		overlay.scale.set(bg_size, bg_size);
 		overlay.scrollFactor.set(1, 1);
 		__dsSetZ(overlay, 999);
-		overlay.blend = BlendMode.MULTIPLY;
+		overlay.blend = 9;
 		add(overlay);
 
 		__dsNoop('bf-cutscene', 0);
@@ -629,7 +629,7 @@ function onCreate() {try {
 		overlay.camera = game.camHUD;
 		overlay.setGraphicSize(1280, 720);
 		overlay.updateHitbox();
-		overlay.blend = BlendMode.ADD;
+		overlay.blend = 0;
 		overlay.alpha = 0.125;
 		add(overlay);
 
@@ -637,7 +637,7 @@ function onCreate() {try {
 		overlay2.camera = game.camHUD;
 		overlay2.setGraphicSize(1280, 720);
 		overlay2.updateHitbox();
-		overlay2.blend = BlendMode.MULTIPLY;
+		overlay2.blend = 9;
 		overlay2.alpha = 0.5;
 		add(overlay2);
 	}

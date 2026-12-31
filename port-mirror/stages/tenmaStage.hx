@@ -621,7 +621,7 @@ function onCreate() {try {
 		introTenma.frames = Paths.getSparrowAtlas(bg_string + '/tenmas');
 		introTenma.animation.addByPrefix('idle', 'tenmadance', 12, true);
 		introTenma.animation.play('idle');
-		introTenma.blend = BlendMode.ADD;
+		introTenma.blend = 0;
 		introTenma.updateHitbox();
 		introTenma.screenCenter();
 		introTenma.camera = game.camOther;
@@ -638,7 +638,7 @@ function onCreate() {try {
 
 		blend_bg = makeSpr(100,100,'endless_gradient', [0.15, 0.15]);
 		blend_bg.antialiasing = ClientPrefs.data.antialiasing;
-		blend_bg.blend = BlendMode.ADD;
+		blend_bg.blend = 0;
 		blend_bg.scale.set(2.5, 2.5);
 		__dsSetZ(blend_bg, 9);
 		blend_bg.alpha = 0.4;

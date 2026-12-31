@@ -561,7 +561,7 @@ function onCreate()
 	add(grunt3);
 
 	red = new FlxSprite(-900).makeGraphic(3000, 600, FlxColor.RED);
-	red.blend = BlendMode.OVERLAY;
+	red.blend = 11;
 	red.scrollFactor.set();
 	red.alpha = 0;
 	add(red);
@@ -569,7 +569,7 @@ function onCreate()
 	overlay = new FlxSprite().makeGraphic(1280/game.defaultCamZoom,720/game.defaultCamZoom,FlxColor.RED);
 	overlay.screenCenter();
 	overlay.scrollFactor.set();
-	overlay.blend = BlendMode.HUE;
+	overlay.blend = 10;
 	__dsSetZ(overlay, 999);
 	overlay.alpha = 0.6;
 	add(overlay);

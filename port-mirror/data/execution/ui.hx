@@ -616,7 +616,7 @@ function onCreatePost() {
 	illegal = new FlxSprite(0, 0).makeGraphic(4980, 4020, FlxColor.BLUE);
 	illegal.alpha = 0.001;
 	__dsSetZ(illegal, 998);
-	illegal.blend = BlendMode.MULTIPLY;
+	illegal.blend = 9;
 	illegal.cameras = [game.camHUD];
 	                           
 	add(illegal);
@@ -631,7 +631,7 @@ function onCreatePost() {
 	__dsSetZ(illegaltext, 999);
 	illegaltext.antialiasing = false;
 	illegaltext.alpha = 0.001;
-	illegaltext.blend = BlendMode.ADD;
+	illegaltext.blend = 0;
 	                               
 	add(illegaltext);
 

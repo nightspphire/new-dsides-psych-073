@@ -532,7 +532,7 @@ function onCreate() {try {
 
 	flash = new FlxSprite(-1150, -400).loadGraphic(Paths.image(str + 'truckGlow'));
 	                                    
-	flash.blend = BlendMode.SCREEN;
+	flash.blend = 12;
 	flash.alpha = 0;
 	__dsSetZ(flash, 1);
 	add(flash);
@@ -564,7 +564,7 @@ function onCreate() {try {
 	truckLights.setPosition(truck.x + 150, truck.y + 565);
 	truckLights.setScale(.85, .85);
 	__dsSetZ(truckLights, __dsZ(black) + 1);
-	truckLights.blend = BlendMode.ADD;
+	truckLights.blend = 0;
 	add(truckLights);
 
 	__dsSetZ(game.dadGroup, 4);

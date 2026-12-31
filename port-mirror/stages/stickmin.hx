@@ -640,7 +640,7 @@ function onCreate() {try {
 		add(ropes);
 
 		overlay = makeStageSprite(bg_pos[0] + 1150, bg_pos[1] + 420, 'overlay');
-		overlay.blend = BlendMode.ADD;
+		overlay.blend = 0;
 		__dsSetZ(overlay, 20);
 		overlay.scrollFactor.set(1.1, 1);
 		add(overlay);

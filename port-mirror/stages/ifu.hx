@@ -563,7 +563,7 @@ function onCreate()
 	var add1 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/add'));
 	add1.scrollFactor.set(0.2,0.2);
 	add1.screenCenter();
-	add1.blend = BlendMode.ADD;
+	add1.blend = 0;
 	add(add1);
 
 	if(!ClientPrefs.data.lowQuality){
@@ -676,7 +676,7 @@ function onCreate()
 			face.animation.play('tele');
 			face.scrollFactor.set(0.11,0.11);
 			face.centerOnObject(bgIfu);
-			face.blend = BlendMode.HARDLIGHT;
+			face.blend = 5;
 			face.ID = i;
 			teleporters.push(face);
 
@@ -690,7 +690,7 @@ function onCreate()
 			circle.setGraphicSize(face.width * 1.4, face.height * 1.4);
 			circle.updateHitbox();
 			circle.centerOnObject(face);
-			circle.blend = BlendMode.COLORDODGE;
+			circle.blend = 0;
 			circles.push(circle);
 
 			add(face);
@@ -753,7 +753,7 @@ function onCreate()
 	add2 = new FlxSprite().loadGraphic(Paths.image('backgrounds/crunchin/legacy/add2'));
 	add2.scrollFactor.set(0.2,0.2);
 	add2.screenCenter();
-	add2.blend = BlendMode.ADD;
+	add2.blend = 0;
 	__dsSetZ(add2, 999);
 	add(add2);
 
@@ -787,7 +787,7 @@ function onCreate()
 	spotlight = new FlxSprite(palm.x + 30, palm.y - 800).loadGraphic(Paths.image('backgrounds/crunchin/legacy/end/spotlight'));
 	spotlight.scrollFactor.set(1, -0.05);
 	__dsSetZ(spotlight, 5);
-	spotlight.blend = BlendMode.ADD;
+	spotlight.blend = 0;
 
 	                                                      
 	fingers = new Character(palm.x - 90, palm.y + 300, 'fingers');
@@ -822,7 +822,7 @@ function onCreate()
 	fx = new FlxSprite().makeGraphic(1280*3,720*3,0xFFf7b783);
 	fx.screenCenter();
 	fx.scrollFactor.set();
-	fx.blend = BlendMode.ADD;
+	fx.blend = 0;
 	__dsSetZ(fx, 999);
 	fx.alpha = 0;
 	add(fx);
@@ -1005,7 +1005,7 @@ function onCreatePost()
 		FlxTween.tween(fx, {alpha: 0}, 1.8);
 
 		vig.color = 0xFFde5a00;
-		vig.blend = BlendMode.OVERLAY;
+		vig.blend = 11;
 
 		black.alpha = 0;
 		add2.alpha = 1;

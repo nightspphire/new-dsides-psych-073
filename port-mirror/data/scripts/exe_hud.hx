@@ -529,7 +529,7 @@ function onCreatePost() {
 	barOverlay.scrollFactor.set(1, 1);
 	barOverlay.scale.set(43, 0.7);
 	barOverlay.updateHitbox();
-	barOverlay.blend = BlendMode.MULTIPLY;
+	barOverlay.blend = 9;
 	__dsHudAdd(barOverlay);
 
 	healthbarSonic = new FlxSprite(0, 0);
@@ -723,7 +723,7 @@ function onCreatePost() {
 	chud.scrollFactor.set(1, 1);
 	chud.cameras = [game.camHUD];
 	__dsSetZ(chud, 999);
-	chud.blend = BlendMode.MULTIPLY;
+	chud.blend = 9;
 	                                                  
 	                       
 	                       

@@ -558,14 +558,14 @@ function onCreate() {try {
 		fire.animation.play('idle');
 		fire.scrollFactor.set(0, 0);
 		fire.setGraphicSize(Std.int(meat1.width * 1.7));
-		fire.blend = BlendMode.ADD;
+		fire.blend = 0;
 		fire.alpha = 0.001;
 		__dsSetZ(fire, 20);
 
 		firecolor = new FlxSprite(-550, -300).makeGraphic(2500, 1500, 0xFF663C33);
 		firecolor.scrollFactor.set(0, 0);
 		__dsSetZ(firecolor, 19);
-		firecolor.blend = BlendMode.MULTIPLY;
+		firecolor.blend = 9;
 
 		illegal1 = new FlxSprite(-500, -500).makeGraphic(4980, 4020, 0xFF000000);
 		illegal1.scrollFactor.set(0, 0);
@@ -576,7 +576,7 @@ function onCreate() {try {
 		illegal2 = new FlxSprite(-500, -500).makeGraphic(4980, 4020, 0xFF1500FF);
 		illegal2.scrollFactor.set(0, 0);
 		__dsSetZ(illegal2, 6);
-		illegal2.blend = BlendMode.MULTIPLY;
+		illegal2.blend = 9;
 		illegal2.visible = false;
 
 		fakebg.push(meat1);
@@ -710,7 +710,7 @@ function onCreate() {try {
 	orgh.setGraphicSize(Std.int(orgh.width * 1.0));
 	orgh.cameras = [game.camHUD];
 	__dsSetZ(orgh, -50);
-	orgh.blend = BlendMode.OVERLAY;
+	orgh.blend = 11;
 	realbg.push(orgh);
 
 	orgh2 = new FlxSprite(0, 0);
@@ -725,13 +725,13 @@ function onCreate() {try {
 	cooleffect = new FlxSprite(-700, -300).makeGraphic(3680, 2920, 0xFFFF0000);
 	cooleffect.scrollFactor.set(2, 2);
 	__dsSetZ(cooleffect, 998);
-	cooleffect.blend = BlendMode.ADD;
+	cooleffect.blend = 0;
 	realbg.push(cooleffect);
 
 	cooleffect2 = new FlxSprite(-700, -300).makeGraphic(3680, 2920, 0x5F9EA0FF);
 	cooleffect2.scrollFactor.set(2, 2);
 	__dsSetZ(cooleffect2, 999);
-	cooleffect2.blend = BlendMode.MULTIPLY;
+	cooleffect2.blend = 9;
 	realbg.push(cooleffect2);
 
 	cooleffect.shader = cloud_shader;

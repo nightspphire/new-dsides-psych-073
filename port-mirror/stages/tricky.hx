@@ -517,7 +517,7 @@ function onCreate() {try {
 	bg_fog = __dsNewBackdrop(Paths.image(bg_string + '/tricky_fog'), 1, 0);
 	bg_fog.y = sky.y - 400;
 	bg_fog.scrollFactor.set(0.53, 0.2);
-	bg_fog.blend = BlendMode.ADD;
+	bg_fog.blend = 0;
 	bg_fog.alpha = 0.2;
 	bg_fog.setGraphicSize(Std.int(bg_fog.width * 1.2));
 	add(bg_fog);
@@ -571,7 +571,7 @@ function onCreate() {try {
 	__dsSetZ(fog, 10);
 
 	dark_overlay = new FlxSprite(ground.x - 400, ground.y - 400).makeGraphic(Std.int(ground.width) + 700, Std.int(ground.height) + 800, 0xFFd4ff00);
-	dark_overlay.blend = BlendMode.SUBTRACT;
+	dark_overlay.blend = 14;
 	dark_overlay.alpha = 0.07;
 	__dsSetZ(dark_overlay, 999);
 	add(dark_overlay);

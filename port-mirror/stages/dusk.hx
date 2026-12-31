@@ -515,7 +515,7 @@ function onCreate() {try {
 	purple2.scrollFactor.set();
 	purple2.setScale(1.9, 1.9);
 	purple2.screenCenter();
-	purple2.blend = BlendMode.MULTIPLY;
+	purple2.blend = 9;
 	purple2.alpha = 0.3;
 
 	var floor = __dsLoadFromSheet(new FlxSprite(-550, -290), 'backgrounds/dusk/dusk', 'skyfront');
@@ -538,7 +538,7 @@ function onCreate() {try {
 	purple.setScale(1.9, 1.9);
 	purple.screenCenter();
 	__dsSetZ(purple, 999);
-	purple.blend = BlendMode.MULTIPLY;
+	purple.blend = 9;
 	purple.alpha = 0.2;
 
 	for (i in [sky, back, purple2, floor, cream, uber, black, purple]) {
@@ -550,7 +550,7 @@ function onCreate() {try {
 	overlay.updateHitbox();
 	overlay.screenCenter();
 	overlay.alpha = 0;
-	overlay.blend = BlendMode.ADD;
+	overlay.blend = 0;
 	__dsSetZ(overlay, 1);
 	add(overlay);
 

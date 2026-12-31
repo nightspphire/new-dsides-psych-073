@@ -518,9 +518,9 @@ function onCreate(){try {
 } catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost(){
-    __dsZ(game.dadGroup) += 1;
-    __dsZ(game.gfGroup) += 1;
-    __dsZ(game.boyfriendGroup) += 1;
+    __dsSetZ(game.dadGroup, __dsZ(game.dadGroup) + (1));
+    __dsSetZ(game.gfGroup, __dsZ(game.gfGroup) + (1));
+    __dsSetZ(game.boyfriendGroup, __dsZ(game.boyfriendGroup) + (1));
     
     __dsSetZ(abot, __dsZ(game.gfGroup) - 1);
     __dsRefreshZ(game);

@@ -533,7 +533,7 @@ function onCreate(){try {
 		gradientDiddy = new FlxSprite(0,0).loadGraphic(Paths.image('vignette'));
 		gradientDiddy.cameras = [eggCam];
 		gradientDiddy.color = 0xff572D0D;
-		gradientDiddy.blend = BlendMode.COLOR;
+		gradientDiddy.blend = 9;
 		add(gradientDiddy);
 
 		          
@@ -615,7 +615,7 @@ function onCreate(){try {
 		barFull.animation.curAnim.curFrame = 1;
 		barFull.cameras = [eggCam];
 		__dsSetZ(barFull, 2);
-		barFull.blend = BlendMode.ADD;
+		barFull.blend = 0;
 		barFull.setGraphicSize(Std.int(barFull.width * 0.26));
 		barFull.clipRect = new FlxRect(0, 0, barFull.width, barFull.height);
 		add(barFull);

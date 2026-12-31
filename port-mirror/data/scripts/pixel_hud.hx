@@ -489,7 +489,7 @@ function onSpawnNoteSplash(splash) {
 	last = rand;
 
 	__dsPlayAnim(splash, 'note0-$rand', true);
-	splash.blend = BlendMode.SCREEN;
+	splash.blend = 12;
 }
 
 function onCreatePost()

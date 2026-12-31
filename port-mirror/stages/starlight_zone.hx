@@ -595,7 +595,7 @@ function onCreate()
 	lightoverlay = new FlxSprite(95, -920).loadGraphic(Paths.image(stageDirection + '5'));
 	__dsSetZ(lightoverlay, -1);
 	lightoverlay.scrollFactor.set(1, 1);
-	lightoverlay.blend = BlendMode.ADD;
+	lightoverlay.blend = 0;
 	add(lightoverlay);
 	
 	fg = new FlxSprite(-1210, 600).loadGraphic(Paths.image(stageDirection + '0'));
@@ -627,13 +627,13 @@ function onCreate()
 	
 	floorshadow = new FlxSprite(-1350, 200).loadGraphic(Paths.image(stageDirection + '11'));
 	__dsSetZ(floorshadow, 0);
-	floorshadow.blend = BlendMode.MULTIPLY;
+	floorshadow.blend = 9;
 	add(floorshadow);
 	
 	lightIntro = new FlxSprite(-350, -600).loadGraphic(Paths.image(stageDirection + '12'));
 	__dsSetZ(lightIntro, 2);
 	lightIntro.alpha = 0.5;
-	lightIntro.blend = BlendMode.ADD;
+	lightIntro.blend = 0;
 	                                         
 	add(lightIntro);
 	
@@ -647,7 +647,7 @@ function onCreate()
 	overlay.cameras = [game.camHUD];
 	overlay.color = 0xff2E373B;
 	overlay.alpha = 0.7;
-	overlay.blend = BlendMode.OVERLAY;
+	overlay.blend = 11;
 	add(overlay);
 	
 	if(ClientPrefs.data.flashing)

@@ -549,7 +549,7 @@ function onCreate() {try {
 	overlay = new FlxSprite().makeGraphic(1280/game.defaultCamZoom,720/game.defaultCamZoom,FlxColor.RED);
 	overlay.screenCenter();
 	overlay.scrollFactor.set();
-	overlay.blend = BlendMode.COLORBURN;
+	overlay.blend = 2;
 	__dsSetZ(overlay, 999);
 	overlay.alpha = 0.001;
 	add(overlay);

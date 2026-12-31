@@ -775,7 +775,7 @@ function onCreate()
 	add(scare);
 
 	computer2 = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, 0xff0C0C0F);
-	computer2.blend = BlendMode.ADD;
+	computer2.blend = 0;
 	computer2.cameras = [monitor];
 	                      
 	add(computer2);
@@ -806,7 +806,7 @@ function onCreate()
 	
 	colorbg1 = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, FlxColor.RED);
 	                         
-	colorbg1.blend = BlendMode.COLOR;
+	colorbg1.blend = 9;
 	colorbg1.cameras = [overlayCam2];
 	colorbg1.alpha = 0;
 	add(colorbg1);
@@ -815,7 +815,7 @@ function onCreate()
 	invert.scrollFactor.set();
 	invert.screenCenter();
 	invert.x = (FlxG.width / 2);
-	invert.blend = BlendMode.EXCLUSION;
+	invert.blend = 3;
 	invert.camera = overlayCam2;
 	invert.alpha = 0.0;
 	invert.origin.set(0, invert.height /2);
@@ -823,7 +823,7 @@ function onCreate()
 	add(invert);
 	
 	colorbg2 = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, FlxColor.WHITE);
-	colorbg2.blend = BlendMode.COLORBURN;
+	colorbg2.blend = 2;
 	colorbg2.cameras = [overlayCam2];
 	colorbg2.alpha = 0;
 	add(colorbg2);
@@ -843,7 +843,7 @@ function onCreate()
 	vid.alpha = 0;
 	__dsSetZ(vid, 991);
 	vid.cameras = [bgCam4];
-	vid.blend = BlendMode.ADD;
+	vid.blend = 0;
 	vid.y -= 30;
 	add(vid);
 
@@ -865,7 +865,7 @@ function onCreate()
 	heads.animation.addByPrefix('idle', 'Headspin', 24, true);
 	heads.animation.play('idle');
 	                      
-	heads.blend = BlendMode.EXCLUSION;
+	heads.blend = 3;
 	                    
 	                     
 	heads.velocity.x = 200;
@@ -981,7 +981,7 @@ function onCreate()
 	__dsPlayAnim(staticOverlay, 'idle');
 	__dsSetZ(staticOverlay, 5);
 	staticOverlay.cameras = [staticCam];
-	staticOverlay.blend = BlendMode.OVERLAY;
+	staticOverlay.blend = 11;
 	staticOverlay.setGraphicSize(FlxG.width, FlxG.height);
 	staticOverlay.updateHitbox();
 	staticOverlay.screenCenter();

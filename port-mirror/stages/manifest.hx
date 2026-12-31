@@ -586,7 +586,7 @@ function onCreate() {try {
 	light = new FlxSprite(-480, 90).loadGraphic(Paths.image('backgrounds/dusk/manifest/1/poop'));
 	light.scrollFactor.set(0.5, 0.5);
 	light.setScale(1.1, 1.1);
-	light.blend = BlendMode.ADD;
+	light.blend = 0;
 	light.alpha = intro ? 0.0001 : 1;
 	add(light);
 
@@ -633,7 +633,7 @@ function onCreate() {try {
 		yellow = new FlxSprite().makeGraphic(2500,2000, FlxColor.fromRGB(255,230,80));
 		yellow.scrollFactor.set();
 		yellow.screenCenter();
-		yellow.blend = BlendMode.DARKEN;
+		yellow.blend = 2;
 		__dsSetZ(yellow, 999);
 		yellow.alpha = 0.001;
 		add(yellow);
@@ -717,7 +717,7 @@ function onCreatePost() {
 	fuck = new FlxSprite().makeGraphic(1280, 720, 0xFFf8c617);
 	fuck.camera = game.camOther;
 	fuck.alpha = 0.0001;
-	fuck.blend = BlendMode.ADD;
+	fuck.blend = 0;
 	add(fuck);
 
 	if (intro) {

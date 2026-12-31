@@ -1,39 +1,8 @@
 import flixel.text.FlxText;
-import flixel.group.FlxSpriteGroup;
 
 // Psych 0.7.3 port of the D-Sides in-game UI script (formerly NMV scripts/UI.hx)
 
 var hudImageOk:Bool = false;
-
-function onCreate()
-{
-	trace("DSDIAG resolve text=" + Type.resolveClass("flixel.text.FlxText")
-		+ " group=" + Type.resolveClass("flixel.group.FlxSpriteGroup")
-		+ " typed=" + Type.resolveClass("flixel.group.FlxTypedGroup")
-		+ " sound=" + Type.resolveClass("flixel.system.FlxSound")
-		+ " blend=" + Type.resolveEnum("openfl.display.BlendMode")
-		+ " axes=" + Type.resolveEnum("flixel.util.FlxAxes")
-		+ " controls=" + Type.resolveClass("backend.Controls")
-		+ " cool=" + Type.resolveClass("backend.CoolUtil"));
-	try
-	{
-		var g = new FlxSpriteGroup();
-		trace("DSDIAG new FlxSpriteGroup OK");
-	}
-	catch (e:Dynamic) { trace("DSDIAG new FlxSpriteGroup FAIL " + e); }
-	try
-	{
-		var t = new FlxText(0, 0, 0, "x", 24);
-		trace("DSDIAG new FlxText OK");
-	}
-	catch (e:Dynamic) { trace("DSDIAG new FlxText FAIL " + e); }
-	try
-	{
-		var mode = BlendMode.ADD;
-		trace("DSDIAG BlendMode.ADD OK " + mode);
-	}
-	catch (e:Dynamic) { trace("DSDIAG BlendMode FAIL " + e); }
-}
 
 function onCreatePost()
 {

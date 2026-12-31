@@ -517,7 +517,7 @@ function onCreate() {try {
 
 	if (!ClientPrefs.data.lowQuality) {
 		bright_lighting = makeStageSprite(bg_pos[0], bg_pos[1], 'BRIGHTLIGHTS');
-		bright_lighting.blend = BlendMode.ADD;
+		bright_lighting.blend = 0;
 		bright_lighting.alpha = 0.05;
 		__dsSetZ(bright_lighting, 10);
 		bright_lighting.setGraphicSize(Std.int(bright_lighting.width * 1.2));
@@ -555,12 +555,12 @@ function onCreatePost() {
 
 	dark_lighting = new FlxSprite().makeGraphic(1300, 720, 0xFF843b00);
 	dark_lighting.cameras = [game.camHUD];
-	dark_lighting.blend = BlendMode.SUBTRACT;
+	dark_lighting.blend = 14;
 	dark_lighting.alpha = 0;
 	add(dark_lighting);
 
 	orange_lighting = new FlxSprite().makeGraphic(1300, 720, 0xFF003ed9);
-	orange_lighting.blend = BlendMode.SUBTRACT;
+	orange_lighting.blend = 14;
 	orange_lighting.cameras = [game.camHUD];
 	orange_lighting.alpha = 0;
 	add(orange_lighting);

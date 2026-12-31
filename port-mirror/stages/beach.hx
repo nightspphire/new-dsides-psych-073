@@ -608,7 +608,7 @@ function onCreate() {try {
 		                                                                                                    
 
 		var fuck = new FlxSprite().makeGraphic(1280 * 3, 720 * 3, 0xFF6b00be);
-		fuck.blend = BlendMode.SOFTLIGHT;
+		fuck.blend = 5;
 		fuck.alpha = 0.85;
 		fuck.scrollFactor.set();
 		fuck.screenCenter();
@@ -618,7 +618,7 @@ function onCreate() {try {
 
 		var fuck = new FlxSprite().makeGraphic(1280 * 3, 720 * 3, FlxColor.BLACK);
 		fuck.camera = game.camOther;
-		fuck.blend = BlendMode.SOFTLIGHT;
+		fuck.blend = 5;
 		fuck.alpha = 0.34;
 		fuck.scrollFactor.set();
 		fuck.screenCenter();

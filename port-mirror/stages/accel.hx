@@ -578,37 +578,37 @@ function onCreate() {try {
 		l5 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l5'));
 		l5.setScale(1.125, 1.125);
 		l5.scrollFactor.set(0.7, 0.6);
-		l5.blend = BlendMode.ADD;
+		l5.blend = 0;
 		add(l5);
 
 		l7 = new FlxSprite(-142, 225).loadGraphic(Paths.image('backgrounds/accel/l7'));
 		l7.setScale(1.125, 1.125);
 		l7.scrollFactor.set(0.7, 0.6);
-		l7.blend = BlendMode.ADD;
+		l7.blend = 0;
 		add(l7);
 
 		l6 = new FlxSprite(1164, 340).loadGraphic(Paths.image('backgrounds/accel/l6'));
 		l6.setScale(1.125, 1.125);
 		l6.scrollFactor.set(0.7, 0.6);
-		l6.blend = BlendMode.ADD;
+		l6.blend = 0;
 		add(l6);
 
 		l8 = new FlxSprite(850, 340).loadGraphic(Paths.image('backgrounds/accel/l8'));
 		l8.setScale(1.125, 1.125);
 		l8.scrollFactor.set(0.7, 0.6);
-		l8.blend = BlendMode.ADD;
+		l8.blend = 0;
 		add(l8);
 
 		bl = new FlxSprite().makeGraphic(4000, 2000, FlxColor.WHITE);
 		bl.alpha = 0;
 		bl.scrollFactor.set();
 		bl.screenCenter();
-		bl.blend = BlendMode.ADD;
+		bl.blend = 0;
 		add(bl);
 
 		redTricky = new FlxSprite(-1000, 340).loadGraphic(Paths.image('backgrounds/accel/stageGradient'));
 		                       
-		redTricky.blend = BlendMode.ADD;
+		redTricky.blend = 0;
 		redTricky.color = 0xffFF0000;
 		redTricky.setScale(2.25, 1.025);
 
@@ -617,7 +617,7 @@ function onCreate() {try {
 
 		lightTricky1 = new FlxSprite(-400, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
 		                       
-		lightTricky1.blend = BlendMode.ADD;
+		lightTricky1.blend = 0;
 		lightTricky1.setScale(1.5, 1.5);
 		lightTricky1.alpha = 0;
 		lightTricky1.color = 0xffFF0000;
@@ -625,7 +625,7 @@ function onCreate() {try {
 
 		lightTricky2 = new FlxSprite(1200, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
 		                       
-		lightTricky2.blend = BlendMode.ADD;
+		lightTricky2.blend = 0;
 		lightTricky2.setScale(1.5, 1.5);
 		lightTricky2.alpha = 0;
 		lightTricky2.color = 0xffFF0000;
@@ -633,7 +633,7 @@ function onCreate() {try {
 
 		whit = new FlxSprite().makeGraphic(4000, 2000, 0xFF00FFFF);
 		whit.alpha = 0;
-		whit.blend = BlendMode.ADD;
+		whit.blend = 0;
 		whit.scrollFactor.set();
 		whit.screenCenter();
 		add(whit);
@@ -647,25 +647,25 @@ function onCreate() {try {
 		l1 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l1'));
 		l1.setScale(1.125, 1.125);
 		l1.scrollFactor.set(0.7, 0.6);
-		l1.blend = BlendMode.ADD;
+		l1.blend = 0;
 		add(l1);
 
 		l3 = new FlxSprite(-830, 420).loadGraphic(Paths.image('backgrounds/accel/l3'));
 		l3.setScale(1.125, 1.125);
 		l3.scrollFactor.set(0.7, 0.6);
-		l3.blend = BlendMode.ADD;
+		l3.blend = 0;
 		add(l3);
 
 		l2 = new FlxSprite(1080, 500).loadGraphic(Paths.image('backgrounds/accel/l2'));
 		l2.setScale(1.125, 1.125);
 		l2.scrollFactor.set(0.7, 0.6);
-		l2.blend = BlendMode.ADD;
+		l2.blend = 0;
 		add(l2);
 
 		l4 = new FlxSprite(1460, 500).loadGraphic(Paths.image('backgrounds/accel/l4'));
 		l4.setScale(1.125, 1.125);
 		l4.scrollFactor.set(0.7, 0.6);
-		l4.blend = BlendMode.ADD;
+		l4.blend = 0;
 		add(l4);
 
 		for (i in [l1, l2, l3, l4, l5, l6, l7, l8]) {
@@ -708,7 +708,7 @@ function onCreate() {try {
 
 	yellow_sub = new FlxSprite().makeGraphic(1280, 720, 0xFFb26e0d);
 	yellow_sub.camera = game.camHUD;
-	yellow_sub.blend = BlendMode.SUBTRACT;
+	yellow_sub.blend = 14;
 	yellow_sub.alpha = 0.1;
 	add(yellow_sub);
 

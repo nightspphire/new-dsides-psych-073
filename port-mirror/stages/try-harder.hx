@@ -569,7 +569,7 @@ function onCreate() {try {
 		__dsSetZ(cooleffect, 998);
 		cooleffect.angle = 180;
 		cooleffect.shader = fogshader;
-		cooleffect.blend = BlendMode.ADD;
+		cooleffect.blend = 0;
 		__dsSetZ(cooleffect, 20);
 		cooleffect.antialiasing = true;
 		
@@ -661,7 +661,7 @@ function onCreate() {try {
 			fogtuah.scrollFactor.set(0.7, 0.7);
 			__dsSetZ(fogtuah, -5);
 			fogtuah.shader = cloud_shader;
-			fogtuah.blend = BlendMode.ADD;
+			fogtuah.blend = 0;
 			fogtuah.antialiasing = true;
 			add(fogtuah);
 		}
@@ -732,7 +732,7 @@ function onCreatePost() {
 		bust.setPosition(FlxG.width - (bust.width * 0.8), FlxG.height - (bust.height * 0.8));
 		bust.camera = game.camHUD;
 		bust.y += bust.height;
-		bust.blend = BlendMode.ADD;
+		bust.blend = 0;
 		__dsSetZ(bust, 0);
 		game.add(bust);
 

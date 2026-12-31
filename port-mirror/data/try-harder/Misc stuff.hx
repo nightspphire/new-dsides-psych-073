@@ -554,7 +554,7 @@ function onCreate() {try {
 	                          
 	addepic.scrollFactor.set(0, 0);
 	addepic.setGraphicSize(Std.int(bg.width * 2.0));
-	addepic.blend = BlendMode.ADD;
+	addepic.blend = 0;
 	addepic.alpha = 0;
 	add(addepic);
 
