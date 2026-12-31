@@ -776,10 +776,11 @@ def week_id_for(label: str, used: set) -> str:
     base = re.sub(r"[^a-z0-9]+", "", label.lower())
     if not base:
         base = "bonus"
-    w = base
+    # prefix so we never collide with Psych's built-in weeks (tutorial, week1..week7)
+    w = "ds-" + base
     i = 2
     while w in used:
-        w = f"{base}{i}"
+        w = f"ds-{base}{i}"
         i += 1
     used.add(w)
     return w

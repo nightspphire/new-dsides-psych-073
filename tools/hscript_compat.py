@@ -32,6 +32,8 @@ var __dsVideoEnds = [];
 
 function __dsNoop() { return null; }
 function __dsLane(n) { return 0; }
+function __dsZ(s) { return 0; }
+function __dsSetZ(s, v) { return v; }
 function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
@@ -427,6 +429,7 @@ ALWAYS_IMPORTS = [
     "flixel.text.FlxTextBorderStyle",
     "flixel.util.FlxAxes",
     "flixel.group.FlxSpriteGroup",
+    "flixel.system.FlxSound",
     "flixel.FlxObject",
     "flixel.math.FlxPoint",
     "flixel.math.FlxAngle",
@@ -899,6 +902,8 @@ RULES: List[Tuple[str, str]] = [
     (r"([A-Za-z_][\w\.]*)\.screenCenter\(FlxAxes\.Y\)", r"__dsCenterY(\1)"),
     (r"\.addAnimByPrefix\(", ".animation.addByPrefix("),
     # --- misc quirk fixes ---
+    (r"([A-Za-z_][\w\.]*)\.zIndex\b", r"__dsZ(\1)"),
+    (r"(?<![\w.])addCharacterToList\(", "__dsNoop("),
     (r"([A-Za-z_][\w\.]*)\.lane\b", r"__dsLane(\1)"),
     (r"([A-Za-z_][\w\.]*)\.play\(\)", r"__dsVideoPlay(\1)"),
     (r"(?<![\w.])(startCountdown|triggerEventNote|endSong)\(", r"game.\1("),
@@ -945,6 +950,10 @@ for _field, _expr in CONTROL_KEYS.items():
     RULES.append((rf"\bcontrols\.{_field}\b", _expr))
     RULES.append((rf"\bControls\.instance\.{_field}\b", _expr))
 RULES.append((r"\bControls\.instance\b", "null"))
+# FlxAxes enum is not resolvable by HScript imports in stock Psych; pass harmless ints
+RULES.append((r"\bFlxAxes\.XY\b", "0"))
+RULES.append((r"\bFlxAxes\.X\b", "1"))
+RULES.append((r"\bFlxAxes\.Y\b", "2"))
 
 # Statement-level cleanup: drop assignments of NMV-only HUD fields
 DROP_ASSIGN = re.compile(
@@ -1120,6 +1129,27 @@ def _wrap_function_body(code: str, funcname: str) -> str:
     return code[: open_idx + 1] + wrapped + code[close_idx:]
 
 
+ZINDEX_ASSIGN = re.compile(r"((?:[A-Za-z_][\w\.]*\.zIndex\s*=\s*)+)([^;\n]+);")
+
+
+def _rewrite_zindex(segs: List[Tuple[bool, str]]) -> List[Tuple[bool, str]]:
+    def repl(m: re.Match) -> str:
+        prefix = m.group(1)
+        value = m.group(2).strip()
+        names = re.findall(r"([A-Za-z_][\w\.]*)\.zIndex\s*=", prefix)
+        if not names:
+            return m.group(0)
+        return "; ".join(f"__dsSetZ({n}, {value})" for n in names) + ";"
+
+    out: List[Tuple[bool, str]] = []
+    for is_str, text in segs:
+        if is_str:
+            out.append((True, text))
+        else:
+            out.append((False, ZINDEX_ASSIGN.sub(repl, text)))
+    return out
+
+
 def convert(source: str, *, mode: str = "play") -> Script:
     """Convert NMV HScript source into Psych HScript.
 
@@ -1182,6 +1212,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
 
     # onLoad -> onCreate
     segs = _apply_rule(segs, r"\bfunction\s+onLoad\b", "function onCreate")
+    segs = _rewrite_zindex(segs)
 
     for pattern, repl in RULES:
         segs = _apply_rule(segs, pattern, repl)
