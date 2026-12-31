@@ -1,200 +1,44 @@
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
-ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:899: Tried to access a null variable setFloatArray
+wine: created the configuration directory '/home/runner/.wine'
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCwasapiPlayback_open: Device init failed: 0x80070490
+source/backend/Discord.hx:63: Discord Client initialized
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:101: version online: 1.0.4, your version: 0.7.3
+source/states/TitleState.hx:103: versions arent matching!
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:101: version online: 1.0.4, your version: 0.7.3
+source/states/TitleState.hx:103: versions arent matching!
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-tutorial.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week20.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week2monster.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week3.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week4.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-weekend1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-shitstop.png)
+source/states/LoadingState.hx:159: Setting asset folder to shared
+source/backend/Conductor.hx:124: new BPM map BUDDY []
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
+mods/new-dsides/stages/philly_truck.hx:662: __ds onCreate error: Null Function Pointer
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly_truck.hx
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/nene.hx
+mods/new-dsides/characters/darnell.hx:485: hello
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/darnell.hx
+ERROR (onStartCountdown) - mods/new-dsides/stages/philly_truck.hx:732: Tried to access a null variable alpha
+ERROR (onCreatePost) - mods/new-dsides/characters/nene.hx:530: Unknown variable: SPECDIRECTION
+ERROR (onSongStart) - mods/new-dsides/characters/nene.hx:561: Tried to access a null variable visible
