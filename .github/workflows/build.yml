@@ -7,6 +7,7 @@ on:
       - "tools/**"
       - "source/**"
       - ".github/workflows/build.yml"
+      - ".github/workflows/validate.yml"
   workflow_dispatch:
 
 permissions:

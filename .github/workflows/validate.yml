@@ -32,12 +32,17 @@ jobs:
           mkdir -p psychrun validation tmp_mod
           curl -L --retry 3 -o psych.zip https://github.com/ShadowMario/FNF-PsychEngine/releases/download/0.7.3/PsychEngine-Windows64.zip
           unzip -q psych.zip -d psychrun
-          ls psychrun | head -30
+          find psychrun -maxdepth 3 | head -60
+          EXE=$(find psychrun -maxdepth 4 -iname 'PsychEngine.exe' | head -n 1)
+          EXEDIR=$(dirname "$EXE")
+          echo "EXE=$EXE EXEDIR=$EXEDIR"
+          echo "EXEDIR=$EXEDIR" >> "$GITHUB_ENV"
           gh release download latest --pattern new-dsides.zip --dir . --clobber
           unzip -q new-dsides.zip -d tmp_mod
-          mkdir -p psychrun/mods/new-dsides
-          cp -r tmp_mod/new-dsides/. psychrun/mods/new-dsides/
-          ls psychrun/mods/new-dsides | head -20
+          mkdir -p "$EXEDIR/mods/new-dsides"
+          cp -r tmp_mod/new-dsides/. "$EXEDIR/mods/new-dsides/"
+          ls "$EXEDIR" | head -30
+          ls "$EXEDIR/mods/new-dsides" | head -30
 
       - name: Run under Wine with Xvfb and capture screenshots
         run: |
@@ -48,36 +53,33 @@ jobs:
           export DISPLAY=:99
           openbox >/dev/null 2>&1 &
           sleep 1
-          cd psychrun
-          EXE=""
-          if [ -f PsychEngine.exe ]; then EXE=PsychEngine.exe; else EXE=$(find . -maxdepth 2 -iname '*.exe' | head -n 1); fi
-          echo "running $EXE"
-          wine64 "$EXE" > ../validation/wine.log 2>&1 &
+          cd "$EXEDIR"
+          wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine.log" 2>&1 &
           WINE_PID=$!
           for i in $(seq 1 30); do
             if xdotool search --onlyvisible --name "Psych" >/dev/null 2>&1; then break; fi
             sleep 3
           done
-          sleep 12
-          import -window root ../validation/00_title.png || true
+          sleep 15
+          import -window root "$GITHUB_WORKSPACE/validation/00_title.png" || true
           WID=$(xdotool search --onlyvisible --name "Psych" | head -n 1)
           echo "window: $WID"
           xdotool windowactivate --sync "$WID" || true
           sleep 1
           xdotool key Return; sleep 4
-          import -window root ../validation/01_mainmenu.png || true
+          import -window root "$GITHUB_WORKSPACE/validation/01_mainmenu.png" || true
           xdotool key Return; sleep 5
-          import -window root ../validation/02_storymenu.png || true
-          xdotool key Return; sleep 12
-          import -window root ../validation/03_gameplay_early.png || true
-          sleep 10
-          import -window root ../validation/04_gameplay.png || true
+          import -window root "$GITHUB_WORKSPACE/validation/02_storymenu.png" || true
+          xdotool key Return; sleep 14
+          import -window root "$GITHUB_WORKSPACE/validation/03_gameplay_early.png" || true
+          sleep 12
+          import -window root "$GITHUB_WORKSPACE/validation/04_gameplay.png" || true
           xdotool key Escape; sleep 2
-          import -window root ../validation/05_pause.png || true
+          import -window root "$GITHUB_WORKSPACE/validation/05_pause.png" || true
           kill $WINE_PID || true
           sleep 2
-          tail -n 120 ../validation/wine.log > ../validation/wine_tail.txt || true
-          ls -la ../validation
+          tail -n 120 "$GITHUB_WORKSPACE/validation/wine.log" > "$GITHUB_WORKSPACE/validation/wine_tail.txt" || true
+          ls -la "$GITHUB_WORKSPACE/validation"
 
       - name: Commit validation artifacts
         run: |
