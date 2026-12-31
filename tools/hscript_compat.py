@@ -1,0 +1,985 @@
+#!/usr/bin/env python3
+"""Convert NightmareVision HScript files into Psych Engine 0.7.3 HScript.
+
+The converter works on source text with a small lexer that keeps string
+literals untouched while comments are dropped and code is rewritten.
+Every converted script gets a compatibility prelude (helper functions such as
+``__dsWait``, ``__dsModFuncOnce``, ``__dsPlayAnim`` ...) that mimics the NMV
+engine API on top of stock Psych Engine 0.7.3.
+"""
+from __future__ import annotations
+
+import re
+from typing import Callable, List, Tuple
+
+# ---------------------------------------------------------------------------
+# Compatibility prelude (HScript). Vars first so closures capture them.
+# ---------------------------------------------------------------------------
+PRELUDE = r'''
+// ===== D-Sides Psych 0.7.3 compatibility layer (generated) =====
+var __dsInitialZoom = game.defaultCamZoom;
+var __dsStore = getVar("__ds_store");
+if (__dsStore == null) {
+	__dsStore = { completed: [], missNames: [], missVals: [] };
+	setVar("__ds_store", __dsStore);
+}
+var __dsRestarting = false;
+var __dsModQueue = [];
+var __dsModTimer = null;
+var __dsAnimWatchers = [];
+var __dsAnimTimer = null;
+
+function __dsNoop() { return null; }
+function __dsLane(n) { return 0; }
+function __dsSongName() { return PlayState.SONG.song.toLowerCase(); }
+function __dsDefaultZoom() { return __dsInitialZoom; }
+function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
+function __dsRatingGroup() { return { members: [] }; }
+
+function __dsWait(t, cb) {
+	new FlxTimer().start(t, function(tm) {
+		try { cb(tm, tm); } catch(e:Dynamic) {}
+	}, 1);
+}
+
+function __dsPlayAnim(s, name, ?force, ?rev, ?frame) {
+	if (s == null) return;
+	try { s.playAnim(name, force == true, rev == true, frame == null ? 0 : frame); }
+	catch(e:Dynamic) {
+		try { s.animation.play(name, force == true); } catch(e2:Dynamic) {}
+	}
+}
+
+function __dsPlayAnimForDuration(c, name, dur, ?force) {
+	if (c == null) return;
+	__dsPlayAnim(c, name, force == true);
+	try { c.specialAnim = true; } catch(e:Dynamic) {}
+	new FlxTimer().start(dur, function(t) {
+		if (c == null) return;
+		try { c.specialAnim = false; } catch(e2:Dynamic) {}
+		__dsDance(c);
+	}, 1);
+}
+
+function __dsDance(s, ?force) {
+	if (s == null) return;
+	try { s.dance(); } catch(e:Dynamic) {
+		try { s.animation.play("idle", true); } catch(e2:Dynamic) {}
+	}
+}
+
+function __dsCanDance(s) {
+	if (s == null) return false;
+	try { return !s.skipDance; } catch(e:Dynamic) { return true; }
+}
+
+function __dsAnimSuffix(c) { return ""; }
+
+function __dsCurFrame(c) {
+	if (c == null) return 0;
+	try { return c.animation.curAnim.curFrame; } catch(e:Dynamic) {}
+	try { return c.atlas.anim.curFrame; } catch(e2:Dynamic) {}
+	return 0;
+}
+
+function __dsAnimName(c) {
+	if (c == null) return "";
+	try { return c.getAnimationName(); } catch(e:Dynamic) {}
+	try { return c.animation.curAnim.name; } catch(e2:Dynamic) {}
+	return "";
+}
+
+function __dsHasAnim(c, n) {
+	if (c == null) return false;
+	try { return c.animOffsets.exists(n); } catch(e:Dynamic) {}
+	try { return c.animation.exists(n); } catch(e2:Dynamic) {}
+	return false;
+}
+
+function __dsAnimDone(c) {
+	if (c == null) return false;
+	try { if (c.isAnimationFinished()) return true; } catch(e:Dynamic) {}
+	try { if (c.animation != null && c.animation.finished) return true; } catch(e2:Dynamic) {}
+	return false;
+}
+
+function __dsEnsureAnimTimer() {
+	if (__dsAnimTimer == null) {
+		__dsAnimTimer = new FlxTimer().start(0.02, function(t) { __dsTickAnims(); }, 0);
+	}
+}
+
+function __dsTickAnims() {
+	try {
+		var remain = [];
+		var fire = [];
+		for (w in __dsAnimWatchers) {
+			if (w.c != null && __dsAnimDone(w.c)) fire.push(w); else remain.push(w);
+		}
+		__dsAnimWatchers = remain;
+		for (w in fire) {
+			try { w.cb(w.c, null); } catch(e:Dynamic) {}
+		}
+	} catch(e2:Dynamic) {}
+}
+
+function __dsWatchAnim(c, once, cb) {
+	__dsAnimWatchers.push({ c: c, once: once, cb: cb });
+	__dsEnsureAnimTimer();
+}
+
+function __dsClearWatch(c) {
+	var keep = [];
+	for (w in __dsAnimWatchers) { if (w.c != c) keep.push(w); }
+	__dsAnimWatchers = keep;
+}
+
+function __dsHealthColour(c) {
+	try {
+		var arr = c.healthColorArray;
+		if (arr != null && arr.length > 2) return FlxColor.fromRGB(arr[0], arr[1], arr[2]);
+	} catch(e:Dynamic) {}
+	return 0xFFFFFFFF;
+}
+
+function __dsSetHealthColour(c, v) {
+	try {
+		c.healthColorArray = [((v >> 16) & 255), ((v >> 8) & 255), (v & 255)];
+		game.reloadHealthBarColors();
+	} catch(e:Dynamic) {}
+}
+
+function __dsSetBGOffset(bar, x, y) { return bar; }
+
+function __dsFileGet(path) {
+	try { return File.getContent(path); } catch(e:Dynamic) { return null; }
+}
+
+function __dsFileExists(path) {
+	try { return FileSystem.exists(path); } catch(e:Dynamic) { return false; }
+}
+
+function __dsPlayMusic(name) {
+	try { FlxG.sound.playMusic(Paths.music(name), 1, true); } catch(e:Dynamic) {}
+}
+
+function __dsGetOption(name) {
+	if (name == "Jumpscares" || name == "jumpscares") return true;
+	return false;
+}
+
+function __dsInitScript(name) {
+	try {
+		if (StringTools.endsWith(name, ".hx")) name = name.substr(0, name.length - 3);
+		game.initHScript(Paths.modFolders(name + ".hx"));
+	} catch(e:Dynamic) {}
+}
+
+function __dsField(id) {
+	return { ID: id, inControl: true, playerControls: true, underlayAlphaMult: 1, owner: null, notes: [] };
+}
+
+function __dsCharCamPos(c) {
+	if (c == null) return { x: 640, y: 360 };
+	try {
+		var p = c.getMidpoint();
+		return { x: p.x, y: p.y - 100 };
+	} catch(e:Dynamic) {}
+	return { x: 640, y: 360 };
+}
+
+function __dsSnapCam(x, y, ?lock) {
+	try {
+		game.camFollow.setPosition(x, y);
+		FlxG.camera.snapToTarget();
+		if (lock == true) game.isCameraOnForcedPos = true;
+	} catch(e:Dynamic) {}
+}
+
+function __dsMoveCamSection() {
+	try { game.moveCameraSection(); } catch(e:Dynamic) {}
+}
+
+function __dsRefreshZ(g) {
+	try {
+		if (g == null) return;
+		var arr = g.members;
+		if (arr == null) arr = g;
+		arr.sort(function(a, b) {
+			var az = 0;
+			var bz = 0;
+			try { az = a.zIndex; } catch(e:Dynamic) {}
+			try { bz = b.zIndex; } catch(e2:Dynamic) {}
+			if (az == null) az = 0;
+			if (bz == null) bz = 0;
+			if (az < bz) return -1;
+			if (az > bz) return 1;
+			return 0;
+		});
+	} catch(e3:Dynamic) {}
+}
+
+function __dsHudAdd(spr) {
+	try { spr.cameras = [game.camHUD]; } catch(e:Dynamic) {}
+	try { game.add(spr); } catch(e2:Dynamic) {}
+	return spr;
+}
+
+function __dsHudRemove(spr) {
+	try { game.remove(spr); } catch(e:Dynamic) {}
+	return spr;
+}
+
+function __dsHudInsert(idx, spr) {
+	try { spr.cameras = [game.camHUD]; } catch(e:Dynamic) {}
+	try { game.insert(idx, spr); } catch(e2:Dynamic) { try { game.add(spr); } catch(e3:Dynamic) {} }
+	return spr;
+}
+
+function __dsNewShader(name) {
+	try {
+		var content = File.getContent(Paths.modFolders("shaders/" + name + ".frag"));
+		return new FlxRuntimeShader(content);
+	} catch(e:Dynamic) {}
+	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return null;
+}
+
+function __dsLoadAtlas(spr, path) {
+	try {
+		var xml = Paths.modFolders("images/" + path + ".xml");
+		if (FileSystem.exists(xml)) spr.frames = Paths.getAtlas(path);
+		else spr.loadGraphic(Paths.image(path));
+	} catch(e:Dynamic) {}
+	return spr;
+}
+
+function __dsSpriteAtlas(x, y, path) {
+	return __dsLoadAtlas(new FlxSprite(x, y), path);
+}
+
+function __dsSetFrames(s, f) {
+	try { s.frames = f; } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsAddOffset(s, name, ox, oy) {
+	try { s.addOffset(name, ox, oy); } catch(e:Dynamic) {}
+}
+
+function __dsModEnsure() {
+	if (__dsModTimer == null) {
+		__dsModTimer = new FlxTimer().start(0.02, function(t) { __dsModTick(); }, 0);
+	}
+}
+
+function __dsModTick() {
+	try {
+		var cs = Conductor.getStep(Conductor.songPosition);
+		var keep = [];
+		var fire = [];
+		for (q in __dsModQueue) {
+			if (q.done) continue;
+			if (cs >= q.step) { q.done = true; fire.push(q); } else keep.push(q);
+		}
+		__dsModQueue = keep;
+		for (q in fire) {
+			try { q.cb(q.step, cs); } catch(e:Dynamic) {}
+		}
+	} catch(e2:Dynamic) {}
+}
+
+function __dsModFuncOnce(step, cb) {
+	__dsModQueue.push({ step: step, cb: cb, done: false });
+	__dsModEnsure();
+}
+
+function __dsModFunc(step, cb) { __dsModFuncOnce(step, cb); }
+function __dsModSetValue(name, value, ?duration) {}
+function __dsModSet(step, name, value, ?field) {}
+function __dsModSetP(step, name, value, ?field) {}
+function __dsModEase(s1, s2, name, value, ?ease, ?field) {}
+function __dsModEaseP(s1, s2, name, value, ?ease, ?field) {}
+function __dsModGetValue(name) { return 0; }
+
+function __dsStoreFind(list, key) {
+	for (i in 0...list.length) {
+		if (list[i] == key) return i;
+	}
+	return -1;
+}
+
+function __dsHasCompleted(song) { return __dsStoreFind(__dsStore.completed, song) != -1; }
+function __dsAddCompleted(song) { if (!__dsHasCompleted(song)) __dsStore.completed.push(song); }
+
+function __dsGetMiss(song) {
+	var i = __dsStoreFind(__dsStore.missNames, song);
+	if (i == -1) return 999;
+	return __dsStore.missVals[i];
+}
+
+function __dsSetMiss(song, misses) {
+	var i = __dsStoreFind(__dsStore.missNames, song);
+	if (i == -1) {
+		__dsStore.missNames.push(song);
+		__dsStore.missVals.push(misses);
+	} else {
+		__dsStore.missVals[i] = misses;
+	}
+}
+
+function __dsMakeCard(txt) {
+	try {
+		var t = new FlxText(20, FlxG.height, 0, "" + txt, 24);
+		t.color = FlxColor.WHITE;
+		t.antialiasing = true;
+		return t;
+	} catch(e:Dynamic) {}
+	return null;
+}
+
+function __dsPluginCall(plugin, func, ?args) {
+	if (func == "loadJson") return null;
+	if (func == "get") return false;
+	if (func == "menuIntroCard") return __dsMakeCard("Game Over");
+	if (func == "makeCard") { try { return __dsMakeCard(args[0]); } catch(e:Dynamic) {} return null; }
+	if (func == "getP1Percent" || func == "getV1Percent") return 0;
+	return null;
+}
+// ===== end compatibility layer =====
+'''
+
+ALWAYS_IMPORTS = [
+    "flixel.text.FlxText",
+    "flixel.group.FlxSpriteGroup",
+    "flixel.FlxObject",
+    "flixel.math.FlxPoint",
+    "flixel.math.FlxAngle",
+    "openfl.display.BlendMode",
+]
+
+IMPORT_MAP = {
+    "funkin.utils.CoolUtil": "backend.CoolUtil",
+    "funkin.backend.Difficulty": "backend.Difficulty",
+    "funkin.backend.Conductor": "backend.Conductor",
+}
+
+DROP_IMPORT_PREFIXES = (
+    "funkin.",
+    "animate.",
+    "hxcodec.",
+    "lime.",
+)
+
+LEFT_OVER_PATTERNS = [
+    r"\bModPlugin\b",
+    r"\bmodManager\b",
+    r"\bplayHUD\b",
+    r"\bFunkinAssets\b",
+    r"\bFunkinSound\b",
+    r"\bFunkinVideoSprite\b",
+    r"\bRGBSprite\b",
+    r"\bNoteUtil\b",
+    r"\bPlayField\b",
+    r"\bScriptConstants\b",
+    r"\bControls\.",
+    r"\bgetFieldFromID\b",
+    r"\bgetCharacterCameraPos\b",
+    r"\bsnapCamToPos\b",
+    r"\bstageData\b",
+    r"\bnewShader\b",
+    r"\bFlxTimer\.wait\b",
+    r"\bBopper\b",
+    r"\bdebugPrint\b",
+    r"\bopenSubState\b",
+    r"\bHScriptSubstate\b",
+    r"\bWindowUtil\b",
+    r"\bDiscordClient\b",
+    r"\bFunkinScript\b",
+]
+
+
+class Script(str):
+    """String subclass carrying conversion notes."""
+
+    notes: List[str]
+
+
+def _segments(src: str) -> List[Tuple[bool, str]]:
+    """Split source into (is_string, text). Comments are blanked out."""
+    segs: List[Tuple[bool, str]] = []
+    buf: List[str] = []
+    i = 0
+    n = len(src)
+
+    def flush() -> None:
+        if buf:
+            segs.append((False, "".join(buf)))
+            buf.clear()
+
+    while i < n:
+        c = src[i]
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            flush()
+            j = src.find("\n", i)
+            if j == -1:
+                j = n
+            segs.append((False, " " * (j - i)))
+            i = j
+        elif c == "/" and i + 1 < n and src[i + 1] == "*":
+            flush()
+            j = src.find("*/", i + 2)
+            if j == -1:
+                j = n - 2
+            segs.append((False, re.sub(r"[^\n]", " ", src[i : j + 2])))
+            i = j + 2
+        elif c in ('"', "'"):
+            flush()
+            q = c
+            j = i + 1
+            while j < n:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == q:
+                    j += 1
+                    break
+                j += 1
+            segs.append((True, src[i:j]))
+            i = j
+        else:
+            buf.append(c)
+            i += 1
+    flush()
+    return segs
+
+
+def _join(segs: List[Tuple[bool, str]]) -> str:
+    return "".join(t for _, t in segs)
+
+
+def _apply_rule(segs: List[Tuple[bool, str]], pattern: str, repl: str, count: int = 0) -> List[Tuple[bool, str]]:
+    rx = re.compile(pattern)
+    out: List[Tuple[bool, str]] = []
+    for is_str, text in segs:
+        if is_str:
+            out.append((True, text))
+        else:
+            out.append((False, rx.sub(repl, text, count=count) if count else rx.sub(repl, text)))
+    return out
+
+
+def _convert_string_interpolation(src: str) -> str:
+    """Convert Haxe ${...} string interpolation into concatenation."""
+    out: List[str] = []
+    i = 0
+    n = len(src)
+    while i < n:
+        c = src[i]
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            j = src.find("\n", i)
+            if j == -1:
+                j = n
+            out.append(src[i:j])
+            i = j
+        elif c == "/" and i + 1 < n and src[i + 1] == "*":
+            j = src.find("*/", i + 2)
+            if j == -1:
+                j = n - 2
+            out.append(src[i : j + 2])
+            i = j + 2
+        elif c in ('"', "'"):
+            q = c
+            j = i + 1
+            while j < n:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == q:
+                    j += 1
+                    break
+                j += 1
+            lit = src[i:j]
+            if "${" in lit:
+                out.append(_split_interp(lit, q))
+            else:
+                out.append(lit)
+            i = j
+        else:
+            out.append(c)
+            i += 1
+    return "".join(out)
+
+
+def _split_interp(lit: str, quote: str) -> str:
+    body = lit[1:-1]
+    parts: List[str] = []
+    text_buf: List[str] = []
+    i = 0
+    n = len(body)
+
+    def flush_text() -> None:
+        if text_buf:
+            raw = "".join(text_buf)
+            raw = raw.replace("\\" + quote, quote).replace('\\"', '"').replace("\\'", "'")
+            parts.append('"' + raw.replace("\\", "\\\\").replace('"', '\\"') + '"')
+            text_buf.clear()
+
+    while i < n:
+        if body[i] == "\\" and i + 1 < n and body[i + 1] == "$":
+            # escaped dollar
+            text_buf.append("$")
+            i += 2
+            continue
+        if body[i] == "$" and i + 1 < n and body[i + 1] == "{":
+            flush_text()
+            depth = 1
+            j = i + 2
+            while j < n and depth > 0:
+                ch = body[j]
+                if ch in ('"', "'"):
+                    qq = ch
+                    j += 1
+                    while j < n:
+                        if body[j] == "\\":
+                            j += 2
+                            continue
+                        if body[j] == qq:
+                            j += 1
+                            break
+                        j += 1
+                    continue
+                if ch == "{":
+                    depth += 1
+                elif ch == "}":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                j += 1
+            expr = body[i + 2 : j]
+            parts.append("(" + expr + ")")
+            i = j + 1
+            continue
+        text_buf.append(body[i])
+        i += 1
+    flush_text()
+    if not parts:
+        return '""'
+    # Ensure string concatenation starts with a string
+    if parts and not parts[0].startswith('"'):
+        parts.insert(0, '""')
+    return "(" + " + ".join(parts) + ")"
+
+
+def _rewrite_method_calls(src: str, method: str, helper: str) -> str:
+    """Rewrite ``receiver.method(args)`` -> ``helper(receiver, args)`` with balanced parens.
+
+    Strings and comments are skipped while scanning the source.
+    """
+    out = []
+    i = 0
+    n = len(src)
+    needle = "." + method + "("
+    while i < n:
+        c = src[i]
+        if c == "/" and i + 1 < n and src[i + 1] == "/":
+            j = src.find("\n", i)
+            if j == -1:
+                j = n
+            out.append(src[i:j])
+            i = j
+            continue
+        if c == "/" and i + 1 < n and src[i + 1] == "*":
+            j = src.find("*/", i + 2)
+            if j == -1:
+                j = n - 2
+            out.append(src[i : j + 2])
+            i = j + 2
+            continue
+        if c in ('"', "'"):
+            q = c
+            j = i + 1
+            while j < n:
+                if src[j] == "\\":
+                    j += 2
+                    continue
+                if src[j] == q:
+                    j += 1
+                    break
+                j += 1
+            out.append(src[i:j])
+            i = j
+            continue
+        if src.startswith(needle, i):
+            # find receiver start (walk back)
+            j = i - 1
+            while j >= 0 and src[j] in " \t":
+                j -= 1
+            start = j + 1
+            if j >= 0 and src[j] == ")":
+                depth = 1
+                j -= 1
+                while j >= 0 and depth > 0:
+                    if src[j] == ")":
+                        depth += 1
+                    elif src[j] == "(":
+                        depth -= 1
+                    j -= 1
+                # consume constructor/function name before '('
+                while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
+                    j -= 1
+                # consume leading 'new'
+                k = j
+                while k >= 0 and src[k] in " \t":
+                    k -= 1
+                if k >= 2 and src[max(0, k - 2) : k + 1] == "new":
+                    j = k - 3
+                start = j + 1
+            else:
+                while j >= 0 and (src[j].isalnum() or src[j] in "_$."):
+                    j -= 1
+                start = j + 1
+            # find end of args
+            k = i + len(needle)
+            depth = 1
+            while k < n and depth > 0:
+                ch = src[k]
+                if ch in ('"', "'"):
+                    q = ch
+                    k += 1
+                    while k < n:
+                        if src[k] == "\\":
+                            k += 2
+                            continue
+                        if src[k] == q:
+                            break
+                        k += 1
+                elif ch == "(":
+                    depth += 1
+                elif ch == ")":
+                    depth -= 1
+                    if depth == 0:
+                        break
+                k += 1
+            receiver = src[start:i].strip()
+            args = src[i + len(needle) : k]
+            if receiver:
+                out.append(f"{helper}({receiver}, {args})" if args.strip() else f"{helper}({receiver})")
+                i = k + 1
+                continue
+        out.append(c)
+        i += 1
+    return "".join(out)
+
+
+def _strip_typedefs_text(code: str) -> str:
+    result: List[str] = []
+    i = 0
+    n = len(code)
+    pat = re.compile(r"\btypedef\b")
+    while True:
+        m = pat.search(code, i)
+        if not m:
+            result.append(code[i:])
+            break
+        result.append(code[i : m.start()])
+        j = m.end()
+        depth = 0
+        k = j
+        found = False
+        while k < n:
+            ch = code[k]
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+                if depth == 0:
+                    k += 1
+                    if k < n and code[k] == ";":
+                        k += 1
+                    found = True
+                    break
+            elif ch == ";" and depth == 0:
+                k += 1
+                found = True
+                break
+            k += 1
+        if not found:
+            k = n
+        result.append(re.sub(r"[^\n]", " ", code[m.start() : k]))
+        i = k
+    return "".join(result)
+
+
+def _strip_typedefs(segs: List[Tuple[bool, str]]) -> List[Tuple[bool, str]]:
+    return _segments(_strip_typedefs_text(_join(segs)))
+
+
+RULES: List[Tuple[str, str]] = [
+    # --- script constants ---
+    (r"\bScriptConstants\.STOP_FUNC\b", "Function_Stop"),
+    (r"\bScriptConstants\.CONTINUE_FUNC\b", "Function_Continue"),
+    (r"\bScriptConstants\.", "Function_"),
+    # --- NMV backend helpers ---
+    (r"\bModPlugin\.instance\.callOnPlugin\(", "__dsPluginCall("),
+    (r"\bFunkinAssets\.getContent\(", "__dsFileGet("),
+    (r"\bFunkinAssets\.exists\(", "__dsFileExists("),
+    (r"\bFunkinSound\.playMusic\(", "__dsPlayMusic("),
+    (r"\bPaths\.sanitize\(", "Paths.formatToSongPath("),
+    (r"\bPaths\.UI_PREFIX\b", '"UI/game/HUD/"'),
+    (r"\bgetOption\(", "__dsGetOption("),
+    (r"\binitScript\(", "__dsInitScript("),
+    (r"\bgetFieldFromID\(", "__dsField("),
+    (r"\bgetCharacterCameraPos\(", "__dsCharCamPos("),
+    (r"\bsnapCamToPos\(", "__dsSnapCam("),
+    (r"\bnewShader\(", "__dsNewShader("),
+    (r"\bFlxTimer\.wait\(", "__dsWait("),
+    (r"\bmoveCameraSection\(", "__dsMoveCamSection("),
+    (r"\brefreshZ\(", "__dsRefreshZ("),
+    (r"\bmodManager\.queueFuncOnce\(", "__dsModFuncOnce("),
+    (r"\bmodManager\.queueEaseP\(", "__dsModEaseP("),
+    (r"\bmodManager\.queueEase\(", "__dsModEase("),
+    (r"\bmodManager\.queueSetP\(", "__dsModSetP("),
+    (r"\bmodManager\.queueSet\(", "__dsModSet("),
+    (r"\bmodManager\.queueFunc\(", "__dsModFunc("),
+    (r"\bmodManager\.setValue\(", "__dsModSetValue("),
+    (r"\bmodManager\.getValue\(", "__dsModGetValue("),
+    # --- audio wrappers ---
+    (r"\bPlayState\.instance\.audio\.inst\b", "game.inst"),
+    (r"\bPlayState\.instance\.audio\.playerVocals\b", "game.vocals"),
+    (r"\bPlayState\.instance\.audio\.opponentVocals\b", "game.opponentVocals"),
+    (r"\bPlayState\.instance\.audio\.(?:pause|resume|stop)\(\)", "__dsNoop()"),
+    (r"\bgame\.audio\.inst\b", "game.inst"),
+    (r"\baudio\.inst\b", "game.inst"),
+    (r"\baudio\.playerVocals\b", "game.vocals"),
+    (r"\baudio\.opponentVocals\b", "game.opponentVocals"),
+    (r"\baudio\.(?:pause|resume|stop)\(\)", "__dsNoop()"),
+    (r"\bvocals\.opponentVocals\b", "game.opponentVocals"),
+    (r"\bvocals\.playerVocals\b", "game.vocals"),
+    # --- stage / playHUD ---
+    (r"\bPlayState\.instance\.stage\.stageData\b", "__dsStageData()"),
+    (r"\bPlayState\.instance\.stage\b", "game"),
+    (r"\bPlayState\.instance\.playHUD\b", "game"),
+    (r"\bPlayState\.camHUD\b", "game.camHUD"),
+    (r"\bstage\.stageData\b", "__dsStageData()"),
+    (r"\bplayHUD\.healthBar\b", "game.healthBar"),
+    (r"\bplayHUD\.timeBar\b", "game.timeBar"),
+    (r"\bplayHUD\.timeTxt\b", "game.timeTxt"),
+    (r"\bplayHUD\.scoreTxt\b", "game.scoreTxt"),
+    (r"\bplayHUD\.iconP1\b", "game.iconP1"),
+    (r"\bplayHUD\.iconP2\b", "game.iconP2"),
+    (r"\bplayHUD\.ratingNumGroup\b", "__dsRatingGroup()"),
+    (r"\bplayHUD\.add\(", "__dsHudAdd("),
+    (r"\bplayHUD\.remove\(", "__dsHudRemove("),
+    (r"\bplayHUD\.insert\(", "__dsHudInsert("),
+    (r"\bplayHUD\.flipBar\(", "__dsNoop("),
+    (r"\bplayHUD\b", "game"),
+    (r"([A-Za-z_][\w\.]*)\.setBGOffset\(", r"__dsSetBGOffset(\1, "),
+    # --- ClientPrefs ---
+    (r"\bClientPrefs\.modcharts\b", "true"),
+    (r"\bClientPrefs\.mechanics\b", "true"),
+    (r"\bClientPrefs\.quants\b", "false"),
+    (r"\bClientPrefs\.streamedMusic\b", "false"),
+    (r"\bClientPrefs\.inDevMode\b", "false"),
+    (r"\bClientPrefs\.camFollowsCharacters\b", "true"),
+    (r"\bClientPrefs\.globalAntialiasing\b", "ClientPrefs.data.antialiasing"),
+    (r"\bClientPrefs\.flush\(\)", "ClientPrefs.saveSettings()"),
+    (r"\bClientPrefs\.load\(\)", "ClientPrefs.loadPrefs()"),
+    (
+        r"\bClientPrefs\.(?!data\b|defaultData\b|keyBinds\b|gamepadBinds\b|defaultKeys\b|defaultButtons\b|saveSettings\b|loadPrefs\b|getGameplaySetting\b|resetKeys\b|clearInvalidKeys\b|loadDefaultKeys\b|reloadVolumeKeys\b|toggleVolumeKeys\b)([A-Za-z_]\w*)",
+        r"ClientPrefs.data.\1",
+    ),
+    # --- save data ---
+    (r"\bFlxG\.save\.data\.completedSongs\.push\(", "__dsAddCompleted("),
+    (r"\bFlxG\.save\.data\.completedSongs\.contains\(", "__dsHasCompleted("),
+    (r"\bFlxG\.save\.data\.missTracker\.get\(", "__dsGetMiss("),
+    (r"\bFlxG\.save\.data\.missTracker\.set\(", "__dsSetMiss("),
+    (r"\bFlxG\.save\.data\.restarting\b", "__dsRestarting"),
+    (r"\bFlxG\.save\.flush\(\)", "ClientPrefs.saveSettings()"),
+    # --- Character API ---
+    (r"([A-Za-z_][\w\.]*)\.onAnimationFinish\.addOnce\(", r"__dsWatchAnim(\1, true, "),
+    (r"([A-Za-z_][\w\.]*)\.onAnimationFinish\.add\(", r"__dsWatchAnim(\1, false, "),
+    (r"([A-Za-z_][\w\.]*)\.onAnimationFinish\.removeAll\(\)", r"__dsClearWatch(\1)"),
+    (r"([A-Za-z_][\w\.]*)\.onAnimationFinish\.remove\(", r"__dsNoop("),
+    (r"([A-Za-z_][\w\.]*)\.hasAnim\(", r"__dsHasAnim(\1, "),
+    (r"\.finishAnimation\(\)", ".finishAnimation()"),
+    (r"\.finishAnim\(\)", ".finishAnimation()"),
+    (r"([A-Za-z_][\w\.]*)\.getAnimName\(\)", r"__dsAnimName(\1)"),
+    (r"([A-Za-z_][\w\.]*)\.healthColour\s*=\s*([^;\n]+);", r"__dsSetHealthColour(\1, \2);"),
+    (r"([A-Za-z_][\w\.]*)\.healthColour\b", r"__dsHealthColour(\1)"),
+    (r"\.canDance\s*=\s*false\b", ".skipDance = true"),
+    (r"\.canDance\s*=\s*true\b", ".skipDance = false"),
+    (r"([A-Za-z_][\w\.]*)\.canDance\b", r"(!__dsCanDance(\1))"),
+    (r"\.animSuffix\s*=", ".idleSuffix ="),
+    (r"([A-Za-z_][\w\.]*)\.animSuffix\b", r"__dsAnimSuffix(\1)"),
+    (r"([A-Za-z_][\w\.]*)\.animCurFrame\b", r"__dsCurFrame(\1)"),
+    (r"(iconP1|iconP2)\.characterName\b", r"\1.getCharacter()"),
+    # --- Bopper (becomes FlxSprite) ---
+    (r"new Bopper\s*\(", "new FlxSprite("),
+    (r"\.addAnimByPrefix\(", ".animation.addByPrefix("),
+    # --- misc quirk fixes ---
+    (r"([A-Za-z_][\w\.]*)\.lane\b", r"__dsLane(\1)"),
+    (r"(?<![\w.])(startCountdown|triggerEventNote|endSong)\(", r"game.\1("),
+]
+
+# Statement-level cleanup: drop assignments of NMV-only HUD fields
+DROP_ASSIGN = re.compile(
+    r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale)\s*=\s*[^;\n]+;[ \t]*"
+)
+
+FIELD_PREFIX_NAMES = [
+    "boyfriend",
+    "boyfriendGroup",
+    "dad",
+    "dadGroup",
+    "gf",
+    "gfGroup",
+    "camFollow",
+    "camHUD",
+    "camGame",
+    "camOther",
+    "defaultCamZoom",
+    "isCameraOnForcedPos",
+    "camZooming",
+    "camZoomingMult",
+    "camZoomingDecay",
+    "skipCountdown",
+    "persistentUpdate",
+    "persistentDraw",
+    "canPause",
+    "inCutscene",
+    "introSoundsSuffix",
+    "opponentCameraOffset",
+    "boyfriendCameraOffset",
+    "girlfriendCameraOffset",
+    "ratingPercent",
+    "songMisses",
+    "songScore",
+    "playbackRate",
+    "opponentVocals",
+    "vocals",
+    "inst",
+    "health",
+    "stage",
+]
+
+
+def convert(source: str, *, mode: str = "play") -> Script:
+    """Convert NMV HScript source into Psych HScript.
+
+    mode: 'play' (default), 'stage', 'character' - kept for future tweaks.
+    """
+    notes: List[str] = []
+    src = source.replace("\r\n", "\n").replace("\r", "\n")
+    # rewrite method calls whose receiver can be an arbitrary expression
+    src = _convert_string_interpolation(src)
+    src = _rewrite_method_calls(src, "setFrames", "__dsSetFrames")
+    src = _rewrite_method_calls(src, "loadAtlas", "__dsLoadAtlas")
+    src = _rewrite_method_calls(src, "playAnimForDuration", "__dsPlayAnimForDuration")
+    src = _rewrite_method_calls(src, "playAnim", "__dsPlayAnim")
+    src = _rewrite_method_calls(src, "dance", "__dsDance")
+    src = _rewrite_method_calls(src, "addOffset", "__dsAddOffset")
+    segs = _segments(src)
+
+    # Collect imports / usings
+    code = _join(segs)
+    imports: List[str] = []
+    usings: List[str] = []
+
+    def take_import(m: re.Match) -> str:
+        line = m.group(1)
+        if line.startswith("using "):
+            u = line[len("using ") :].strip()
+            if u != "StringTools":
+                usings.append("using " + u + ";")
+        else:
+            path = line[len("import ") :].strip()
+            as_part = ""
+            if " as " in path:
+                path, as_name = path.split(" as ", 1)
+                path = path.strip()
+                as_name = as_name.strip()
+                as_part = " as " + as_name
+            if path in IMPORT_MAP:
+                imports.append("import " + IMPORT_MAP[path] + as_part + ";")
+            elif path.startswith(DROP_IMPORT_PREFIXES):
+                if path.startswith("funkin.game.shaders.") or path.startswith("funkin.ui") or path.startswith("funkin.audio"):
+                    pass
+            else:
+                imports.append("import " + path + as_part + ";")
+        return ""
+
+    code = re.sub(r"(?m)^[ \t]*(?:import|using)[ \t]+([^;\n]+);[ \t]*$", take_import, code)
+
+    # Strip typedef blocks, then re-segment (keeps strings protected)
+    code = _strip_typedefs_text(code)
+    segs = _segments(code)
+
+    # onLoad -> onCreate
+    segs = _apply_rule(segs, r"\bfunction\s+onLoad\b", "function onCreate")
+
+    for pattern, repl in RULES:
+        segs = _apply_rule(segs, pattern, repl)
+
+    # Bare assignment prefixes -> game.<field> for PlayState fields.
+    # Apply only to code segments and avoid property accesses / declarations that are not PlayState fields.
+    names_group = "|".join(FIELD_PREFIX_NAMES)
+    segs = _apply_rule(
+        segs,
+        rf"(?<![\w.$])({names_group})\b(?!\s*:)",
+        r"game.\1",
+    )
+
+    out = _join(segs)
+    out = DROP_ASSIGN.sub(";", out)
+
+    # Compose final script
+    header: List[str] = []
+    header.append("// Converted from NightmareVision HScript for Psych Engine 0.7.3")
+    all_imports: List[str] = []
+    seen = set()
+    for imp in imports:
+        if imp not in seen:
+            seen.add(imp)
+            all_imports.append(imp)
+    for imp in ALWAYS_IMPORTS:
+        line = "import " + imp + ";"
+        if line not in seen:
+            seen.add(line)
+            all_imports.append(line)
+    if re.search(r"\bFlxBackdrop\b", out) and "import flixel.addons.effects.FlxBackdrop;" not in seen:
+        all_imports.append("import flixel.addons.effects.FlxBackdrop;")
+        seen.add("import flixel.addons.effects.FlxBackdrop;")
+    if re.search(r"\bFlxTypedGroup\b", out) and "import flixel.group.FlxTypedGroup;" not in seen:
+        all_imports.append("import flixel.group.FlxTypedGroup;")
+        seen.add("import flixel.group.FlxTypedGroup;")
+    header.extend(all_imports)
+    header.append("using StringTools;")
+    for u in usings:
+        if u not in header:
+            header.append(u)
+    final = "\n".join(header) + "\n" + PRELUDE + "\n" + out + "\n"
+
+    res = Script(final)
+    res.notes = notes
+    return res
+
+
+def scan_leftovers(text: str) -> List[str]:
+    """Return human readable leftover suspicious tokens/line numbers."""
+    found: List[str] = []
+    for pat in LEFT_OVER_PATTERNS:
+        rx = re.compile(pat)
+        for m in rx.finditer(text):
+            line = text.count("\n", 0, m.start()) + 1
+            snippet = text[m.start() : m.start() + 60].split("\n")[0]
+            found.append(f"line {line}: {snippet}")
+            if len(found) > 40:
+                return found
+    # Unconverted interpolation or typedef
+    for m in re.finditer(r"\$\{", text):
+        line = text.count("\n", 0, m.start()) + 1
+        found.append(f"line {line}: string interpolation left")
+    if re.search(r"\btypedef\b", text):
+        found.append("typedef left")
+    return found
