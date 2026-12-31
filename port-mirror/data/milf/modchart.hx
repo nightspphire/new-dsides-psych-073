@@ -137,8 +137,9 @@ function __dsNewHSL() {
 		var c = Type.resolveClass("shaders.ColorSwap");
 		if (c != null) return Type.createInstance(c, []);
 	} catch(e:Dynamic) {}
-	try { return new FlxRuntimeShader(); } catch(e2:Dynamic) {}
-	return null;
+	var s = null;
+	try { s = new FlxRuntimeShader(); } catch(e2:Dynamic) {}
+	return { shader: s, hue: 0, saturation: 0, brightness: 0 };
 }
 
 function __dsNewRGBPalette() {
@@ -231,7 +232,7 @@ function __dsTween(obj, values, duration, ?options) {
 		for (k in Reflect.fields(values)) {
 			var val = Reflect.field(values, k);
 			var keep = true;
-			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
+			if (k == "alpha" || k == "x" || k == "y" || k == "angle" || k == "zoom" || k == "volume" || k == "defaultCamZoom" || k == "defaultHudZoom" || k == "saturation" || k == "brightness" || k == "volumeMult" || k == "width" || k == "height" || k == "color" || k == "curFrame" || k == "pitch") {
 				keep = __dsHasProp(obj, k);
 			}
 			if (keep) {
@@ -875,7 +876,7 @@ function onCreatePost() {try {
 		game.camZoomingMult = 1.4;
 
 		game.camHUD.flash(FlxColor.fromRGB(col[0], col[1], col[2]));
-		game.alpha = 0;
+		game.camGame.alpha = 0;
 
 		game.boyfriend.visible = false;
 	});
@@ -1000,7 +1001,7 @@ function onCreatePost() {try {
 			});
 		}
 
-		game.alpha = 1;
+		game.camGame.alpha = 1;
 
 		__dsTween(PlayState.instance, {defaultCamZoom: 0.675}, 0.25, {ease: FlxEase.bounceOut});
 		__dsTween(game.camFollow, {x: __dsCharCamPos(game.dad).x, y: __dsCharCamPos(game.dad).y}, 0.3, {

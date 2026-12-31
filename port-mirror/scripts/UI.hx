@@ -22,7 +22,6 @@ function onCreatePost()
 				m.borderSize = 3;
 			}
 		}
-		game.scoreTxt.y -= 10;
 	}
 	catch (e:Dynamic) {}
 
@@ -107,6 +106,12 @@ function onUpdatePost(elapsed)
 		try
 		{
 			trace("DSREF ok=" + Reflect.fields({ a: 1 }).length);
+			trace("DSCLS color=" + (Type.resolveClass("shaders.ColorSwap") != null)
+				+ " wiggle=" + (Type.resolveClass("shaders.WiggleEffect") != null)
+				+ " rgb=" + (Type.resolveClass("shaders.RGBPalette") != null)
+				+ " shadow=" + (Type.resolveClass("shaders.DropShadowShader") != null)
+				+ " bg=" + (Type.resolveClass("objects.BGSprite") != null)
+				+ " health=" + (Type.resolveClass("objects.HealthIcon") != null));
 		}
 		catch (e:Dynamic) { trace("DSREF err " + e); }
 		try
