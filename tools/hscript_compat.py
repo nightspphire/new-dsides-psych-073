@@ -351,6 +351,9 @@ function __dsPluginCall(plugin, func, ?args) {
 
 ALWAYS_IMPORTS = [
     "flixel.text.FlxText",
+    "flixel.text.FlxTextAlign",
+    "flixel.text.FlxTextBorderStyle",
+    "flixel.util.FlxAxes",
     "flixel.group.FlxSpriteGroup",
     "flixel.FlxObject",
     "flixel.math.FlxPoint",
@@ -820,11 +823,53 @@ RULES: List[Tuple[str, str]] = [
     # --- misc quirk fixes ---
     (r"([A-Za-z_][\w\.]*)\.lane\b", r"__dsLane(\1)"),
     (r"(?<![\w.])(startCountdown|triggerEventNote|endSong)\(", r"game.\1("),
+    (r"\bFlxColor\s*=\s*(0x[0-9A-Fa-f]+)", r"\1"),
+    (r"\bCameraUtil\.lastCamera\b", "FlxG.camera"),
+    (r"\bplayHUD\.alpha\b", "game.camHUD.alpha"),
+    (r"\bplayHUD\.visible\b", "game.camHUD.visible"),
+    (r"\bplayHUD\.reloadHealthBarColors\b", "game.reloadHealthBarColors"),
+    (r"\bmodManager\.setPercent\(", "__dsModSetValue("),
+    (r"([A-Za-z_][\w\.]*)\.onAnimationFrameChange\.add\(", r"__dsNoop("),
 ]
+
+CONTROL_KEYS = {
+    "NOTE_LEFT_P": "keyJustPressed('left')",
+    "NOTE_DOWN_P": "keyJustPressed('down')",
+    "NOTE_UP_P": "keyJustPressed('up')",
+    "NOTE_RIGHT_P": "keyJustPressed('right')",
+    "NOTE_LEFT": "keyPressed('left')",
+    "NOTE_DOWN": "keyPressed('down')",
+    "NOTE_UP": "keyPressed('up')",
+    "NOTE_RIGHT": "keyPressed('right')",
+    "NOTE_LEFT_R": "keyReleased('left')",
+    "NOTE_DOWN_R": "keyReleased('down')",
+    "NOTE_UP_R": "keyReleased('up')",
+    "NOTE_RIGHT_R": "keyReleased('right')",
+    "UI_UP_P": "keyJustPressed('ui_up')",
+    "UI_DOWN_P": "keyJustPressed('ui_down')",
+    "UI_LEFT_P": "keyJustPressed('ui_left')",
+    "UI_RIGHT_P": "keyJustPressed('ui_right')",
+    "UI_UP": "keyPressed('ui_up')",
+    "UI_DOWN": "keyPressed('ui_down')",
+    "UI_LEFT": "keyPressed('ui_left')",
+    "UI_RIGHT": "keyPressed('ui_right')",
+    "UI_UP_R": "keyReleased('ui_up')",
+    "UI_DOWN_R": "keyReleased('ui_down')",
+    "UI_LEFT_R": "keyReleased('ui_left')",
+    "UI_RIGHT_R": "keyReleased('ui_right')",
+    "ACCEPT": "keyJustPressed('accept')",
+    "BACK": "keyJustPressed('back')",
+    "PAUSE": "keyJustPressed('pause')",
+    "RESET": "keyJustPressed('reset')",
+}
+for _field, _expr in CONTROL_KEYS.items():
+    RULES.append((rf"\bcontrols\.{_field}\b", _expr))
+    RULES.append((rf"\bControls\.instance\.{_field}\b", _expr))
+RULES.append((r"\bControls\.instance\b", "null"))
 
 # Statement-level cleanup: drop assignments of NMV-only HUD fields
 DROP_ASSIGN = re.compile(
-    r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale)\s*=\s*[^;\n]+;[ \t]*"
+    r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale|showRating|showCombo|showRatingNum)\s*=\s*[^;\n]+;[ \t]*"
 )
 
 FIELD_PREFIX_NAMES = [
@@ -864,6 +909,65 @@ FIELD_PREFIX_NAMES = [
 ]
 
 
+def _wrap_function_body(code: str, funcname: str) -> str:
+    """Wrap the body of top-level function ``funcname`` in try/catch so an
+    exception during script initialisation (Psych destroys the whole script
+    when onCreate throws) does not kill the rest of the script."""
+    m = re.search(r"\bfunction\s+" + re.escape(funcname) + r"\s*\(", code)
+    if not m:
+        return code
+    # find matching ')' of parameters then first '{'
+    i = m.end() - 1
+    n = len(code)
+    depth = 0
+    while i < n:
+        ch = code[i]
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+            if depth == 0:
+                i += 1
+                break
+        i += 1
+    while i < n and code[i] != "{":
+        i += 1
+    if i >= n:
+        return code
+    open_idx = i
+    depth = 1
+    i += 1
+    while i < n and depth > 0:
+        ch = code[i]
+        if ch in ('"', "'"):
+            q = ch
+            i += 1
+            while i < n:
+                if code[i] == "\\":
+                    i += 2
+                    continue
+                if code[i] == q:
+                    break
+                i += 1
+        elif ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                break
+        i += 1
+    if i >= n:
+        return code
+    close_idx = i
+    body = code[open_idx + 1 : close_idx]
+    wrapped = (
+        "try {"
+        + body
+        + "} catch(__dsErr:Dynamic) { trace(\"__ds " + funcname + " error: \" + __dsErr); }"
+    )
+    return code[: open_idx + 1] + wrapped + code[close_idx:]
+
+
 def convert(source: str, *, mode: str = "play") -> Script:
     """Convert NMV HScript source into Psych HScript.
 
@@ -887,13 +991,13 @@ def convert(source: str, *, mode: str = "play") -> Script:
     usings: List[str] = []
 
     def take_import(m: re.Match) -> str:
-        line = m.group(1)
-        if line.startswith("using "):
-            u = line[len("using ") :].strip()
+        raw = m.group(0).strip()
+        if raw.startswith("using "):
+            u = raw[len("using ") :].strip().rstrip(";")
             if u != "StringTools":
                 usings.append("using " + u + ";")
         else:
-            path = line[len("import ") :].strip()
+            path = raw[len("import ") :].strip().rstrip(";")
             as_part = ""
             if " as " in path:
                 path, as_name = path.split(" as ", 1)
@@ -903,8 +1007,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
             if path in IMPORT_MAP:
                 imports.append("import " + IMPORT_MAP[path] + as_part + ";")
             elif path.startswith(DROP_IMPORT_PREFIXES):
-                if path.startswith("funkin.game.shaders.") or path.startswith("funkin.ui") or path.startswith("funkin.audio"):
-                    pass
+                pass
             else:
                 imports.append("import " + path + as_part + ";")
         return ""
@@ -932,6 +1035,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
 
     out = _join(segs)
     out = DROP_ASSIGN.sub(";", out)
+    out = _wrap_function_body(out, "onCreate")
 
     # Compose final script
     header: List[str] = []
