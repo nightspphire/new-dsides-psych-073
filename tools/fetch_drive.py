@@ -171,8 +171,6 @@ def download_one(item):
                     for chunk in r.iter_content(1024 * 256):
                         if chunk:
                             f.write(chunk)
-                if part.stat().st_size == 0:
-                    raise RuntimeError("empty file")
                 part.replace(dest)
                 return (eid, rel, dest.stat().st_size, False, None)
         except Exception as e:  # noqa: BLE001
