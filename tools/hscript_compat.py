@@ -1023,6 +1023,19 @@ RULES.append((r"\bControls\.instance\b", "null"))
 RULES.append((r"\bFlxAxes\.XY\b", "0"))
 RULES.append((r"\bFlxAxes\.X\b", "1"))
 RULES.append((r"\bFlxAxes\.Y\b", "2"))
+# OpenFL BlendMode enum is not resolvable via HScript import; inline its numeric values
+BLEND_VALUES = {
+    "ADD": 0, "ALPHA": 1, "DARKEN": 2, "DIFFERENCE": 3, "ERASE": 4, "HARDLIGHT": 5,
+    "INVERT": 6, "LAYER": 7, "LIGHTEN": 8, "MULTIPLY": 9, "NORMAL": 10, "OVERLAY": 11,
+    "SCREEN": 12, "SHADER": 13, "SUBTRACT": 14,
+    "COLOR": 9, "COLORDODGE": 0, "COLORBURN": 2, "SOFTLIGHT": 5, "EXCLUSION": 3,
+    "HUE": 10, "SATURATION": 10, "LUMINOSITY": 10, "LINEARDODGE": 0, "LINEARBURN": 2,
+    "LINEARLIGHT": 5, "VIVIDLIGHT": 5, "DARKER": 2, "LIGHTER": 0,
+}
+for _bm, _val in BLEND_VALUES.items():
+    RULES.append((rf"\bBlendMode\.{_bm}\b", str(_val)))
+RULES.append((r"\bBlendMode\.[A-Za-z_]+\b", "10"))
+RULES.append((r":\s*FlxShader\b", ""))
 
 # Statement-level cleanup: drop assignments of NMV-only HUD fields
 DROP_ASSIGN = re.compile(
@@ -1199,6 +1212,8 @@ def _wrap_function_body(code: str, funcname: str) -> str:
 
 
 ZINDEX_ASSIGN = re.compile(r"((?:[A-Za-z_][\w\.]*\.zIndex\s*=\s*)+)([^;\n]+);")
+ZINDEX_COMPOUND = re.compile(r"([A-Za-z_][\w\.]*)\.zIndex\s*(\+\+|--);")
+ZINDEX_OPASSIGN = re.compile(r"([A-Za-z_][\w\.]*)\.zIndex\s*([+\-*/%])=\s*([^;\n]+);")
 
 
 def _rewrite_zindex(segs: List[Tuple[bool, str]]) -> List[Tuple[bool, str]]:
@@ -1210,12 +1225,21 @@ def _rewrite_zindex(segs: List[Tuple[bool, str]]) -> List[Tuple[bool, str]]:
             return m.group(0)
         return "; ".join(f"__dsSetZ({n}, {value})" for n in names) + ";"
 
+    def repl_compound(m: re.Match) -> str:
+        return f"__dsSetZ({m.group(1)}, __dsZ({m.group(1)}) {'+' if m.group(2) == '++' else '-'} 1);"
+
+    def repl_opassign(m: re.Match) -> str:
+        return f"__dsSetZ({m.group(1)}, __dsZ({m.group(1)}) {m.group(2)} ({m.group(3).strip()}));"
+
     out: List[Tuple[bool, str]] = []
     for is_str, text in segs:
         if is_str:
             out.append((True, text))
         else:
-            out.append((False, ZINDEX_ASSIGN.sub(repl, text)))
+            text = ZINDEX_COMPOUND.sub(repl_compound, text)
+            text = ZINDEX_OPASSIGN.sub(repl_opassign, text)
+            text = ZINDEX_ASSIGN.sub(repl, text)
+            out.append((False, text))
     return out
 
 
