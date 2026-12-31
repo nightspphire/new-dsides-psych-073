@@ -1,0 +1,132 @@
+
+xwininfo: Window id: 0x21f (the root window) (has no name)
+
+  Root window id: 0x21f (the root window) (has no name)
+  Parent window id: 0x0 (none)
+     26 children:
+     0x800006 (has no name): ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0x800004 "Default IME": ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0x200023 (has no name): ()  1x1+0+0  +0+0
+     0x20001b (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa00008 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xc00001 (has no name): ()  1x1+0+0  +0+0
+     0xa00007 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00006 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00005 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00004 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0xa00002 (has no name): ("explorer.exe" "explorer.exe")  160x20+3+22  +3+22
+     0xa00003 "Default IME": ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
+     0x600036 (has no name): ()  1x1+-1+-1  +-1+-1
+     0xa00001 (has no name): ()  1x1+0+0  +0+0
+     0x40011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
+     0x400173 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400174 (has no name): ()  1x1+0+0  +1+1
+     0x400171 (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x400172 (has no name): ()  1x1+0+0  +1+1
+     0x40016e (has no name): ()  1x1+0+0  +0+0
+        1 child:
+        0x40016f (has no name): ()  1x1+0+0  +1+1
+     0x40016a (has no name): ("OPENBOX_FOCUS_CYCLE_POPUP" "OPENBOX_FOCUS_CYCLE_POPUP")  1x1+0+0  +0+0
+        3 children:
+        0x40016d (has no name): ()  1x1+0+0  +1+1
+        0x40016c (has no name): ()  1x1+0+0  +1+1
+        0x40016b (has no name): ()  1x1+0+0  +1+1
+     0x400167 (has no name): ()  1x1+0+0  +0+0
+        2 children:
+        0x400169 (has no name): ()  1x1+0+0  +1+1
+        0x400168 (has no name): ()  1x1+0+0  +1+1
+     0x400166 (has no name): ()  1x1+0+0  +0+0
+     0x400165 (has no name): ()  1x1+0+0  +0+0
+     0x400164 (has no name): ()  1x1+0+0  +0+0
+     0x400163 (has no name): ()  1x1+0+0  +0+0
+     0x400170 (has no name): ()  1x1+0+0  +0+0
+     0x4001d0 (has no name): ()  1280x720+0+0  +0+0
+        56 children:
+        0x800003 "Friday Night Funkin': Psych Engine": ("psychengine.exe" "psychengine.exe")  1278x695+1+20  +1+20
+           1 child:
+           0x200032 (has no name): ()  1278x695+0+0  +1+20
+        0x40021c (has no name): ()  1x1+0+0  +0+0
+        0x40021b (has no name): ()  1x1+0+0  +0+0
+        0x40021a (has no name): ()  1x1+0+0  +0+0
+        0x400219 (has no name): ()  1x1+0+0  +0+0
+        0x400218 (has no name): ()  1x1+0+0  +0+0
+        0x400217 (has no name): ()  1x1+0+0  +0+0
+        0x400216 (has no name): ()  1x1+0+0  +0+0
+        0x400215 (has no name): ()  1x1+0+0  +0+0
+        0x400214 (has no name): ()  1x1+0+0  +0+0
+        0x400213 (has no name): ()  1x1+0+0  +0+0
+        0x400212 (has no name): ()  1x1+0+0  +0+0
+        0x400211 (has no name): ()  1x1+0+0  +0+0
+        0x400210 (has no name): ()  1x1+0+0  +0+0
+        0x40020f (has no name): ()  1x1+0+0  +0+0
+        0x40020e (has no name): ()  1x1+0+0  +0+0
+        0x40020d (has no name): ()  1x1+0+0  +0+0
+        0x40020c (has no name): ()  1x1+0+0  +0+0
+        0x40020b (has no name): ()  1x1+0+0  +0+0
+        0x40020a (has no name): ()  1x1+0+0  +0+0
+        0x400209 (has no name): ()  1x1+0+0  +0+0
+        0x400208 (has no name): ()  1x1+0+0  +0+0
+        0x400207 (has no name): ()  1x1+0+0  +0+0
+        0x400206 (has no name): ()  1x1+0+0  +0+0
+        0x400205 (has no name): ()  1x1+0+0  +0+0
+        0x400204 (has no name): ()  1x1+0+0  +0+0
+        0x400203 (has no name): ()  1x1+0+0  +0+0
+        0x400202 (has no name): ()  1x1+0+0  +0+0
+        0x400201 (has no name): ()  1x1+0+0  +0+0
+        0x400200 (has no name): ()  1x1+0+0  +0+0
+        0x4001ff (has no name): ()  1x1+0+0  +0+0
+        0x4001fe (has no name): ()  1x1+0+0  +0+0
+        0x4001fd (has no name): ()  1x1+0+0  +0+0
+        0x4001fc (has no name): ()  26x1+1253+719  +1253+719
+        0x4001fb (has no name): ()  26x1+1253+715  +1253+715
+        0x4001fa (has no name): ()  1x25+1279+695  +1279+695
+        0x4001f9 (has no name): ()  26x1+1+719  +1+719
+        0x4001f8 (has no name): ()  26x1+1+715  +1+715
+        0x4001f7 (has no name): ()  1x25+0+695  +0+695
+        0x4001f6 (has no name): ()  1226x1+27+719  +27+719
+        0x4001f5 (has no name): ()  1226x1+27+715  +27+715
+        0x4001f0 (has no name): ()  1278x3+1+716  +1+716
+           4 children:
+           0x4001f4 (has no name): ()  1x3+1252+0  +1253+716
+           0x4001f3 (has no name): ()  1x3+25+0  +26+716
+           0x4001f2 (has no name): ()  25x3+1253+0  +1254+716
+           0x4001f1 (has no name): ()  25x3+0+0  +1+716
+        0x4001e8 (has no name): ()  1x670+1279+26  +1279+26
+        0x4001e7 (has no name): ()  1x670+0+26  +0+26
+        0x4001e1 (has no name): ()  1278x1+1+19  +1+19
+        0x4001e0 (has no name): ()  1x25+1279+1  +1279+1
+        0x4001df (has no name): ()  26x1+1254+0  +1254+0
+        0x4001de (has no name): ()  26x1+0+0  +0+0
+        0x4001dd (has no name): ()  1228x1+26+0  +26+0
+        0x4001dc (has no name): ()  1x25+0+1  +0+1
+        0x4001db (has no name): ()  1278x18+1+1  +1+1
+           12 children:
+           0x4001ef (has no name): ()  12x12+1230+3  +1231+4
+           0x4001ee (has no name): ()  14x14+4+2  +5+3
+           0x4001ed (has no name): ()  12x12+0+0  +1+1
+           0x4001ec (has no name): ()  12x12+0+0  +1+1
+           0x4001eb (has no name): ()  12x12+1262+3  +1263+4
+           0x4001ea (has no name): ()  12x12+1246+3  +1247+4
+           0x4001e9 (has no name): ()  1174x14+52+2  +53+3
+           0x4001e6 (has no name): ()  4x18+1274+0  +1275+1
+           0x4001e5 (has no name): ()  25x3+1253+0  +1254+1
+           0x4001e4 (has no name): ()  4x18+0+0  +1+1
+           0x4001e3 (has no name): ()  25x3+0+0  +1+1
+           0x4001e2 (has no name): ()  1228x3+25+0  +26+1
+        0x4001d6 (has no name): ()  1x1+0+0  +0+0
+           2 children:
+           0x4001d8 (has no name): ()  1x1+0+0  +0+0
+           0x4001d7 (has no name): ()  1x1+0+0  +0+0
+        0x4001d5 (has no name): ()  1x1+0+0  +0+0
+           1 child:
+           0x4001da (has no name): ()  1x1+0+0  +0+0
+        0x4001d4 (has no name): ()  1x1+0+0  +0+0
+        0x4001d3 (has no name): ()  1x1+0+0  +0+0
+           1 child:
+           0x4001d9 (has no name): ()  1x1+0+0  +0+0
+        0x4001d1 (has no name): ()  1278x695+1+20  +1+20
+           1 child:
+           0x4001d2 (has no name): ()  1278x695+0+0  +1+20
+

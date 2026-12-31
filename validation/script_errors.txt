@@ -1,2 +1,0 @@
-mods/new-dsides/stages/spookyEvil.hx:1098: __ds onCreate error @1006: mods/new-dsides/stages/spookyEvil.hx:1013: Unknown variable: followingCams
-mods/new-dsides/stages/spookyEvil.hx:39: __ds onCreate error: mods/new-dsides/stages/spookyEvil.hx:1013: Unknown variable: followingCams

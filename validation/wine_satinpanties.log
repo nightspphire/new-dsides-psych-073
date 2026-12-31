@@ -1,4 +1,3 @@
-wine: created the configuration directory '/home/runner/.wine'
 ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
 ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
 ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
@@ -31,18 +30,6 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-shitstop.png)
 source/states/LoadingState.hx:159: Setting asset folder to shared
 source/backend/Conductor.hx:124: new BPM map BUDDY []
-mods/new-dsides/scripts/Diag.hx:2: DIAG start
-mods/new-dsides/scripts/Diag.hx:3: DIAG typedGroupClass=true
-mods/new-dsides/scripts/Diag.hx:4: DIAG spriteGroupClass=false
-mods/new-dsides/scripts/Diag.hx:5: DIAG getClass=true
-mods/new-dsides/scripts/Diag.hx:10: DIAG create2=true
-mods/new-dsides/scripts/Diag.hx:17: DIAG create0=true
-mods/new-dsides/scripts/Diag.hx:22: DIAG clone=true
-mods/new-dsides/scripts/Diag.hx:25: DIAG clear ok members=0
-mods/new-dsides/scripts/Diag.hx:28: DIAG animClass=true
-mods/new-dsides/scripts/Diag.hx:33: DIAG animCreate=true
-mods/new-dsides/scripts/Diag.hx:34: DIAG animObj x=5 y=6 hasAnim=true
-mods/new-dsides/scripts/Diag.hx:37: DIAG shader=true
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/plane.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_4.hx
