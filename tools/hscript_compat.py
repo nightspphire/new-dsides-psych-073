@@ -136,6 +136,32 @@ function __dsNewGroup(?x, ?y, ?maxSize) {
 	return new FlxSprite(xx, yy);
 }
 
+function __dsSetScale(s, sx, ?sy) {
+	if (s == null) return s;
+	try { s.scale.set(sx == null ? 1 : sx, sy == null ? (sx == null ? 1 : sx) : sy); } catch(e:Dynamic) {}
+	return s;
+}
+
+function __dsCamInsert(cam, idx, ?isDefault) {
+	if (cam == null) return cam;
+	try { FlxG.cameras.insert(cam, idx, isDefault == true); return cam; } catch(e:Dynamic) {}
+	try {
+		FlxG.cameras.add(cam, isDefault == true);
+		var list = null;
+		try { list = FlxG.cameras.list; } catch(e1:Dynamic) {}
+		if (list != null && idx != null && idx >= 0 && idx < list.length) {
+			try {
+				var cur = list.indexOf(cam);
+				if (cur != -1 && cur != idx) {
+					list.remove(cam);
+					list.insert(idx, cam);
+				}
+			} catch(e2:Dynamic) {}
+		}
+	} catch(e3:Dynamic) {}
+	return cam;
+}
+
 function __dsEnumVal(path, name, fallback) {
 	try {
 		var e = Type.resolveEnum(path);
@@ -1417,6 +1443,7 @@ RULES: List[Tuple[str, str]] = [
     (r"\bscrollAngle\b", "angle"),
     (r"\blightness\b", "brightness"),
     (r"\bgame\.alpha\b", "game.camGame.alpha"),
+    (r"\bFlxG\.cameras\.insert\(", "__dsCamInsert("),
     (r"\bgame\.playFields\b", "__dsPlayFields()"),
     (r"(?<![\w.$])playFields\b", "__dsPlayFields()"),
     (r"(?<![\w.$])songName\b", "PlayState.SONG.song"),
@@ -1780,6 +1807,7 @@ def convert(source: str, *, mode: str = "play") -> Script:
     src = _rewrite_method_calls(src, "dance", "__dsDance")
     src = _rewrite_method_calls(src, "addOffset", "__dsAddOffset")
     src = _rewrite_method_calls(src, "setFormat", "__dsSetFormat")
+    src = _rewrite_method_calls(src, "setScale", "__dsSetScale")
     src = _rewrite_method_calls(src, "onFormat", "__dsVideoOnFormat")
     src = _rewrite_method_calls(src, "onEnd", "__dsVideoOnEnd")
     src = _rewrite_method_calls(src, "delayAndStart", "__dsVideoPlay")
