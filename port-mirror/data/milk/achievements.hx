@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import backend.plugins.ModPlugin;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -345,10 +347,10 @@ function __dsPluginCall(plugin, func, ?args) {
 var hasGum:Bool = false;
 var hasDick:Bool = false;
 
-function onCreate() {
+function onCreate() {try {
 	hasGum = __dsPluginCall('AchievementManager', 'get', ['Stimulate your Senses']);
 	hasDick = __dsPluginCall('AchievementManager', 'get', ['Eat a dick.']);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var count = 0;
 var dick = 0;

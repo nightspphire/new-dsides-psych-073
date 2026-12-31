@@ -1,5 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -340,7 +343,7 @@ function __dsPluginCall(plugin, func, ?args) {
 // ===== end compatibility layer =====
 
 function onCreate()
-{
+{try {
 	var bg = new FlxSprite(-1365, -640).loadGraphic(Paths.image("backgrounds/retro"));
 	bg.scale.set(9.35, 9.35);
 	bg.updateHitbox();
@@ -350,7 +353,7 @@ function onCreate()
 	game.skipCountdown = true;
 	game.camGame.visible = false;
 	game.camHUD.visible = false;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost()
 {

@@ -1,9 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import backend.Conductor;
-import filters.ShaderFilter;
-import objects.Bopper;
-import objects.note.PlayField;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -359,7 +360,7 @@ var intro:Bool = true;
 var black:FlxSprite;
 
 function onCreate()
-{
+{try {
 	__dsInitScript('data/scripts/NoteWarning');
 	
 	game.camZooming = true;
@@ -565,7 +566,7 @@ function onCreate()
 	add(black);
 
 	game.camHUD.crossCameraBlending = true;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onStepHit()
 {

@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import backend.plugins.ModPlugin;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -348,10 +350,10 @@ var songs = ["monster", "spaghetti", "endless", "m.i.l.f", "no-take-backs"];
 final normalAC = "Modchart Master";
 final curSong = Paths.formatToSongPath(PlayState.SONG.song);
 
-function onCreate() {
+function onCreate() {try {
 	hasNormal = __dsPluginCall('AchievementManager', 'get', [normalAC]);
 	songs[songs.indexOf(curSong)] = null;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var botplayCheck:Bool = false;
 

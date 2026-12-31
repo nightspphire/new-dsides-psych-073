@@ -1,9 +1,9 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
-import filters.ShaderFilter;
-import game.shaders.ColorSwap;
-import game.shaders.DropShadowShader;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -389,7 +389,7 @@ function fromHenchmen():Bopper
 }
 
 function onCreate()
-{
+{try {
 	if(ClientPrefs.data.shaders){
 		game.camGame.addShader(colorcorrection);
 		
@@ -553,7 +553,7 @@ function onCreate()
 
 			henchmenIntro.y += 500;
 
-			henchmenIntro.onAnimationFrameChange.add((anim, frame)->{
+			__dsNoop((anim, frame)->{
 				switch(frame){
 					case 185:
 						FlxTween.tween(henchmenIntro, {y: henchmenIntro.y - 900}, 2, {ease: FlxEase.backIn, onComplete: ()->{
@@ -608,7 +608,7 @@ function onCreate()
 					if(anim != 'start')
 						firework.visible = false;
 				});
-				firework.onAnimationFrameChange.add((anim, frame)->{
+				__dsNoop((anim, frame)->{
 					switch(anim)
 					{
 						case 'start':
@@ -696,7 +696,7 @@ function onCreate()
 	}
 	
 	holdSubdivisions = ClientPrefs.data.lowQuality ? 1 : 2;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onBeatHit()
 {
@@ -993,7 +993,7 @@ function onCreatePost()
 			rims.push(rim);
 			
 			i.shader = rim;
-			i.onAnimationFrameChange.add((anim)->{
+			__dsNoop((anim)->{
 				rim.updateFrameInfo(i.frame);
 			});
 		}

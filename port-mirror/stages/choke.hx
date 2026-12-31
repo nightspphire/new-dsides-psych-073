@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import ools;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -348,7 +350,7 @@ final pref = 'backgrounds/crunchin/choke/';
 final heat = __dsNewShader('heat');
 heat.setFloat('iTime', 0);
 
-function onCreate() {
+function onCreate() {try {
 	var bg = new FlxSprite().loadGraphic(Paths.image(("" + (pref) + "bg")));
 	bg.scrollFactor.set(0.2, 0.2);
 	bg.setScale(1.3, 1.3);
@@ -437,7 +439,7 @@ function onCreate() {
 	add(hud_mouse);
 
 	songStartCallback = intro_stuff;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var curPanel = -1;
 var panel_count = 2;
@@ -466,7 +468,7 @@ function onCreatePost()
 		}
 	});
 
-	game.dad.onAnimationFrameChange.add((anim, frame)->{
+	__dsNoop((anim, frame)->{
 		switch(anim){
 			case 'end':
 				switch(frame)

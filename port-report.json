@@ -1059,7 +1059,6 @@
    "line 111: FunkinVideoSprite();"
   ],
   "stages/feddy_stage.hx": [
-   "line 46: modManager.setPercent(\"opponentSwap\", 100);",
    "line 54: FunkinScript.getPath('data/scripts/ourple_hud')).call('flip'"
   ],
   "stages/foreverland.hx": [
@@ -1145,11 +1144,9 @@
   ],
   "data/zanta/gameover.hx": [
    "line 23: FunkinVideoSprite();",
-   "line 96: Controls.instance;",
    "line 69: openSubState(new GameOverSubstate(char));"
   ],
   "custom_notetypes/Ice Note.hx": [
-   "line 8: Controls.instance;",
    "line 5: Bopper;"
   ]
  },
@@ -1248,7 +1245,7 @@
  ],
  "missingAssets": [],
  "buildFiles": 1971,
- "zipBytes": 1094541211,
+ "zipBytes": 1094544192,
  "counts": {
   "songs": 44,
   "weeks": 23,

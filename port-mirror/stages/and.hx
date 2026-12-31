@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import data.Chart;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -363,7 +365,7 @@ function makeSpr(x, y, anim) {
 	return spr;
 }
 
-function onCreate() {
+function onCreate() {try {
 	sky = makeSpr(-200, -150, 'sky');
 	sky.scrollFactor.set(0.55, 0.55);
 	sky.antialiasing = true;
@@ -426,7 +428,7 @@ function onCreate() {
 			}
 		}
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/Misc');

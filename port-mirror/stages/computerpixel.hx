@@ -1,8 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
-import text.FlxText;
-import text.FlxTextBorderStyle;
 import flixel.text.FlxText;
+import flixel.text.FlxTextBorderStyle;
+import flixel.text.FlxTextAlign;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -367,7 +367,7 @@ shader.setFloat('percent', 1);
 game.camGame.addShader(shader);
    
 function onCreate()
-{
+{try {
 	var bg = new FlxSprite(160, 180).loadGraphic(Paths.image('backgrounds/troubleshootin/subzero/bg'));
 	bg.scrollFactor.set(0.2, 0.2);
     bg.antialiasing = false;
@@ -412,7 +412,7 @@ function onCreate()
     bfPlatform.antialiasing = false;
     bfPlatform.flipX = true;
     add(bfPlatform);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var automatedScreens = false;
 

@@ -1,10 +1,11 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import addons.display.FlxTiledSprite;
-import addons.display.FlxBackdrop;
-import filters.ShaderFilter;
-import text.FlxText;
-import backend.plugins.ModPlugin;
+import flixel.addons.display.FlxTiledSprite;
+import flixel.addons.display.FlxBackdrop;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -386,7 +387,7 @@ function makeStageSprite(x, y, name, dir) {
 	return sprite;
 }
 
-function onCreate() {
+function onCreate() {try {
 	var sky = makeStageSprite(-620, -420, 'sky', 'weekend1');
 	sky.scale.set(1.4, 1.4);
 	sky.scrollFactor.set(0, 0);
@@ -501,7 +502,7 @@ function onCreate() {
 	black_screen.camera = game.camOther;
 
 	songStartCallback = startCountdown;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	if (ClientPrefs.data.lowQuality)

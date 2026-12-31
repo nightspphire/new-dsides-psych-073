@@ -1,8 +1,9 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import filters.ShaderFilter;
-import utils.WindowUtil;
-import objects.Bopper;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -357,7 +358,7 @@ var totalElapsed:Float = 0;
 var fakebg:Array<FlxSprite> = [];
 var realbg:Array<FlxSprite> = [];
 
-function onCreate() {
+function onCreate() {try {
 	          
 	bg1 = new FlxSprite(-800, -500);
 	bg1.loadGraphic(Paths.image("backgrounds/exe/execution/execbg"));
@@ -556,7 +557,7 @@ function onCreate() {
 	orgh2.alpha = 0.7;
 	realbg.push(orgh2);
 
-	cooleffect = new FlxSprite(-700, -300).makeGraphic(3680, 2920, FlxColor = 0xFFFF0000);
+	cooleffect = new FlxSprite(-700, -300).makeGraphic(3680, 2920, 0xFFFF0000);
 	cooleffect.scrollFactor.set(2, 2);
 	cooleffect.zIndex = 998;
 	cooleffect.blend = BlendMode.ADD;
@@ -574,7 +575,7 @@ function onCreate() {
 		item.visible = false;
 		add(item);
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/EXE');

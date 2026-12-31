@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import backend.plugins.ModPlugin;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -344,7 +346,7 @@ function __dsPluginCall(plugin, func, ?args) {
 
 final accCheck = !__dsPluginCall('AchievementManager', 'get', ["Stimulate your Senses"]);
 
-function onCreate() {
+function onCreate() {try {
 	gumGrp = new FlxSpriteGroup();
 	gumGrp.camera = game.camOther;
 	add(gumGrp);
@@ -356,7 +358,7 @@ function onCreate() {
 		gum.alpha = 0;
 		gumGrp.add(gum);
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function setupNote(note) {
 	note.reloadNote('gum/', 'UI/game/notes/NOTE_assets');

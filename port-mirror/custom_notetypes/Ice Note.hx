@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -345,7 +347,7 @@ function __dsPluginCall(plugin, func, ?args) {
 var snowgrave:Bopper;
 var iceReceptors:Array<FlxSprite> = [];
 var frozenCounter = 0;
-var controls = Controls.instance;
+var controls = null;
 var iceshake:Int = 0;
 var randomx:Int = 0;
 var boyx:Int = 0;
@@ -575,9 +577,9 @@ function makeIceChunk() {
 
 function onKeyPress(key) {
 	if (isFrozen && keycooldown == 0) {
-		if (frozenCounter % 2 == 0 && controls.NOTE_LEFT)
+		if (frozenCounter % 2 == 0 && keyPressed('left'))
 			struggle();
-		else if (controls.NOTE_RIGHT)
+		else if (keyPressed('right'))
 			struggle();
 
 		leftReceptor.color = frozenCounter % 2 == 0 ? FlxColor.WHITE : 0xFF4a4a4a;

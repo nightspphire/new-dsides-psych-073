@@ -1,10 +1,10 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.nodes.UniformNode;
-import backend.DebugDisplay;
-import utils.CameraUtil;
-import util.FlxStringUtil;
-import util.FlxDestroyUtil;
+import flixel.util.FlxStringUtil;
+import flixel.util.FlxDestroyUtil;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -357,7 +357,7 @@ var mem1:FlxText;
 var mem2:FlxText;
 var grp = [];
 
-function onCreate() {
+function onCreate() {try {
 	fps = cnTxt(9, 8, '60', 19);
 	fps2 = cnTxt(10, 13.5, 'FPS', 12);
 
@@ -366,7 +366,7 @@ function onCreate() {
 	mem2.alpha = 0.5;
 
 	watermark = cnTxt(9, 48, 'Luis Engine v1.0.1 (Experimental Build)\nCommit 6767 (g0obyR4m)', 12);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function cnTxt(x:Float, y:Float, text:String, size:Int) {
 	var text = new FlxText(x, y, 0, text);
@@ -408,7 +408,7 @@ function onUpdate(e) {
 
 	if (grp.length > 0) {
 		for (i in grp)
-			i.camera = CameraUtil.lastCamera;
+			i.camera = FlxG.camera;
 	}
 }
 

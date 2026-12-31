@@ -1,16 +1,11 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import utils.CameraUtil;
 import backend.Conductor;
-import filters.ShaderFilter;
-import game.shaders.HSLColorSwap;
-import game.shaders.WiggleEffect;
-import states.substates.GameOverSubstate;
-import .FlxAnimateFrames;
-import .FlxAnimate;
-import backend.plugins.ModPlugin;
-import util.FlxStringUtil;
-import text.FlxText;
+import openfl.filters.ShaderFilter;
+import flixel.util.FlxStringUtil;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -392,7 +387,7 @@ function makeStageSprite(x, y, name) {
 	return sprite;
 }
 
-function onCreate() {
+function onCreate() {try {
 	if (!ClientPrefs.data.lowQuality) {
 		bgCam = new FlxCamera(0, 0, 1280, 720, 1);
 		if (ClientPrefs.data.shaders && ClientPrefs.data.flashing) {
@@ -453,7 +448,7 @@ function onCreate() {
 		black.scrollFactor.set();
 		add(black);
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/Modcharts');

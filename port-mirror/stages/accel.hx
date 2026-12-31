@@ -1,7 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import objects.Bopper;
-import scripts.ScriptedFlxRandom;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -350,7 +351,7 @@ var pulse:Float = 0;
 var totalElapsed:Float = 0;
 var extraBopping = false;
 
-function onCreate() {
+function onCreate() {try {
 	var bg = new FlxSprite(-1050, -400).loadGraphic(Paths.image('backgrounds/accel/bg'));
 	bg.setScale(1.125, 1.125);
 	bg.scrollFactor.set(0.7, 0.6);
@@ -445,7 +446,7 @@ function onCreate() {
 		redTricky = new FlxSprite(-1000, 340).loadGraphic(Paths.image('backgrounds/accel/stageGradient'));
 		                       
 		redTricky.blend = BlendMode.ADD;
-		redTricky.color = FlxColor = 0xffFF0000;
+		redTricky.color = 0xffFF0000;
 		redTricky.setScale(2.25, 1.025);
 
 		redTricky.alpha = 0;
@@ -456,7 +457,7 @@ function onCreate() {
 		lightTricky1.blend = BlendMode.ADD;
 		lightTricky1.setScale(1.5, 1.5);
 		lightTricky1.alpha = 0;
-		lightTricky1.color = FlxColor = 0xffFF0000;
+		lightTricky1.color = 0xffFF0000;
 		add(lightTricky1);
 
 		lightTricky2 = new FlxSprite(1200, -240).loadGraphic(Paths.image('backgrounds/accel/Light'));
@@ -464,7 +465,7 @@ function onCreate() {
 		lightTricky2.blend = BlendMode.ADD;
 		lightTricky2.setScale(1.5, 1.5);
 		lightTricky2.alpha = 0;
-		lightTricky2.color = FlxColor = 0xffFF0000;
+		lightTricky2.color = 0xffFF0000;
 		add(lightTricky2);
 
 		whit = new FlxSprite().makeGraphic(4000, 2000, 0xFF00FFFF);
@@ -573,7 +574,7 @@ function onCreate() {
 		game.boyfriendGroup.zIndex = 5;
 		game.dadGroup.zIndex = 6;
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var canMoveLeft = true;
 var canMoveRight = true;

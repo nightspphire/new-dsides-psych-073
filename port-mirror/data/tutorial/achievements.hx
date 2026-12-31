@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import backend.plugins.ModPlugin;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -346,10 +348,10 @@ var hasNormal:Bool = false;
 var hasFC:Bool = false;
 
 function onCreate()
-{
+{try {
                                                                                                             
                                                                                                             
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var list = [];
 var accCheck = false;

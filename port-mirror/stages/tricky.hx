@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import game.shaders.RGBShader;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -347,7 +349,7 @@ var bg_string:String = 'backgrounds/tricky/';
 var bgX:Int = -300;
 var bgY:Int = -620;
 
-function onCreate() {
+function onCreate() {try {
 	var sky:FlxSprite = new FlxSprite(bgX - 100, bgY + 500);
 	sky.loadGraphic(Paths.image(bg_string + "tric_sky"));
 	sky.setGraphicSize(Std.int(sky.width * 1.5));
@@ -453,7 +455,7 @@ function onCreate() {
 	countdownDelay = 1;
 	game.camHUD.alpha = 0;
 	game.camGame.alpha = 0;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	__dsInitScript('data/scripts/achievements/Madness');

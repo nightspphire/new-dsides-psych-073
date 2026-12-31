@@ -1,5 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -351,9 +354,9 @@ function tr(deg) {
 	return deg * (3.141592653595 / 180);
 }
 
-function onCreate() {
+function onCreate() {try {
 	holdSubdivisions = ClientPrefs.data.lowQuality ? 1 : 4;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost() {
 	if (true)

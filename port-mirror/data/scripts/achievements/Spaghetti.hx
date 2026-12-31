@@ -1,6 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import backend.plugins.ModPlugin;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -349,11 +351,11 @@ final normalAC = "Mama Mia!";
 final FCAC = "Leslie Serrafimi";
 final curSong = Paths.formatToSongPath(PlayState.SONG.song);
 
-function onCreate() {
+function onCreate() {try {
 	hasNormal = __dsPluginCall('AchievementManager', 'get', [normalAC]);
 	hasFC = __dsPluginCall('AchievementManager', 'get', [FCAC]);
 	songs[songs.indexOf(curSong)] = null;
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 var botplayCheck:Bool = false;
 

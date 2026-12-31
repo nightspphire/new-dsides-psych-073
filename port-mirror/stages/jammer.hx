@@ -1,8 +1,8 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import ools;
-import objects.Bopper;
-import game.shaders.GreenScreenShader;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -350,7 +350,7 @@ var colorbro:String;
 var oh : Float;
 
 function onCreate()
-{
+{try {
 	oh = FlxG.random.int(0, 1000);
 	            
 
@@ -406,7 +406,7 @@ function onCreate()
 		nathan.shader = new GreenScreenShader();
 		add(nathan);
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onCreatePost()
 {
@@ -424,7 +424,7 @@ function onCreatePost()
 	__dsModSetValue("transformX", -320, 0);
 	__dsModSetValue("transformY", 2020, 1);
 
-	game.boyfriend.onAnimationFrameChange.add((name,frame,index)->{
+	__dsNoop((name,frame,index)->{
 		switch(name)
 		{
 			case 'idle':

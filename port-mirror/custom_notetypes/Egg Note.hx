@@ -1,8 +1,11 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
 import backend.Conductor;
-import filters.ShaderFilter;
-import math.FlxRect;
+import openfl.filters.ShaderFilter;
+import flixel.math.FlxRect;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -368,7 +371,7 @@ function postSpawnNote(note) {
 	note.rgbEnabled = false;
 }
 
-function onCreate(){
+function onCreate(){try {
 	if(true)
 	{
 		eggCam = new FlxCamera(0, 0, 1280, 720, 1);
@@ -484,7 +487,7 @@ function onCreate(){
 		for (i in [layer3up,layer3down])
 			i.color = 0xff757575;
 	}
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function onUpdate(elapsed){
 	if(true)

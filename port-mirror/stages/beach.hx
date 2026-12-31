@@ -1,7 +1,9 @@
 // Converted from NightmareVision HScript for Psych Engine 0.7.3
-import filters.ShaderFilter;
-import backend.FunkinCamera;
+import openfl.filters.ShaderFilter;
 import flixel.text.FlxText;
+import flixel.text.FlxTextAlign;
+import flixel.text.FlxTextBorderStyle;
+import flixel.util.FlxAxes;
 import flixel.group.FlxSpriteGroup;
 import flixel.FlxObject;
 import flixel.math.FlxPoint;
@@ -365,7 +367,7 @@ var overhead_cameos:Array<Array<String>> = [
 
 var ys = [485, 425, 540, 590, 480];
 
-function onCreate() {
+function onCreate() {try {
 	game.camGame.bgColor = 0x0;
 	camBeach = new FunkinCamera(0, 0, 1280, 720);
 	camBeach.bgColor = 0x0;
@@ -488,7 +490,7 @@ function onCreate() {
 		                                       
 	}
 	camSkew.addShader(skew);
-}
+} catch(__dsErr:Dynamic) { trace("__ds onCreate error: " + __dsErr); }}
 
 function makeSpr(x, y, name) {
 	var sprite = new FlxSprite(x, y);
