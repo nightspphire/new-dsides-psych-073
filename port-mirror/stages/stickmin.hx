@@ -95,16 +95,63 @@ function __dsNewBopper(?x, ?y) {
 }
 
 function __dsNewGroup(?x, ?y, ?maxSize) {
+	var xx = x == null ? 0 : x;
+	var yy = y == null ? 0 : y;
+	var c = null;
+	try { c = Type.resolveClass("flixel.group.FlxTypedSpriteGroup"); } catch(e0:Dynamic) {}
+	if (c == null) { try { c = Type.resolveClass("flixel.group.FlxSpriteGroup"); } catch(e1:Dynamic) {} }
+	if (c == null) {
+		try { if (game != null && game.boyfriendGroup != null) c = Type.getClass(game.boyfriendGroup); } catch(e2:Dynamic) {}
+	}
+	if (c != null) {
+		try {
+			var g = null;
+			if (maxSize != null) g = Type.createInstance(c, [xx, yy, maxSize]);
+			else g = Type.createInstance(c, [xx, yy]);
+			if (g != null) return g;
+		} catch(e3:Dynamic) {}
+		try {
+			var g2 = Type.createInstance(c, []);
+			if (g2 != null) {
+				try { g2.x = xx; g2.y = yy; } catch(e4:Dynamic) {}
+				return g2;
+			}
+		} catch(e5:Dynamic) {}
+	}
 	try {
-		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
-		if (c != null) {
-			var xx = x == null ? 0 : x;
-			var yy = y == null ? 0 : y;
-			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
-			return Type.createInstance(c, [xx, yy]);
+		if (game != null && game.boyfriendGroup != null) {
+			var g3 = game.boyfriendGroup.clone();
+			if (g3 != null) {
+				try { g3.clear(); } catch(e6:Dynamic) {}
+				try { g3.x = xx; g3.y = yy; } catch(e7:Dynamic) {}
+				return g3;
+			}
 		}
+	} catch(e8:Dynamic) {}
+	return new FlxSprite(xx, yy);
+}
+
+function __dsEnumVal(path, name, fallback) {
+	try {
+		var e = Type.resolveEnum(path);
+		if (e != null) return Type.createEnum(e, name);
+	} catch(e1:Dynamic) {}
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return Reflect.field(c, name);
+	} catch(e2:Dynamic) {}
+	return fallback;
+}
+
+function __dsSetFormat(t, font, size, color, align, border, borderColor, ?shadow) {
+	if (t == null) return t;
+	try {
+		if (shadow != null) t.setFormat(font, size, color, align, border, borderColor, true);
+		else t.setFormat(font, size, color, align, border, borderColor);
+		return t;
 	} catch(e:Dynamic) {}
-	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try { t.setFormat(font, size, color); } catch(e2:Dynamic) {}
+	return t;
 }
 
 function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
@@ -376,6 +423,9 @@ function __dsNewObject(?x, ?y) {
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
+function __dsPlayFields() {
+	return { members: [ { members: [], ID: 0 }, { members: [], ID: 1 }, { members: [], ID: 2 } ] };
+}
 
 function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
@@ -1094,7 +1144,7 @@ function onCreatePost(){try {
 		shot3_hideout = makeIntroPiece(-480, 190, 'shot3hideout');
 		shot3_lighting = makeIntroPiece(-420, 0, 'suncoloureffect3');
 		introText = __dsNewTypeText(0, 600, 900, '1 hour before The Mission...');
-		introText.setFormat(Paths.font("aller.ttf"), 50, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xff000000);
+		__dsSetFormat(introText, Paths.font("aller.ttf"), 50, 0xFFFFFFFF, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), 0xff000000);
 		introText.borderSize = 3;
 		introText.delay = 0.08;
 		__dsCenterX(introText);
@@ -1197,7 +1247,7 @@ function onCreatePost(){try {
 	fail = makeStageSprite(0, 0, 'fail/fail');
 	fails = makeStageSprite(0, 0, 'fail/fails');
 	fails.setPosition(FlxG.width - fails.width - 30, FlxG.height - fails.height - 20);
-	fails_count = __dsNewText(0, fails.y + 8, 500, '2').setFormat(Paths.font("aller.ttf"), 67, 0xFFFFFFFF, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, 0xFF000000);
+	fails_count = __dsSetFormat(__dsNewText(0, fails.y + 8, 500, '2'), Paths.font("aller.ttf"), 67, 0xFFFFFFFF, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), 0xFF000000);
 	fails_count.borderSize = 2.4;
 	fails_count.scale.set(0.8, 1);
 

@@ -1289,7 +1289,8 @@
   "scripts/ComposerIntro.hx",
   "scripts/Events.hx",
   "scripts/UI.hx",
-  "data/scripts/Lyrics.hx"
+  "data/scripts/Lyrics.hx",
+  "scripts/Diag.hx"
  ],
  "converted": [
   "characters/S0NIC3.hx",
@@ -1380,8 +1381,8 @@
  ],
  "missingAssets": [],
  "verifyErrors": [],
- "buildFiles": 2013,
- "zipBytes": 1262926121,
+ "buildFiles": 2014,
+ "zipBytes": 1262959870,
  "counts": {
   "songs": 44,
   "weeks": 23,

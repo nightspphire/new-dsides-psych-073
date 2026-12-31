@@ -95,16 +95,63 @@ function __dsNewBopper(?x, ?y) {
 }
 
 function __dsNewGroup(?x, ?y, ?maxSize) {
+	var xx = x == null ? 0 : x;
+	var yy = y == null ? 0 : y;
+	var c = null;
+	try { c = Type.resolveClass("flixel.group.FlxTypedSpriteGroup"); } catch(e0:Dynamic) {}
+	if (c == null) { try { c = Type.resolveClass("flixel.group.FlxSpriteGroup"); } catch(e1:Dynamic) {} }
+	if (c == null) {
+		try { if (game != null && game.boyfriendGroup != null) c = Type.getClass(game.boyfriendGroup); } catch(e2:Dynamic) {}
+	}
+	if (c != null) {
+		try {
+			var g = null;
+			if (maxSize != null) g = Type.createInstance(c, [xx, yy, maxSize]);
+			else g = Type.createInstance(c, [xx, yy]);
+			if (g != null) return g;
+		} catch(e3:Dynamic) {}
+		try {
+			var g2 = Type.createInstance(c, []);
+			if (g2 != null) {
+				try { g2.x = xx; g2.y = yy; } catch(e4:Dynamic) {}
+				return g2;
+			}
+		} catch(e5:Dynamic) {}
+	}
 	try {
-		var c = __dsTryClass("flixel.group.FlxSpriteGroup", game.boyfriendGroup);
-		if (c != null) {
-			var xx = x == null ? 0 : x;
-			var yy = y == null ? 0 : y;
-			if (maxSize != null) return Type.createInstance(c, [xx, yy, maxSize]);
-			return Type.createInstance(c, [xx, yy]);
+		if (game != null && game.boyfriendGroup != null) {
+			var g3 = game.boyfriendGroup.clone();
+			if (g3 != null) {
+				try { g3.clear(); } catch(e6:Dynamic) {}
+				try { g3.x = xx; g3.y = yy; } catch(e7:Dynamic) {}
+				return g3;
+			}
 		}
+	} catch(e8:Dynamic) {}
+	return new FlxSprite(xx, yy);
+}
+
+function __dsEnumVal(path, name, fallback) {
+	try {
+		var e = Type.resolveEnum(path);
+		if (e != null) return Type.createEnum(e, name);
+	} catch(e1:Dynamic) {}
+	try {
+		var c = Type.resolveClass(path);
+		if (c != null) return Reflect.field(c, name);
+	} catch(e2:Dynamic) {}
+	return fallback;
+}
+
+function __dsSetFormat(t, font, size, color, align, border, borderColor, ?shadow) {
+	if (t == null) return t;
+	try {
+		if (shadow != null) t.setFormat(font, size, color, align, border, borderColor, true);
+		else t.setFormat(font, size, color, align, border, borderColor);
+		return t;
 	} catch(e:Dynamic) {}
-	return new FlxSprite(x == null ? 0 : x, y == null ? 0 : y);
+	try { t.setFormat(font, size, color); } catch(e2:Dynamic) {}
+	return t;
 }
 
 function __dsNewText(?x, ?y, ?w, ?txt, ?size) {
@@ -376,6 +423,9 @@ function __dsNewObject(?x, ?y) {
 function __dsDefaultZoom() { return __dsInitialZoom; }
 function __dsStageData() { return { defaultZoom: __dsInitialZoom, isPixelStage: false, directory: "" }; }
 function __dsRatingGroup() { return { members: [] }; }
+function __dsPlayFields() {
+	return { members: [ { members: [], ID: 0 }, { members: [], ID: 1 }, { members: [], ID: 2 } ] };
+}
 
 function __dsWait(t, cb) {
 	new FlxTimer().start(t, function(tm) {
@@ -935,7 +985,7 @@ function onCreatePost() {try {
 
 	scoreTextB = __dsNewText(0, 0, 0, "99999", 32);
 	scoreTextB.scrollFactor.set(0, 0);
-	scoreTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
+	__dsSetFormat(scoreTextB, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	scoreTextB.borderSize = 2.7;
 	scoreTextB.cameras = [game.camHUD];
 	__dsSetZ(scoreTextB, 10);
@@ -943,7 +993,7 @@ function onCreatePost() {try {
 
 	scoreTextA = __dsNewText(0, 0, 0, "99999", 32);
 	scoreTextA.scrollFactor.set(0, 0);
-	scoreTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
+	__dsSetFormat(scoreTextA, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	scoreTextA.borderSize = 2.7;
 	scoreTextA.cameras = [game.camHUD];
 	__dsSetZ(scoreTextA, 997);
@@ -965,7 +1015,7 @@ function onCreatePost() {try {
 
 	missTextB = __dsNewText(0, 0, 0, "99999", 32);
 	missTextB.scrollFactor.set(0, 0);
-	missTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
+	__dsSetFormat(missTextB, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	missTextB.borderSize = 2.7;
 	missTextB.cameras = [game.camHUD];
 	__dsSetZ(missTextB, 10);
@@ -973,7 +1023,7 @@ function onCreatePost() {try {
 
 	missTextA = __dsNewText(0, 0, 0, "99999", 32);
 	missTextA.scrollFactor.set(0, 0);
-	missTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
+	__dsSetFormat(missTextA, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	missTextA.borderSize = 2.7;
 	missTextA.cameras = [game.camHUD];
 	__dsSetZ(missTextA, 997);
@@ -995,7 +1045,7 @@ function onCreatePost() {try {
 
 	accTextB = __dsNewText(0, 0, 0, "99999", 32);
 	accTextB.scrollFactor.set(0, 0);
-	accTextB.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, FlxTextAlign.LEFT);
+	__dsSetFormat(accTextB, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.BLACK, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	accTextB.borderSize = 2.7;
 	accTextB.cameras = [game.camHUD];
 	__dsSetZ(accTextB, 10);
@@ -1003,7 +1053,7 @@ function onCreatePost() {try {
 
 	accTextA = __dsNewText(0, 0, 0, "99999", 32);
 	accTextA.scrollFactor.set(0, 0);
-	accTextA.setFormat(Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, FlxTextAlign.LEFT);
+	__dsSetFormat(accTextA, Paths.font("Sonic Advanced 2.ttf"), 28, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "LEFT", 0));
 	accTextA.borderSize = 2.7;
 	accTextA.cameras = [game.camHUD];
 	__dsSetZ(accTextA, 997);
@@ -1038,7 +1088,7 @@ function onCreatePost() {try {
 
 	timeText = __dsNewText(0, 0, 0, "99999", 32);
 	                                  
-	timeText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+	__dsSetFormat(timeText, Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), FlxColor.BLACK);
 	timeText.borderSize = 3.0;
 	timeText.cameras = [game.camHUD];
 	__dsSetZ(timeText, 997);
@@ -1048,7 +1098,7 @@ function onCreatePost() {try {
 
 	timeShadow = __dsNewText(0, 0, 0, "99999", 32);
 	                                    
-	timeShadow.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.BLACK, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+	__dsSetFormat(timeShadow, Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.BLACK, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), FlxColor.BLACK);
 	timeShadow.borderSize = 3.0;
 	timeShadow.cameras = [game.camHUD];
 	__dsSetZ(timeShadow, 995);
@@ -1072,7 +1122,7 @@ function onCreatePost() {try {
 		i.visible = ClientPrefs.data.timeBarType != 'Disabled';
 
 	ratingsText = __dsNewText(0, 0, 0, "DIDY", 32);
-	ratingsText.setFormat(Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+	__dsSetFormat(ratingsText, Paths.font("Sonic Advanced 2.ttf"), 50, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), FlxColor.BLACK);
 	ratingsText.borderSize = 4.0;
 	ratingsText.cameras = [game.camHUD];
 	__dsSetZ(ratingsText, 997);
@@ -1082,7 +1132,7 @@ function onCreatePost() {try {
 	__dsHudAdd(ratingsText);
 
 	scorePenis = __dsNewText(0, 0, 0, "DIDY", 32);
-	scorePenis.setFormat(Paths.font("Sonic Advanced 2.ttf"), 30, FlxColor.WHITE, FlxTextAlign.CENTER, FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+	__dsSetFormat(scorePenis, Paths.font("Sonic Advanced 2.ttf"), 30, FlxColor.WHITE, __dsEnumVal("flixel.text.FlxTextAlign", "CENTER", 0), __dsEnumVal("flixel.text.FlxTextBorderStyle", "OUTLINE", 0), FlxColor.BLACK);
 	scorePenis.borderSize = 4.0;
 	scorePenis.cameras = [game.camHUD];
 	__dsSetZ(scorePenis, 997);
