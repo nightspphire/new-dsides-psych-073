@@ -267,9 +267,9 @@ ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:808: Tried to access a
 ERROR (onUpdate) - mods/new-dsides/characters/nene.hx:504: Tried to access a null variable visible
 ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:808: Tried to access a null variable x
 ERROR (onUpdate) - mods/new-dsides/characters/nene.hx:504: Tried to access a null variable visible
-ERROR (onSongStart) - mods/new-dsides/characters/nene.hx:494: Tried to access a null variable visible
 ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:808: Tried to access a null variable x
 ERROR (onUpdate) - mods/new-dsides/characters/nene.hx:504: Tried to access a null variable visible
+ERROR (onSongStart) - mods/new-dsides/characters/nene.hx:494: Tried to access a null variable visible
 ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:808: Tried to access a null variable x
 ERROR (onUpdate) - mods/new-dsides/characters/nene.hx:504: Tried to access a null variable visible
 ERROR (onUpdate) - mods/new-dsides/stages/philly_truck.hx:808: Tried to access a null variable x
