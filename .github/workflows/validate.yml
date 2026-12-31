@@ -13,7 +13,7 @@ jobs:
   validate:
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,12 +123,39 @@ jobs:
             pkill -9 -f 'chrome' 2>/dev/null || true
             sleep 3
           }
+          run_custom_song() {
+            local song="$1"
+            local tag="$2"
+            local week="$EXEDIR/mods/new-dsides/weeks/ds-week1.json"
+            local backup="/tmp/week_backup_${tag}.json"
+            if [ -f "$week" ]; then
+              cp "$week" "$backup"
+              python3 - "$week" "$song" <<'PY'
+          import json, sys
+          p, song = sys.argv[1], sys.argv[2]
+          with open(p, encoding='utf-8') as f:
+              d = json.load(f)
+          d['songs'] = [[song, 'bf', [146, 113, 253]]]
+          with open(p, 'w', encoding='utf-8') as f:
+              json.dump(d, f)
+          PY
+            else
+              echo "week ds-week1.json missing for $tag" >> "$LOG"
+            fi
+            run_song 9 "$tag"
+            if [ -f "$backup" ]; then mv "$backup" "$week"; fi
+          }
           run_song 14 darnell
           run_song 9 bopeebo
           run_song 13 satinpanties
           run_song 10 spookeez
           run_song 11 monster
           run_song 12 pico
+          run_custom_song "tutorial" tutorial
+          run_custom_song "Try Harder" tryharder
+          run_custom_song "Endless" endless
+          run_custom_song "Too Slow" tooslow
+          run_custom_song "Execution" execution
 
           for f in "$GITHUB_WORKSPACE"/validation/wine_*.log; do
             if [ -f "$f" ]; then

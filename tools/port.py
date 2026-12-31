@@ -92,14 +92,14 @@ def write_mirror(rel: str, text: str) -> None:
     p.write_text(text, encoding="utf-8")
 
 
-def convert_script(src: Path, rel_mirror: str, *, mode: str = "play") -> str | None:
+def convert_script(src: Path, rel_mirror: str, *, mode: str = "play", note_type: str | None = None) -> str | None:
     try:
         raw_text = src.read_text(encoding="utf-8-sig")
     except Exception as e:  # noqa: BLE001
         warn(f"could not read {src}: {e}")
         return None
     try:
-        out = convert(raw_text, mode=mode)
+        out = convert(raw_text, mode=mode, note_type=note_type)
     except Exception as e:  # noqa: BLE001
         warn(f"conversion crashed for {src}: {e}")
         return None
@@ -184,67 +184,391 @@ def copy_assets(src: Path) -> None:
             elif ext == ".mp4":
                 copy_file(p, BUILD / "videos" / rel)
 
-    build_note_skin(src)
+    build_note_skins(src)
+    normalize_custom_note_atlases(src)
 
 
-def build_note_skin(src: Path) -> None:
-    """Create a Psych-compatible noteSkins/NOTE_assets atlas from the NMV notes."""
-    notes_dir = src / "images" / "UI" / "game" / "notes"
-    xml_path = notes_dir / "NOTE_assets.xml"
-    png_path = notes_dir / "NOTE_assets.png"
-    if not xml_path.exists() or not png_path.exists():
-        # case-insensitive search
-        if notes_dir.is_dir():
-            for f in notes_dir.iterdir():
-                if f.name.lower() == "note_assets.xml":
-                    xml_path = f
-                elif f.name.lower() == "note_assets.png":
-                    png_path = f
-    if not xml_path.exists() or not png_path.exists():
-        warn("NOTE_assets atlas not found, Psych default notes will be used")
-        return
+_RAW_IMG_CACHE: dict = {"src": None, "index": {}}
+
+
+def raw_image(src: Path, rel: str) -> Path | None:
+    """Case-insensitive lookup of a file under raw images/."""
+    rel = rel.replace("\\", "/").strip("/")
+    if _RAW_IMG_CACHE["src"] != src:
+        idx = {}
+        root = src / "images"
+        if root.is_dir():
+            for p in root.rglob("*"):
+                if p.is_file():
+                    idx[p.relative_to(root).as_posix().lower()] = p
+        _RAW_IMG_CACHE["src"] = src
+        _RAW_IMG_CACHE["index"] = idx
+    idx = _RAW_IMG_CACHE["index"]
+    p = idx.get(rel.lower())
+    if p is not None:
+        return p
+    # try stripping or adding common extensions
+    for cand in (rel + ".png", rel + ".xml", rel + ".json", rel + ".txt"):
+        p = idx.get(cand.lower())
+        if p is not None:
+            return p
+    return None
+
+
+NOTE_SKINS: dict = {}
+SPLASH_INFO: dict = {}
+
+
+def _parse_atlas(xml_path: Path):
     try:
         tree = ET.parse(xml_path)
         root = tree.getroot()
     except Exception as e:  # noqa: BLE001
-        warn(f"could not parse NOTE_assets.xml: {e}")
-        return
-    by_name = {}
+        warn(f"could not parse atlas {xml_path.name}: {e}")
+        return None, None
+    items = []
     for el in list(root):
         if el.tag == "SubTexture":
-            by_name[el.attrib.get("name", "")] = el.attrib
+            items.append(dict(el.attrib))
+    return root, items
 
-    def add_alias(alias: str, original: str) -> None:
-        if alias in by_name or original not in by_name:
-            return
-        attrs = dict(by_name[original])
-        attrs["name"] = alias
-        by_name[alias] = attrs
-        el = ET.SubElement(root, "SubTexture")
-        for k, v in attrs.items():
-            el.set(k, v)
 
-    direction_map = {
-        "left": "purple",
-        "down": "blue",
-        "up": "green",
-        "right": "red",
-    }
-    dir_cap = {"left": "LEFT", "down": "DOWN", "up": "UP", "right": "RIGHT"}
-    for d, color in direction_map.items():
-        add_alias(f"{color}0000", f"{d}0000")
-        add_alias(f"arrow{dir_cap[d]}0000", f"arrow static {d}0000")
-        add_alias(f"{color} hold piece0000", "hold piece0000")
-        add_alias(f"{color} hold end0000", "end hold0000")
-    # Psych also tries the typo frame name from vanilla FNF; harmless alias
-    add_alias("pruple end hold0000", "end hold0000")
+def _build_alias_frames(items: list[dict], candidates_map: dict[str, list[str]]) -> tuple[list[dict], list[str]]:
+    """Given original SubTexture attrs and target->candidate source prefixes,
+    return extra aliased attrs (not mutating originals) and missing targets."""
+    by_name = {str(a.get("name", "")): a for a in items}
+    extra: list[dict] = []
+    missing: list[str] = []
 
-    root.set("imagePath", "NOTE_assets.png")
-    out_dir = BUILD / "images" / "noteSkins"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    copy_file(png_path, out_dir / "NOTE_assets.png")
-    tree.write(out_dir / "NOTE_assets.xml", encoding="utf-8", xml_declaration=True)
-    write_mirror("images/noteSkins/NOTE_assets.xml", (out_dir / "NOTE_assets.xml").read_text(encoding="utf-8"))
+    def frames_for(prefix: str):
+        out = []
+        for name in by_name:
+            if not name.startswith(prefix):
+                continue
+            rem = name[len(prefix):]
+            if rem != "" and not rem.isdigit():
+                continue
+            out.append((name, rem))
+        return out
+
+    for target, cands in candidates_map.items():
+        found = False
+        for cand in cands:
+            if not cand:
+                continue
+            matches = frames_for(cand)
+            if not matches:
+                continue
+            for name, rem in matches:
+                new_name = target + rem
+                if new_name == name or new_name in by_name:
+                    found = True
+                    continue
+                a = dict(by_name[name])
+                a["name"] = new_name
+                by_name[new_name] = a
+                extra.append(a)
+                found = True
+        if not found:
+            missing.append(target)
+    return extra, missing
+
+
+_COLORS = ["purple", "blue", "green", "red"]
+_DIRS = ["left", "down", "up", "right"]
+_DIR_CAP = ["LEFT", "DOWN", "UP", "RIGHT"]
+
+
+def _write_note_atlas(src_xml: Path, src_png: Path, out_stem: Path, skin_data: dict | None,
+                      report_name: str) -> bool:
+    root, items = _parse_atlas(src_xml)
+    if items is None:
+        return False
+    by_name = {str(a.get("name", "")): a for a in items}
+    candidates: dict[str, list[str]] = {}
+    missing: list[str] = []
+    if isinstance(skin_data, dict):
+        note_anims = skin_data.get("noteAnimations") or []
+        for i, color in enumerate(_COLORS):
+            direction = _DIRS[i]
+            entry = note_anims[i] if i < len(note_anims) else []
+            names = {}
+            for sub in entry if isinstance(entry, list) else []:
+                if not isinstance(sub, dict):
+                    continue
+                kind = sub.get("anim")
+                nm = sub.get("xmlName")
+                if isinstance(kind, str) and isinstance(nm, str) and nm:
+                    names[kind] = nm
+            scroll_cands = [names.get("scroll"), color, direction, f"arrow static {direction}", f"arrow{_DIR_CAP[i]}"]
+            hold_cands = [names.get("hold"), f"{color} hold piece", f"{direction} hold piece", "hold piece", "purple hold piece"]
+            end_cands = [names.get("holdend"), f"{color} hold end", f"{direction} hold end", "end hold", "hold end",
+                         "purple hold end", "pruple end hold"]
+            candidates[f"{color}0"] = [c for c in scroll_cands if c]
+            candidates[f"{color} hold piece"] = [c for c in hold_cands if c]
+            candidates[f"{color} hold end"] = [c for c in end_cands if c]
+            if color == "purple":
+                candidates["pruple end hold"] = [c for c in end_cands if c]
+        rec = skin_data.get("receptorAnimations") or []
+        for i, direction in enumerate(_DIRS):
+            entry = rec[i] if i < len(rec) else []
+            names = {}
+            for sub in entry if isinstance(entry, list) else []:
+                if not isinstance(sub, dict):
+                    continue
+                kind = sub.get("anim")
+                nm = sub.get("xmlName")
+                if isinstance(kind, str) and isinstance(nm, str) and nm:
+                    names[kind] = nm
+            static_cands = [names.get("static"), f"arrow static {direction}", f"arrow{_DIR_CAP[i]}"]
+            press_cands = [names.get("pressed"), f"{direction} press"]
+            confirm_cands = [names.get("confirm"), f"{direction} confirm"]
+            candidates[f"arrow{_DIR_CAP[i]}"] = [c for c in static_cands if c]
+            candidates[f"{direction} press"] = [c for c in press_cands if c]
+            candidates[f"{direction} confirm"] = [c for c in confirm_cands if c]
+    else:
+        for i, color in enumerate(_COLORS):
+            direction = _DIRS[i]
+            candidates[f"{color}0"] = [color, direction, f"arrow static {direction}", f"arrow{_DIR_CAP[i]}"]
+            candidates[f"{color} hold piece"] = [f"{color} hold piece", f"{direction} hold piece", "hold piece",
+                                                 "purple hold piece"]
+            candidates[f"{color} hold end"] = [f"{color} hold end", f"{direction} hold end", "end hold", "hold end",
+                                               "pruple end hold", "purple hold end"]
+            if color == "purple":
+                candidates["pruple end hold"] = candidates[f"{color} hold end"]
+            candidates[f"arrow{_DIR_CAP[i]}"] = [f"arrow static {direction}", f"arrow{_DIR_CAP[i]}"]
+            candidates[f"{direction} press"] = [f"{direction} press"]
+            candidates[f"{direction} confirm"] = [f"{direction} confirm"]
+
+    extra, missing = _build_alias_frames(items, candidates)
+    # synthesize missing hold frames from the matching head note frame so
+    # every skin has valid sustain animations
+    by_name_all = {str(a.get("name", "")): a for a in (items + extra)}
+
+    def frames_starting(prefix: str):
+        res = []
+        for n, a in by_name_all.items():
+            if n.startswith(prefix):
+                rem = n[len(prefix):]
+                if rem == "" or rem.isdigit():
+                    res.append((n, rem, a))
+        return res
+
+    for color in _COLORS:
+        for kind, src_pref in (("hold piece", f"{color}0"), ("hold end", f"{color} hold piece")):
+            tgt = f"{color} {kind}"
+            if frames_starting(tgt):
+                continue
+            srcs = frames_starting(src_pref)
+            if not srcs:
+                continue
+            src_name, rem, src_attr = srcs[0]
+            new_name = tgt + (rem if rem else "0000")
+            if new_name in by_name_all:
+                continue
+            a = dict(src_attr)
+            a["name"] = new_name
+            by_name_all[new_name] = a
+            extra.append(a)
+            if color == "purple" and kind == "hold end":
+                typo = dict(a)
+                typo["name"] = "pruple end hold" + (rem if rem else "0000")
+                if typo["name"] not in by_name_all:
+                    by_name_all[typo["name"]] = typo
+                    extra.append(typo)
+    # ensure every critical note frame family exists; warn about missing ones
+    critical_missing = [m for m in missing if any(m.startswith(c) for c in _COLORS) or m.startswith("arrow")]
+    if critical_missing:
+        warn(f"note atlas {report_name}: missing frames for {', '.join(sorted(set(critical_missing))[:8])}")
+
+    out_root = ET.Element("TextureAtlas", {
+        "imagePath": out_stem.name + ".png",
+    })
+    if root is not None:
+        for k in ("width", "height"):
+            if root.attrib.get(k):
+                out_root.set(k, root.attrib[k])
+    for a in items + extra:
+        el = ET.SubElement(out_root, "SubTexture")
+        for k, v in a.items():
+            el.set(k, str(v))
+    out_stem.parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(out_root).write(str(out_stem) + ".xml", encoding="utf-8", xml_declaration=True)
+    copy_file(src_png, str(out_stem) + ".png")
+    return True
+
+
+def _build_splash_from_skin(src: Path, skin_data: dict, splash_tex: str, out_rel: str) -> bool:
+    xmlp = raw_image(src, splash_tex + ".xml")
+    pngp = raw_image(src, splash_tex + ".png")
+    if xmlp is None or pngp is None:
+        return False
+    root, items = _parse_atlas(xmlp)
+    if items is None:
+        return False
+    by_name = {str(a.get("name", "")): a for a in items}
+    has_psych_names = any(n.startswith("note splash ") for n in by_name)
+    out_root = ET.Element("TextureAtlas", {"imagePath": Path(out_rel).name + ".png"})
+    if has_psych_names:
+        for a in items:
+            el = ET.SubElement(out_root, "SubTexture")
+            for k, v in a.items():
+                el.set(k, str(v))
+    else:
+        entries = skin_data.get("noteSplashAnimations") or []
+        extra: list[dict] = []
+        added_targets = set()
+        for i, color in enumerate(_COLORS):
+            entry = entries[i] if i < len(entries) and isinstance(entries[i], dict) else {}
+            prefixes = []
+            nm = entry.get("xmlName") if isinstance(entry, dict) else None
+            if isinstance(nm, str) and nm:
+                prefixes.append(nm)
+            prefixes.extend(["SplashLol", "note splash " + color, "splash1", color])
+            frames = []
+            for prefix in prefixes:
+                for name in by_name:
+                    if name.startswith(prefix) and (len(name) == len(prefix) or name[len(prefix):].isdigit()):
+                        frames.append((name, name[len(prefix):]))
+                if frames:
+                    break
+            if not frames:
+                continue
+            target_prefix = f"note splash {color} 1"
+            if target_prefix in by_name:
+                continue
+            for name, rem in frames:
+                new_name = target_prefix + rem
+                if new_name in by_name or new_name in added_targets:
+                    continue
+                a = dict(by_name[name])
+                a["name"] = new_name
+                extra.append(a)
+                added_targets.add(new_name)
+        if not extra:
+            warn(f"no splash frames found for {splash_tex}")
+            return False
+        for a in items + extra:
+            el = ET.SubElement(out_root, "SubTexture")
+            for k, v in a.items():
+                el.set(k, str(v))
+    out_xml = BUILD / "images" / (out_rel + ".xml")
+    out_png = BUILD / "images" / (out_rel + ".png")
+    out_xml.parent.mkdir(parents=True, exist_ok=True)
+    ET.ElementTree(out_root).write(out_xml, encoding="utf-8", xml_declaration=True)
+    copy_file(pngp, out_png)
+    txt = out_xml.with_suffix(".txt")
+    txt.write_text("note splash\n24 24\n" + "\n".join(["0 0"] * 8) + "\n", encoding="utf-8")
+    return True
+
+
+def build_note_skins(src: Path) -> None:
+    """Create Psych noteSkins/<id> atlases and noteSplashes atlases."""
+    skins_dir = src / "data" / "noteskins"
+    skins: dict[str, dict] = {}
+    if skins_dir.is_dir():
+        for jp in sorted(skins_dir.glob("*.json")):
+            data = load_json(jp)
+            if isinstance(data, dict):
+                skins[jp.stem] = data
+    if not skins:
+        # fall back: default NOTE_assets only, handled by normalize_custom or raw copy
+        default_xml = raw_image(src, "UI/game/notes/NOTE_assets.xml")
+        default_png = raw_image(src, "UI/game/notes/NOTE_assets.png")
+        if default_xml and default_png:
+            if _write_note_atlas(default_xml, default_png, BUILD / "images" / "noteSkins" / "NOTE_assets", None, "default"):
+                NOTE_SKINS["default"] = {"path": "noteSkins/NOTE_assets", "splash": None}
+        return
+    default_skin_path = None
+    raw_paths: dict[str, str] = {}
+    for sid, data in skins.items():
+        tex = str(data.get("noteTexture") or "").replace("\\", "/").strip("/")
+        xmlp = raw_image(src, tex + ".xml")
+        pngp = raw_image(src, tex + ".png")
+        if xmlp is None or pngp is None:
+            warn(f"noteskin {sid}: texture '{tex}' missing")
+            continue
+        is_default = sid == "default"
+        out_rel = "noteSkins/NOTE_assets" if is_default else f"noteSkins/{sid}"
+        if _write_note_atlas(xmlp, pngp, BUILD / "images" / out_rel, data, sid):
+            raw_paths[sid] = "noteSkins/" + ("NOTE_assets" if is_default else sid)
+            if is_default:
+                default_skin_path = raw_paths[sid]
+    if default_skin_path is None and raw_paths:
+        first = sorted(raw_paths)[0]
+        default_skin_path = raw_paths[first]
+    if default_skin_path is None:
+        default_skin_path = "noteSkins/NOTE_assets"
+        warn("no note skins built; Psych default note skin will be used")
+    # fallbacks for skins whose texture was missing
+    missing_skins = set()
+    for sid in skins:
+        if sid not in raw_paths:
+            alt = "default" if "default" in raw_paths else (sorted(raw_paths.keys())[0] if raw_paths else None)
+            if alt:
+                raw_paths[sid] = raw_paths[alt]
+                missing_skins.add(sid)
+                warn(f"noteskin {sid}: falling back to skin {alt}")
+    # splashes
+    default_splash = None
+    for sid in sorted(raw_paths.keys()):
+        data = skins.get(sid, {})
+        stex = str(data.get("splashTexture") or "UI/game/notes/NoteSplash").replace("\\", "/").strip("/")
+        if stex in SPLASH_INFO:
+            spl = SPLASH_INFO[stex]
+        else:
+            out_rel = f"noteSplashes/ds_{sid}"
+            ok = _build_splash_from_skin(src, data, stex, out_rel)
+            spl = out_rel if ok else None
+            SPLASH_INFO[stex] = spl
+        if spl and default_splash is None:
+            default_splash = spl
+    # default splash first if available
+    if "default" in raw_paths:
+        d_data = skins.get("default", {})
+        dstex = str(d_data.get("splashTexture") or "UI/game/notes/NoteSplash").replace("\\", "/").strip("/")
+        dspl = SPLASH_INFO.get(dstex)
+        if dspl:
+            default_splash = dspl
+    for sid, skin_path in raw_paths.items():
+        data = skins.get(sid, {})
+        stex = str(data.get("splashTexture") or "UI/game/notes/NoteSplash").replace("\\", "/").strip("/")
+        NOTE_SKINS[sid] = {
+            "path": skin_path,
+            "splash": SPLASH_INFO.get(stex) or default_splash,
+            "missing_texture": sid in missing_skins,
+        }
+    REPORT["noteSkins"] = {k: v["path"] for k, v in sorted(NOTE_SKINS.items())}
+    REPORT["noteSplashes"] = {k: v["splash"] for k, v in sorted(SPLASH_INFO.items()) if v}
+
+
+def normalize_custom_note_atlases(src: Path) -> None:
+    """Add Psych frame aliases to custom note folders (ice/, bullet/, ...)."""
+    notes_dir = src / "images" / "UI" / "game" / "notes"
+    if not notes_dir.is_dir():
+        return
+    for sub in sorted(p for p in notes_dir.iterdir() if p.is_dir()):
+        xmlp = None
+        pngp = None
+        for f in sub.iterdir():
+            if f.name.lower() == "note_assets.xml":
+                xmlp = f
+            elif f.name.lower() == "note_assets.png":
+                pngp = f
+        if xmlp is None or pngp is None:
+            continue
+        out_dir = BUILD / "images" / "UI" / "game" / "notes" / sub.name
+        out_xml = None
+        out_png = None
+        if out_dir.is_dir():
+            for f in out_dir.iterdir():
+                if f.name.lower() == "note_assets.xml":
+                    out_xml = f
+                elif f.name.lower() == "note_assets.png":
+                    out_png = f
+        if out_xml is None or out_png is None:
+            continue
+        _write_note_atlas(xmlp, pngp, out_xml.with_suffix(""), None, f"UI/game/notes/{sub.name}")
 
 
 # ---------------------------------------------------------------------------
@@ -352,6 +676,164 @@ def merge_sparrow_atlases(src_images: Path, build_images: Path, paths: list[str]
         return False
 
 
+def filter_animate_character_animations(src: Path, fixed: dict, name: str) -> None:
+    """Drop animations whose symbol name is not present in an Adobe Animate atlas."""
+    image = str(fixed.get("image") or "").replace("\\", "/")
+    anim_json = raw_image(src, image + "/Animation.json")
+    if anim_json is None:
+        return
+    data = load_json(anim_json)
+    if not isinstance(data, dict):
+        return
+    symbols = set()
+    try:
+        sd = data.get("SD") or {}
+        for s in sd.get("S") or []:
+            if isinstance(s, dict) and isinstance(s.get("SN"), str):
+                symbols.add(s["SN"])
+    except Exception:  # noqa: BLE001
+        pass
+    if not symbols:
+        return
+    anims = fixed.get("animations")
+    if not isinstance(anims, list):
+        return
+    kept = []
+    dropped = []
+    for a in anims:
+        if not isinstance(a, dict):
+            continue
+        nm = str(a.get("name") or "")
+        if nm in symbols:
+            kept.append(a)
+        else:
+            dropped.append(nm or "?")
+    if dropped:
+        fixed["animations"] = kept
+        uniq = sorted(set(dropped))
+        warn(f"character {name}: dropped {len(dropped)} animation(s) with missing atlas symbols: {', '.join(uniq[:6])}")
+
+
+def build_health_icons(src: Path, wanted: set[str]) -> None:
+    """Copy / generate Psych health icons (images/icons/<name>.png, 2-frame strip)."""
+    icons_out = BUILD / "images" / "icons"
+    icons_out.mkdir(parents=True, exist_ok=True)
+    candidates_dirs = [
+        "UI/game/HUD/icons",
+        "icons",
+        "UI/icons",
+        "UI/game/icons",
+        "menus/freeplay/icons",
+        "UI/game/HUD",
+    ]
+    found: dict[str, Path] = {}
+    wanted_lower = {w.lower(): w for w in wanted if w}
+
+    def scan_dir(rel_dir: str):
+        d = raw_image(src, rel_dir)  # returns None for dirs with our file index; use raw dir lookup below
+        root = src / "images"
+        parts = rel_dir.split("/")
+        cur = root
+        for part in parts:
+            if not cur.is_dir():
+                return
+            nxt = None
+            for child in cur.iterdir():
+                if child.is_dir() and child.name.lower() == part.lower():
+                    nxt = child
+                    break
+            if nxt is None:
+                return
+            cur = nxt
+        if not cur.is_dir():
+            return
+        for f in sorted(cur.iterdir()):
+            if not f.is_file() or f.suffix.lower() != ".png":
+                continue
+            stem = f.stem.lower()
+            base = None
+            if stem in wanted_lower:
+                base = wanted_lower[stem]
+            elif stem.startswith("icon-") and stem[5:] in wanted_lower:
+                base = wanted_lower[stem[5:]]
+            if base is not None and base not in found:
+                found[base] = f
+
+    for rel_dir in candidates_dirs:
+        scan_dir(rel_dir)
+    # last resort: any png under images whose name matches and whose path looks like icons
+    if len(found) < len(wanted_lower):
+        root = src / "images"
+        if root.is_dir():
+            for f in root.rglob("*.png"):
+                stem = f.stem.lower()
+                base = wanted_lower.get(stem) or (wanted_lower.get(stem[5:]) if stem.startswith("icon-") else None)
+                if base is None or base in found:
+                    continue
+                if "icon" in f.parent.as_posix().lower():
+                    found[base] = f
+    try:
+        from PIL import Image
+    except Exception:  # noqa: BLE001
+        Image = None
+    fallbacks = ["bf", "face", "dad", "gf"]
+    source_cache: dict[str, Path | None] = {}
+
+    def get_icon(name: str) -> Path | None:
+        key = name.lower()
+        if key in source_cache:
+            return source_cache[key]
+        candidates = [name]
+        if name and not name.lower().startswith("icon-"):
+            candidates.append("icon-" + name)
+        path = None
+        for c in candidates:
+            if c in found:
+                path = found[c]
+                break
+        source_cache[key] = path
+        return path
+
+    missing = []
+    for name in sorted(wanted):
+        if not name:
+            continue
+        srcp = get_icon(name)
+        if srcp is None:
+            fallback = None
+            for fb in fallbacks:
+                if fb in wanted:
+                    fallback = get_icon(fb)
+                    if fallback is not None:
+                        break
+            if fallback is None and found:
+                fallback = next(iter(found.values()))
+            if fallback is None:
+                missing.append(name)
+                continue
+            srcp = fallback
+            warn(f"health icon '{name}' not found; using fallback '{fallback.stem}'")
+        dst = icons_out / f"{name}.png"
+        try:
+            if Image is not None:
+                img = Image.open(srcp).convert("RGBA")
+                if img.width < img.height * 1.5:
+                    # single frame: duplicate horizontally so Psych gets 2 frames
+                    canvas = Image.new("RGBA", (img.width * 2, img.height), (0, 0, 0, 0))
+                    canvas.paste(img, (0, 0))
+                    canvas.paste(img, (img.width, 0))
+                    img = canvas
+                img.save(dst)
+            else:
+                copy_file(srcp, dst)
+        except Exception as e:  # noqa: BLE001
+            warn(f"health icon '{name}' conversion failed: {e}")
+            copy_file(srcp, dst)
+    if missing:
+        warn(f"health icons missing entirely: {', '.join(missing[:20])}")
+    REPORT["healthIcons"] = {"wanted": sorted(w for w in wanted if w), "found": sorted(found.keys()), "missing": missing}
+
+
 def build_characters(src: Path) -> None:
     chars_dir = src / "data" / "characters"
     out_dir = BUILD / "characters"
@@ -362,6 +844,7 @@ def build_characters(src: Path) -> None:
         warn("data/characters missing")
         return
     char_names = set()
+    wanted_icons: set[str] = set()
     for p in sorted(chars_dir.iterdir()):
         if p.suffix.lower() == ".json":
             data = load_json(p)
@@ -387,8 +870,12 @@ def build_characters(src: Path) -> None:
                     # first part (animate folders cannot be merged easily)
                     fixed["image"] = parts[0]
                     warn(f"character {name}: using only first atlas '{parts[0]}'")
+            filter_animate_character_animations(src, fixed, name)
             (out_dir / f"{name}.json").write_text(json.dumps(fixed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             char_names.add(name)
+            hi = fixed.get("healthicon")
+            if isinstance(hi, str) and hi:
+                wanted_icons.add(hi)
         elif p.suffix.lower() == ".hx":
             text = convert_script(p, f"characters/{p.name}", mode="character")
             if text is not None:
@@ -403,17 +890,22 @@ def build_characters(src: Path) -> None:
             (out_dir / "bf-pixel.json").write_text(json.dumps(fixed, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             warn("character bf-pixel was missing; cloned from bf")
 
-    # copy icon images that exist in raw images/icons
+    build_health_icons(src, wanted_icons)
+    # copy extra icon images that exist in raw images/icons
     icons_src = src_images / "icons"
     if icons_src.is_dir():
         for p in icons_src.iterdir():
             if p.is_file() and p.suffix.lower() == ".png":
-                copy_file(p, BUILD / "images" / "icons" / p.name)
+                if not (BUILD / "images" / "icons" / p.name).exists():
+                    copy_file(p, BUILD / "images" / "icons" / p.name)
 
 
 # ---------------------------------------------------------------------------
 # Stages
 # ---------------------------------------------------------------------------
+HUD_STAGE_UIS: set = set()
+
+
 def build_stages(src: Path) -> None:
     stages_src = src / "data" / "stages"
     out_dir = BUILD / "stages"
@@ -449,8 +941,23 @@ def build_stages(src: Path) -> None:
             stage_file["stageUI"] = "pixel"
         if not stage_file.get("directory"):
             stage_file["directory"] = ""
-        (out_dir / f"{name}.json").write_text(json.dumps(stage_file, indent=1), encoding="utf-8")
         script = st_dir / "script.hx"
+        hud_ui = None
+        if script.exists():
+            try:
+                st_text = script.read_text(encoding="utf-8-sig", errors="ignore").lower()
+            except Exception:  # noqa: BLE001
+                st_text = ""
+            if "ourple_hud" in st_text:
+                hud_ui = "ourple"
+            elif "crunchin_hud" in st_text:
+                hud_ui = "crunchin"
+            elif "pixel_hud" in st_text:
+                hud_ui = "pixel"
+        if hud_ui:
+            stage_file["stageUI"] = hud_ui
+            HUD_STAGE_UIS.add(hud_ui)
+        (out_dir / f"{name}.json").write_text(json.dumps(stage_file, indent=1), encoding="utf-8")
         if script.exists():
             text = convert_script(script, f"stages/{name}.hx", mode="stage")
             if text is not None:
@@ -590,6 +1097,8 @@ def build_songs(src: Path) -> dict:
             sobj = data.get("song")
             if not isinstance(sobj, dict):
                 continue
+            fmt_val = str(sobj.get("format") or "").lower()
+            is_nmv2 = fmt_val == "nmv2"
             sobj["song"] = canonical
             sobj["needsVoices"] = has_voices
             for meta_key in ("player1", "player2", "player3", "gfVersion", "stage", "speed", "bpm"):
@@ -630,6 +1139,7 @@ def build_songs(src: Path) -> dict:
                     sec["gfSection"] = False
                 if "altAnim" not in sec:
                     sec["altAnim"] = False
+                must_hit = bool(sec.get("mustHitSection"))
                 clean = []
                 for n in sec["sectionNotes"]:
                     if not isinstance(n, list) or len(n) < 3:
@@ -647,6 +1157,10 @@ def build_songs(src: Path) -> dict:
                         continue
                     if lane < 0:
                         continue
+                    if is_nmv2 and not must_hit:
+                        # nmv2 charts use absolute lanes (0-3 player, 4-7 opponent);
+                        # Psych interprets lanes relative to mustHitSection.
+                        lane = lane + 4 if lane < 4 else lane - 4
                     if sus < 0:
                         sus = 0.0
                     nt = n[3] if len(n) > 3 and isinstance(n[3], str) else ""
@@ -654,6 +1168,55 @@ def build_songs(src: Path) -> dict:
                 sec["sectionNotes"] = clean
             if dropped_extra:
                 warn(f"song {folder} {d}: dropped {dropped_extra} notes from extra strumline (Psych has 2 playfields)")
+            # note skins / splash from chart arrowSkins
+            arr = sobj.get("arrowSkins")
+            player_entry = None
+            opp_entry = None
+            if isinstance(arr, list) and arr:
+                player_entry = arr[0] if isinstance(arr[0], str) else None
+                opp_entry = arr[1] if len(arr) > 1 and isinstance(arr[1], str) else None
+            legacy = sobj.get("arrowSkin")
+            legacy_entry = legacy.strip() if isinstance(legacy, str) else None
+
+            def resolve_skin(entry):
+                if not entry:
+                    return None
+                key = str(entry).strip()
+                if not key:
+                    return None
+                if key in NOTE_SKINS:
+                    return NOTE_SKINS[key]
+                low = key.lower()
+                for k, v in NOTE_SKINS.items():
+                    if k.lower() == low:
+                        return v
+                return None
+
+            player_info = resolve_skin(player_entry)
+            if player_info is not None and player_info.get("missing_texture") and legacy_entry:
+                alt = resolve_skin(legacy_entry)
+                if alt is not None and not alt.get("missing_texture"):
+                    player_info = alt
+            if player_info is None and legacy_entry:
+                player_info = resolve_skin(legacy_entry)
+            if player_info is None:
+                player_info = resolve_skin("default") or {"path": "noteSkins/NOTE_assets", "splash": None}
+            opp_info = resolve_skin(opp_entry) or player_info
+            if opp_info.get("missing_texture") and legacy_entry:
+                alt2 = resolve_skin(legacy_entry)
+                if alt2 is not None and not alt2.get("missing_texture"):
+                    opp_info = alt2
+            sobj["arrowSkin"] = player_info["path"]
+            if opp_info["path"] != player_info["path"]:
+                sobj["dsOpponentSkin"] = opp_info["path"]
+            else:
+                sobj.pop("dsOpponentSkin", None)
+            splash = player_info.get("splash") or opp_info.get("splash")
+            if splash:
+                sobj["splashSkin"] = splash
+            # mod note art is already coloured; disable Psych's RGB recolouring shader
+            if "disableNoteRGB" not in sobj:
+                sobj["disableNoteRGB"] = True
             sobj["notes"] = notes
             dump_json(out_song_dir / f"{formatted}{diff_suffix[d]}.json", data)
             info["difficulties"].append(d)
@@ -735,7 +1298,7 @@ def build_data_scripts(src: Path) -> None:
     nt_src = src / "data" / "notetypes"
     if nt_src.is_dir():
         for p in sorted(nt_src.glob("*.hx")):
-            text = convert_script(p, f"custom_notetypes/{p.name}", mode="play")
+            text = convert_script(p, f"custom_notetypes/{p.name}", mode="notetype", note_type=p.stem)
             if text is not None:
                 out = BUILD / "custom_notetypes" / p.name
                 out.parent.mkdir(parents=True, exist_ok=True)
@@ -761,6 +1324,174 @@ def build_global_scripts(src: Path) -> None:
                 if text is not None:
                     (out_dir / name).write_text(text, encoding="utf-8")
                     warn(f"global script {name} used auto-conversion (no override)")
+
+
+# ---------------------------------------------------------------------------
+# HUD assets (ratings / combo numbers / health icons / countdown)
+# ---------------------------------------------------------------------------
+def _find_raw_dir(src: Path, rel: str) -> Path | None:
+    cur = src / "images"
+    for part in [p for p in rel.replace("\\", "/").split("/") if p]:
+        if not cur.is_dir():
+            return None
+        nxt = None
+        for child in cur.iterdir():
+            if child.is_dir() and child.name.lower() == part.lower():
+                nxt = child
+                break
+        if nxt is None:
+            return None
+        cur = nxt
+    return cur if cur.is_dir() else None
+
+
+def _find_png(src_dir: Path | None, stem: str) -> Path | None:
+    if src_dir is None or not src_dir.is_dir():
+        return None
+    low = stem.lower()
+    for f in sorted(src_dir.iterdir()):
+        if f.is_file() and f.suffix.lower() == ".png" and f.stem.lower() == low:
+            return f
+    return None
+
+
+def _write_placeholder_png(path: Path, width: int = 2, height: int = 2) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        from PIL import Image
+        Image.new("RGBA", (width, height), (0, 0, 0, 0)).save(path)
+    except Exception:  # noqa: BLE001
+        try:
+            path.write_bytes(b"")
+        except Exception:  # noqa: BLE001
+            pass
+
+
+def build_hud_assets(src: Path) -> None:
+    raw_image(src, "x")  # initialise raw image index
+    # diagnostics listing of relevant raw image files
+    try:
+        idx = _RAW_IMG_CACHE.get("index") or {}
+        pat = re.compile(r"(icon|hud|rating|combo|num\d|splash|health|timebar|countdown)", re.I)
+        hits = [k for k in sorted(idx.keys()) if pat.search(k)]
+        REPORT["rawImageTotal"] = len(idx)
+        REPORT["rawImageInfo"] = hits[:600]
+        hud_dirs = set()
+        for k in idx:
+            low = k.lower()
+            if any(s in low for s in ("/hud/", "ratings/", "combo/", "icons/")):
+                d = k.rsplit("/", 1)[0]
+                if len(hud_dirs) < 120:
+                    hud_dirs.add(idx[k].parent.relative_to(src / "images").as_posix())
+        REPORT["rawHudDirs"] = sorted(hud_dirs)
+    except Exception:  # noqa: BLE001
+        pass
+
+    ratings_src = _find_raw_dir(src, "UI/game/HUD/ratings")
+    combo_src = _find_raw_dir(src, "UI/game/HUD/combo")
+    countdown_src = _find_raw_dir(src, "UI/game/HUD/countdown")
+
+    def build_set(ui_name: str, r_dir: Path | None, c_dir: Path | None, pixel_suffix: bool) -> None:
+        base = BUILD / "images" / (f"{ui_name}UI" if ui_name else "")
+        if ui_name:
+            base.mkdir(parents=True, exist_ok=True)
+            if pixel_suffix:
+                base = BUILD / "images" / f"{ui_name}UI"
+        # ratings
+        for rname in ("sick", "good", "bad", "shit", "epic"):
+            dst = base / (f"ratings/{rname}.png" if not ui_name else f"{rname}.png")
+            done = False
+            sp = _find_png(r_dir, rname)
+            if sp is not None:
+                copy_file(sp, dst)
+                done = True
+            if not done and rname == "sick":
+                ep = _find_png(r_dir, "epic")
+                if ep is not None:
+                    copy_file(ep, dst)
+                    done = True
+            if not done:
+                # fall back to the default set we built earlier
+                fallback = BUILD / "images" / "ratings" / f"{rname}.png"
+                if fallback.exists() and fallback.resolve() != dst.resolve():
+                    copy_file(fallback, dst)
+                    done = True
+            if not done:
+                _write_placeholder_png(dst, 4, 4)
+                warn(f"rating image '{rname}' missing for {ui_name or 'default'} HUD")
+            if ui_name and pixel_suffix:
+                try:
+                    copy_file(dst, base / f"{rname}-pixel.png")
+                except Exception:  # noqa: BLE001
+                    pass
+        # combo numbers
+        for i in range(10):
+            name = f"num{i}"
+            dst = base / (f"{name}.png" if not ui_name else f"{name}.png")
+            sp = _find_png(c_dir, name)
+            if sp is not None:
+                copy_file(sp, dst)
+            else:
+                fallback = BUILD / "images" / f"{name}.png"
+                if fallback.exists() and fallback.resolve() != dst.resolve():
+                    copy_file(fallback, dst)
+                elif not dst.exists():
+                    _write_placeholder_png(dst, 4, 4)
+                    if not ui_name:
+                        warn(f"combo number image '{name}' missing")
+            if ui_name and pixel_suffix:
+                try:
+                    copy_file(dst, base / f"{name}-pixel.png")
+                except Exception:  # noqa: BLE001
+                    pass
+        # combo word
+        dst_combo = base / ("combo.png")
+        sp = _find_png(c_dir, "combo")
+        if sp is not None:
+            copy_file(sp, dst_combo)
+        elif dst_combo != BUILD / "images" / "combo.png" and (BUILD / "images" / "combo.png").exists():
+            copy_file(BUILD / "images" / "combo.png", dst_combo)
+        elif not dst_combo.exists():
+            _write_placeholder_png(dst_combo, 2, 2)
+        if ui_name and pixel_suffix:
+            try:
+                copy_file(dst_combo, base / "combo-pixel.png")
+            except Exception:  # noqa: BLE001
+                pass
+        # countdown sprites for custom stageUI (avoid null images)
+        if ui_name:
+            cd_out = base
+            for cd_name in ("ready", "set", "go"):
+                sp = None
+                if countdown_src is not None:
+                    sp = _find_png(countdown_src, cd_name)
+                    if sp is None:
+                        sp = _find_png(countdown_src, f"{cd_name}-pixel")
+                dst = cd_out / f"{cd_name}.png"
+                if sp is not None:
+                    copy_file(sp, dst)
+                elif not dst.exists():
+                    _write_placeholder_png(dst, 8, 8)
+                if pixel_suffix:
+                    try:
+                        copy_file(dst, cd_out / f"{cd_name}-pixel.png")
+                    except Exception:  # noqa: BLE001
+                        pass
+
+    build_set("", ratings_src, combo_src, False)
+    stage_ui_dirs = {
+        "ourple": ("backgrounds/ourple/hud/ratings", "backgrounds/ourple/hud/combo"),
+        "crunchin": ("backgrounds/crunchin/hud/ratings", "backgrounds/crunchin/hud/combo"),
+        "pixel": ("UI/game/pixel/ranks", "UI/game/pixel/combo"),
+    }
+    for ui_name in sorted(HUD_STAGE_UIS | ({"pixel"} if "pixel" in HUD_STAGE_UIS else set())):
+        r_rel, c_rel = stage_ui_dirs.get(ui_name, (None, None))
+        r_dir = _find_raw_dir(src, r_rel) if r_rel else None
+        c_dir = _find_raw_dir(src, c_rel) if c_rel else None
+        if r_dir is None and ui_name != "pixel":
+            warn(f"HUD {ui_name}: ratings folder missing, using default ratings")
+        build_set(ui_name, r_dir, c_dir, ui_name == "pixel")
+    REPORT["stageUIs"] = sorted(HUD_STAGE_UIS)
 
 
 # ---------------------------------------------------------------------------
@@ -1038,8 +1769,24 @@ def verify_build(song_info: dict) -> None:
                 err(f"{fmt}: stage {stage!r} not found")
             for ckey in ("player1", "player2", "gfVersion"):
                 c = sobj.get(ckey)
-                if isinstance(c, str) and c and not (BUILD / "characters" / f"{c}.json").exists():
-                    err(f"{fmt}: character {c!r} ({ckey}) not found")
+                if isinstance(c, str) and c:
+                    cfile = BUILD / "characters" / f"{c}.json"
+                    if not cfile.exists():
+                        err(f"{fmt}: character {c!r} ({ckey}) not found")
+                    else:
+                        cdata = load_json(cfile) or {}
+                        hi = cdata.get("healthicon")
+                        if isinstance(hi, str) and hi and not (BUILD / "images" / "icons" / f"{hi}.png").exists():
+                            err(f"{fmt}: health icon {hi!r} for character {c!r} missing")
+            for skin_key in ("arrowSkin", "dsOpponentSkin"):
+                sk = sobj.get(skin_key)
+                if isinstance(sk, str) and sk:
+                    if not (BUILD / "images" / (sk + ".png")).exists() or not (BUILD / "images" / (sk + ".xml")).exists():
+                        err(f"{fmt}: note skin {sk!r} ({skin_key}) files missing")
+            sp = sobj.get("splashSkin")
+            if isinstance(sp, str) and sp:
+                if not (BUILD / "images" / (sp + ".png")).exists() or not (BUILD / "images" / (sp + ".xml")).exists():
+                    err(f"{fmt}: splash skin {sp!r} files missing")
         evp = BUILD / "data" / fmt / "events.json"
         if evp.exists():
             ev = load_json(evp)
@@ -1089,6 +1836,7 @@ def main() -> None:
     copy_assets(src)
     build_characters(src)
     build_stages(src)
+    build_hud_assets(src)
     song_info = build_songs(src)
     build_data_scripts(src)
     build_global_scripts(src)
