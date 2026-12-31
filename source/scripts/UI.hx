@@ -3,6 +3,7 @@ import flixel.text.FlxText;
 // Psych 0.7.3 port of the D-Sides in-game UI script (formerly NMV scripts/UI.hx)
 
 var hudImageOk:Bool = false;
+var dsDiagDone:Bool = false;
 
 function onCreatePost()
 {
@@ -94,6 +95,31 @@ function onUpdatePost(elapsed)
 		game.scoreTxt.scale.set(1, 1);
 	}
 	catch (e:Dynamic) {}
+
+	if (!dsDiagDone && game != null && game.elapsed != null && game.elapsed > 1.5)
+	{
+		dsDiagDone = true;
+		try
+		{
+			var c = game.dad;
+			trace("DSCHAR dad=" + c.curCharacter + " animate=" + c.isAnimateAtlas + " atlas=" + (c.atlas != null) + " anim=" + c.getAnimationName() + " alpha=" + c.alpha + " visible=" + c.visible + " x=" + c.x + " y=" + c.y + " w=" + c.width + " h=" + c.height + " frames=" + (c.frames != null));
+			if (c.atlas != null)
+				trace("DSATLAS w=" + c.atlas.width + " h=" + c.atlas.height + " alpha=" + c.atlas.alpha + " visible=" + c.atlas.visible + " x=" + c.atlas.x + " y=" + c.atlas.y);
+		}
+		catch (e:Dynamic) { trace("DSCHAR err " + e); }
+		try
+		{
+			var p = game.boyfriend;
+			trace("DSCHAR bf=" + p.curCharacter + " animate=" + p.isAnimateAtlas + " atlas=" + (p.atlas != null) + " anim=" + p.getAnimationName() + " alpha=" + p.alpha + " visible=" + p.visible + " x=" + p.x + " y=" + p.y);
+		}
+		catch (e:Dynamic) { trace("DSCHAR bf err " + e); }
+		try
+		{
+			var g = game.gf;
+			if (g != null) trace("DSCHAR gf=" + g.curCharacter + " animate=" + g.isAnimateAtlas + " atlas=" + (g.atlas != null) + " anim=" + g.getAnimationName() + " alpha=" + g.alpha + " visible=" + g.visible + " x=" + g.x + " y=" + g.y);
+		}
+		catch (e:Dynamic) { trace("DSCHAR gf err " + e); }
+	}
 }
 
 function onDestroy()

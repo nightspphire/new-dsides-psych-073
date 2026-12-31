@@ -29,7 +29,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          rm -f validation/*.png validation/input.log validation/wine.log validation/wine_tail.txt validation/xwininfo.txt validation/psych_zip.txt
+          rm -f validation/*.png validation/*.log validation/wine_tail.txt validation/xwininfo.txt validation/psych_zip.txt
           mkdir -p psychrun validation tmp_mod
           curl -L --retry 3 -o psych.zip https://github.com/ShadowMario/FNF-PsychEngine/releases/download/0.7.3/PsychEngine-Windows64.zip
           unzip -q psych.zip -d psychrun
@@ -54,27 +54,33 @@ jobs:
           export DISPLAY=:99
           openbox >/dev/null 2>&1 &
           sleep 1
-          cd "$EXEDIR"
-          wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine.log" 2>&1 &
-          WINE_PID=$!
           LOG="$GITHUB_WORKSPACE/validation/input.log"
           : > "$LOG"
-          for i in $(seq 1 30); do
-            if xdotool search --onlyvisible --name "Psych" >/dev/null 2>&1; then break; fi
-            sleep 3
-          done
-          sleep 12
-          xwininfo -root -tree > "$GITHUB_WORKSPACE/validation/xwininfo.txt" 2>&1 || true
           snap() { import -window root "$GITHUB_WORKSPACE/validation/$1" || true; }
-          WID=$(xdotool search --onlyvisible --name "Psych" | head -n 1)
-          echo "window: $WID" >> "$LOG"
+          WID=""
           press() {
+            if [ -z "$WID" ]; then return 0; fi
             xdotool windowactivate "$WID" 2>/dev/null || true
             xdotool windowfocus "$WID" 2>/dev/null || true
             sleep 0.3
             echo "before $1 active=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
             xdotool keydown "$1" || true; sleep 0.2; xdotool keyup "$1" || true; sleep 0.35
           }
+          wait_window() {
+            for i in $(seq 1 30); do
+              WID=$(xdotool search --onlyvisible --name "Psych" 2>/dev/null | head -n 1)
+              if [ -n "$WID" ]; then return 0; fi
+              sleep 3
+            done
+            return 1
+          }
+          cd "$EXEDIR"
+          wine64 PsychEngine.exe > "$GITHUB_WORKSPACE/validation/wine.log" 2>&1 &
+          WINE_PID=$!
+          wait_window
+          sleep 12
+          xwininfo -root -tree > "$GITHUB_WORKSPACE/validation/xwininfo.txt" 2>&1 || true
+          echo "window: $WID" >> "$LOG"
           snap 00_start.png
           press Escape
           sleep 2; snap 01_title_intro.png
@@ -89,14 +95,52 @@ jobs:
           for i in $(seq 1 14); do press Down; done
           sleep 2; snap 06_story_weekend1.png
           press Return
-          sleep 14; snap 07_darnell_early.png
-          sleep 6; snap 08_darnell.png
+          sleep 16; snap 07_darnell_cutscene.png
+          sleep 10; snap 08_darnell_gameplay.png
+          sleep 7; snap 09_darnell_gameplay2.png
           press Escape
-          sleep 2; snap 09_darnell_pause.png
+          sleep 2; snap 10_darnell_pause.png
           echo "active at end=$(xdotool getactivewindow getwindowname 2>&1)" >> "$LOG"
           kill $WINE_PID || true
-          sleep 2
+          sleep 3
+
+          run_extra() {
+            local idx=$1
+            local tag=$2
+            cd "$EXEDIR"
+            WID=""
+            wine64 PsychEngine.exe >> "$GITHUB_WORKSPACE/validation/wine_extra_${tag}.log" 2>&1 &
+            local pid=$!
+            wait_window
+            sleep 12
+            snap "extra_${tag}_00_start.png"
+            press Escape; sleep 1
+            press Return; sleep 2
+            press Return; sleep 2
+            press Escape; sleep 3
+            press Return; sleep 4
+            snap "extra_${tag}_01_story.png"
+            for i in $(seq 1 $idx); do press Down; done
+            sleep 1
+            snap "extra_${tag}_02_week.png"
+            press Return
+            sleep 18; snap "extra_${tag}_03_cutscene.png"
+            sleep 10; snap "extra_${tag}_04_gameplay.png"
+            sleep 7; snap "extra_${tag}_05_gameplay2.png"
+            press Escape; sleep 2
+            snap "extra_${tag}_06_pause.png"
+            kill $pid || true
+            sleep 3
+          }
+          run_extra 9 bopeebo
+          run_extra 13 satinpanties
+
           tail -n 200 "$GITHUB_WORKSPACE/validation/wine.log" > "$GITHUB_WORKSPACE/validation/wine_tail.txt" || true
+          for f in validation/wine_extra_*.log; do
+            if [ -f "$f" ]; then
+              tail -n 120 "$f" > "${f%.log}_tail.txt" || true
+            fi
+          done
           ls -la "$GITHUB_WORKSPACE/validation"
 
       - name: Commit validation artifacts
