@@ -4,11 +4,11 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
   Root window id: 0x21f (the root window) (has no name)
   Parent window id: 0x0 (none)
      26 children:
-     0xc00006 (has no name): ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0xe00006 (has no name): ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
      0x600008 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0xc00004 "Default IME": ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
-     0xa00023 (has no name): ()  1x1+0+0  +0+0
-     0xa0001b (has no name): ()  1x1+-1+-1  +-1+-1
+     0xe00004 "Default IME": ("psychengine.exe" "psychengine.exe")  1x1+0+0  +0+0
+     0xc00023 (has no name): ()  1x1+0+0  +0+0
+     0xc0001b (has no name): ()  1x1+-1+-1  +-1+-1
      0x800001 (has no name): ()  1x1+0+0  +0+0
      0x600007 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
      0x600006 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
@@ -44,9 +44,9 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
      0x200170 (has no name): ()  1x1+0+0  +0+0
      0x200241 (has no name): ()  1280x720+0+0  +0+0
         56 children:
-        0xc00003 "Friday Night Funkin': Psych Engine": ("psychengine.exe" "psychengine.exe")  1278x695+1+20  +1+20
+        0xe00003 "Friday Night Funkin': Psych Engine": ("psychengine.exe" "psychengine.exe")  1278x695+1+20  +1+20
            1 child:
-           0xa00032 (has no name): ()  1278x695+0+0  +1+20
+           0xc00032 (has no name): ()  1278x695+0+0  +1+20
         0x20028d (has no name): ()  1x1+0+0  +0+0
         0x20028c (has no name): ()  1x1+0+0  +0+0
         0x20028b (has no name): ()  1x1+0+0  +0+0
