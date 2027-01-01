@@ -16,7 +16,7 @@ xwininfo: Window id: 0x21f (the root window) (has no name)
      0x800004 (has no name): ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
      0x800002 (has no name): ("explorer.exe" "explorer.exe")  160x20+3+22  +3+22
      0x800003 "Default IME": ("explorer.exe" "explorer.exe")  1x1+0+0  +0+0
-     0x400035 (has no name): ()  1x1+-1+-1  +-1+-1
+     0x400036 (has no name): ()  1x1+-1+-1  +-1+-1
      0x800001 (has no name): ()  1x1+0+0  +0+0
      0x20011f "Openbox": ("" (none))  1x1+-100+-100  +-100+-100
      0x200173 (has no name): ()  1x1+0+0  +0+0

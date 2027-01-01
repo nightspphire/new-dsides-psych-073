@@ -34,6 +34,7 @@ source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-d
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/launch_base.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/exe_hud.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/mobian_bf.hx
-ERROR ON LOADING: mods/new-dsides/data/execution/ui.hx:1655: Unexpected }
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/execution/ui.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/EXE.hx
+mods/new-dsides/data/execution/ui.hx:52: __ds onCreatePost error: Null Function Pointer
