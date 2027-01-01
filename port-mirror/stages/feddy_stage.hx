@@ -1594,7 +1594,7 @@ function onCreatePost() {try {__dsLoadingStage = false;
 	__dsNoop();
 	game.reloadHealthBarColors();
 	for (i in [game.dad, game.boyfriend])
-
+__dsNoop();
 } catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 
 function postReceptorGeneration(){

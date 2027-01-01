@@ -1651,7 +1651,7 @@ function onCreatePost() {try {__dsLoadingStage = false;
 
 	for (m in [game.boyfriendGroup, game.dadGroup]) {
 		for (f in m.members)
-
+__dsNoop();
 	}
 
 	                      

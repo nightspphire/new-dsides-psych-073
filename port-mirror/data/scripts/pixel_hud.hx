@@ -1579,7 +1579,7 @@ function onCreatePost()
     for(i in [game.dadGroup, game.boyfriendGroup])
     {
         for(spr in i.members)
-
+__dsNoop();
     }
 } catch(__dsErr:Dynamic) { __dsLogErr("onCreatePost", __dsErr); }}
 

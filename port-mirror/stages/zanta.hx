@@ -1728,7 +1728,7 @@ function onCreatePost() {try {__dsLoadingStage = false;
 			case 'swaphats':
 				game.isCameraOnForcedPos = false;
 				__dsChangeCharacter('zanta-hat', 1);
-
+__dsNoop();
 				tom.x -= 400;
 				tom.cameraPosition[0] -= 100;
 
@@ -1836,7 +1836,7 @@ function onCreatePost() {try {__dsLoadingStage = false;
 		__dsTween(game.camHUD, {alpha: 0}, 1, {startDelay: 0.25});
 	});
 
-
+__dsNoop();
 
 	for (char in [game.boyfriend, matt]) {
 		__dsWatchAnim(char, false, (anim) -> {
