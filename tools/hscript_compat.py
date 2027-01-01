@@ -2567,7 +2567,7 @@ def convert(source: str, *, mode: str = "play", note_type: str | None = None) ->
 
     out = _join(segs)
     out = DROP_ASSIGN.sub("", out)
-    out = DROP_CAM_DISP.sub("", out)
+    out = DROP_CAM_DISP.sub("__dsNoop();", out)
     out = CROSS_BLEND.sub("__dsNoop();", out)
     out = auto_declare_globals(out)
     if not re.search(r"\bfunction\s+onSpawnNote\b", out):
