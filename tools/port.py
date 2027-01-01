@@ -504,6 +504,88 @@ def _build_splash_from_skin(src: Path, skin_data: dict, splash_tex: str, out_rel
     return True
 
 
+def _build_pixel_note_sheets(xmlp: Path, pngp: Path) -> None:
+    """Compose Psych's pixelUI note spritesheets from the pixel noteskin atlas."""
+    try:
+        from PIL import Image
+    except Exception:  # noqa: BLE001
+        return
+    root, items = _parse_atlas(xmlp)
+    if items is None or root is None:
+        return
+    try:
+        sheet = Image.open(pngp).convert("RGBA")
+    except Exception:  # noqa: BLE001
+        return
+    cell = 17
+    for a in items:
+        try:
+            cell = max(cell, int(float(a.get("width", 0))), int(float(a.get("height", 0))))
+        except (TypeError, ValueError):
+            pass
+    by_name = {str(a.get("name", "")): a for a in items}
+
+    def find_attr(*prefixes):
+        for pref in prefixes:
+            if not pref:
+                continue
+            lower = pref.lower()
+            for n, a in by_name.items():
+                nl = n.lower()
+                if nl == lower or (nl.startswith(lower) and nl[len(lower):].isdigit()):
+                    return a
+        return None
+
+    def crop_attr(attrs):
+        if attrs is None:
+            return None, 0, 0
+        try:
+            x = int(float(attrs.get("x", 0)))
+            y = int(float(attrs.get("y", 0)))
+            w = int(float(attrs.get("width", 0)))
+            h = int(float(attrs.get("height", 0)))
+        except (TypeError, ValueError):
+            return None, 0, 0
+        if w <= 0 or h <= 0:
+            return None, 0, 0
+        return sheet.crop((x, y, x + w, y + h)), w, h
+
+    def paste_cell(dst, col, row, attrs, stretch_v=False):
+        piece, w, h = crop_attr(attrs)
+        if piece is None:
+            return
+        if stretch_v:
+            nearest = getattr(Image, "Resampling", Image).NEAREST
+            piece = piece.resize((max(1, w), cell), nearest)
+            h = cell
+        ox = (cell - w) // 2
+        dst.paste(piece, (col * cell + ox, row * cell + (cell - h) // 2), piece)
+
+    dirs = ["left", "down", "up", "right"]
+    colors = ["purple", "blue", "green", "red"]
+    main = Image.new("RGBA", (cell * 4, cell * 5), (0, 0, 0, 0))
+    ends = Image.new("RGBA", (cell * 4, cell * 2), (0, 0, 0, 0))
+    dir_cap = [d.upper() for d in dirs]
+    for c in range(4):
+        d = dirs[c]
+        col = colors[c]
+        paste_cell(main, c, 0, find_attr("arrow" + dir_cap[c], "arrow static " + d, "arrow " + d, d))
+        paste_cell(main, c, 1, find_attr(col, col + "0", d))
+        paste_cell(main, c, 2, find_attr(d + " press0001", d + " press0000", d + " press"))
+        paste_cell(main, c, 3, find_attr(d + " confirm0000", d + " confirm"))
+        paste_cell(main, c, 4, find_attr(d + " confirm0001", d + " confirm0000", d + " confirm"))
+        paste_cell(ends, c, 0, find_attr(col + " hold piece", d + " hold piece", "hold piece"), stretch_v=True)
+        paste_cell(ends, c, 1, find_attr(col + " hold end", d + " hold end", "end hold", "pruple end hold", "purple hold end"))
+    out_dir = BUILD / "images" / "pixelUI" / "noteSkins"
+    try:
+        out_dir.mkdir(parents=True, exist_ok=True)
+        main.save(out_dir / "pixel.png")
+        ends.save(out_dir / "pixelENDS.png")
+        REPORT["pixelNoteSheets"] = True
+    except Exception as e:  # noqa: BLE001
+        warn(f"failed to write pixel note sheets: {e}")
+
+
 def build_note_skins(src: Path) -> None:
     """Create Psych noteSkins/<id> atlases and noteSplashes atlases."""
     skins_dir = src / "data" / "noteskins"
@@ -523,6 +605,7 @@ def build_note_skins(src: Path) -> None:
         return
     default_skin_path = None
     raw_paths: dict[str, str] = {}
+    raw_sources: dict[str, tuple[Path, Path]] = {}
     for sid, data in skins.items():
         tex = str(data.get("noteTexture") or "").replace("\\", "/").strip("/")
         xmlp = raw_image(src, tex + ".xml")
@@ -530,6 +613,7 @@ def build_note_skins(src: Path) -> None:
         if xmlp is None or pngp is None:
             warn(f"noteskin {sid}: texture '{tex}' missing")
             continue
+        raw_sources[sid] = (xmlp, pngp)
         is_default = sid == "default"
         out_rel = "noteSkins/NOTE_assets" if is_default else f"noteSkins/{sid}"
         if _write_note_atlas(xmlp, pngp, BUILD / "images" / out_rel, data, sid):
@@ -582,6 +666,8 @@ def build_note_skins(src: Path) -> None:
         }
     REPORT["noteSkins"] = {k: v["path"] for k, v in sorted(NOTE_SKINS.items())}
     REPORT["noteSplashes"] = {k: v for k, v in sorted(SPLASH_INFO.items()) if v}
+    if "pixel" in raw_sources:
+        _build_pixel_note_sheets(*raw_sources["pixel"])
 
 
 def normalize_custom_note_atlases(src: Path) -> None:

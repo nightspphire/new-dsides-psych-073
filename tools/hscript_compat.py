@@ -937,41 +937,8 @@ function __dsChartFromPath(key) {
 function __dsCharMid(c) {
 	if (c == null) return { x: 640, y: 360 };
 	try {
-		if (c.isAnimateAtlas == true && c.atlas != null) {
-			var fr = null;
-			try { fr = Reflect.field(c.atlas, "_flashRect"); } catch(eFR:Dynamic) {}
-			if (fr != null) {
-				var fw = fr.width; var fh = fr.height;
-				if (fw != null && fh != null && fw > 1 && fh > 1) {
-					var cam = null;
-					try { cam = FlxG.camera; } catch(eC:Dynamic) {}
-					var scx = 0.0; var scy = 0.0;
-					try { scx = cam.scroll.x * c.scrollFactor.x; scy = cam.scroll.y * c.scrollFactor.y; } catch(eS0:Dynamic) {}
-					return { x: fr.x + scx + fw * 0.5, y: fr.y + scy + fh * 0.5 };
-				}
-			}
-		}
-		var w = c.width;
-		var h = c.height;
-		var isAnim = false;
-		try {
-			if (c.isAnimateAtlas == true && c.atlas != null && c.atlas.width > 1 && c.atlas.height > 1) {
-				w = c.atlas.width;
-				h = c.atlas.height;
-				isAnim = true;
-			}
-		} catch(eA:Dynamic) {}
-		if (w == null || w < 1) w = 300;
-		if (h == null || h < 1) h = 400;
-		var sx = 1.0; var sy = 1.0;
-		try { sx = c.scale.x; sy = c.scale.y; } catch(eS:Dynamic) {}
-		if (isAnim) {
-			var ox = 0.0; var oy = 0.0;
-			try { ox = c.offset.x; oy = c.offset.y; } catch(eO:Dynamic) {}
-			return { x: c.x - ox * sx + w * 0.5, y: c.y - oy * sy + h * 0.5 };
-		}
 		var p = c.getMidpoint();
-		return { x: p.x, y: p.y };
+		if (p != null) return { x: p.x, y: p.y };
 	} catch(e:Dynamic) {}
 	return { x: c.x, y: c.y };
 }
@@ -2234,6 +2201,10 @@ RULES.append((r":\s*FlxShader\b", ""))
 DROP_ASSIGN = re.compile(
     r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale)\s*=\s*[^;\n]+;[ \t]*"
 )
+# NMV-only Character field (camDisplacement) assignments, including chained ones
+DROP_CAM_DISP = re.compile(
+    r"(?m)^[ \t]*(?:[A-Za-z_][\w\.]*\.camDisplacement\s*=\s*)+[^;\n]+;[ \t]*"
+)
 CROSS_BLEND = re.compile(r"[A-Za-z_][\w\.]*(?:\.[A-Za-z_][\w\.]*)*\.crossCameraBlending\s*=\s*[^;\n]+;")
 
 CALLBACKS_TO_WRAP = [
@@ -2596,6 +2567,7 @@ def convert(source: str, *, mode: str = "play", note_type: str | None = None) ->
 
     out = _join(segs)
     out = DROP_ASSIGN.sub("", out)
+    out = DROP_CAM_DISP.sub("", out)
     out = CROSS_BLEND.sub("__dsNoop();", out)
     out = auto_declare_globals(out)
     if not re.search(r"\bfunction\s+onSpawnNote\b", out):
