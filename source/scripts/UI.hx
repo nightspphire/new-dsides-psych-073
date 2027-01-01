@@ -4,9 +4,10 @@ import flixel.text.FlxText;
 
 var hudImageOk:Bool = false;
 var appliedStrumSkins:Bool = false;
-var diagFrames:Int = 0;
-var diagDone:Bool = false;
 var lastInControl:Bool = true;
+var dsPrevScrollX:Float = 0;
+var dsPrevScrollY:Float = 0;
+var dsHasPrevScroll:Bool = false;
 
 function resizeBar(bar)
 {
@@ -36,25 +37,38 @@ function syncAnimateChar(c)
 			return;
 		var fr = null;
 		try { fr = Reflect.field(c.atlas, "_flashRect"); } catch (e0:Dynamic) {}
+		var scx = 0.0;
+		var scy = 0.0;
+		try
+		{
+			if (dsHasPrevScroll)
+			{
+				scx = dsPrevScrollX * c.scrollFactor.x;
+				scy = dsPrevScrollY * c.scrollFactor.y;
+			}
+			else
+			{
+				scx = FlxG.camera.scroll.x * c.scrollFactor.x;
+				scy = FlxG.camera.scroll.y * c.scrollFactor.y;
+			}
+		}
+		catch (e1:Dynamic) {}
 		if (fr != null)
 		{
 			var fw = fr.width;
 			var fh = fr.height;
 			if (fw != null && fh != null && fw > 1 && fh > 1)
 			{
-				var scx = 0.0;
-				var scy = 0.0;
-				try
-				{
-					scx = FlxG.camera.scroll.x * c.scrollFactor.x;
-					scy = FlxG.camera.scroll.y * c.scrollFactor.y;
-				}
-				catch (e1:Dynamic) {}
 				var cx = fr.x + scx + fw * 0.5;
 				var cy = fr.y + scy + fh * 0.5;
-				c.width = 2 * (cx - c.x);
-				c.height = 2 * (cy - c.y);
-				return;
+				var nw = 2 * (cx - c.x);
+				var nh = 2 * (cy - c.y);
+				if (nw > 1 && nh > 1 && nw < 6000 && nh < 6000)
+				{
+					c.width = nw;
+					c.height = nh;
+					return;
+				}
 			}
 		}
 		var aw = c.atlas.width;
@@ -64,11 +78,19 @@ function syncAnimateChar(c)
 			var ox = 0.0;
 			var oy = 0.0;
 			try { ox = c.offset.x; oy = c.offset.y; } catch (e2:Dynamic) {}
-			var cx2 = c.x - ox + aw * 0.5;
-			var cy2 = c.y - oy + ah * 0.5;
-			c.width = 2 * (cx2 - c.x);
-			c.height = 2 * (cy2 - c.y);
+			var nw2 = aw - 2 * ox;
+			var nh2 = ah - 2 * oy;
+			if (nw2 > 1 && nh2 > 1 && nw2 < 6000 && nh2 < 6000)
+			{
+				c.width = nw2;
+				c.height = nh2;
+				return;
+			}
 		}
+		if (c.width == null || c.width <= 1 || c.width > 6000)
+			c.width = 300;
+		if (c.height == null || c.height <= 1 || c.height > 6000)
+			c.height = 400;
 	}
 	catch (e:Dynamic) {}
 }
@@ -150,6 +172,7 @@ function dispatchField(id, kind, note)
 function onCreatePost()
 {
 	FlxG.mouse.visible = false;
+	try { game.showCombo = true; } catch (eCombo:Dynamic) {}
 
 	// HUD fonts
 	try
@@ -323,35 +346,14 @@ function onUpdatePost(elapsed)
 	}
 	catch (eC:Dynamic) {}
 
-	// temporary diagnostics for validation builds
-	if (!diagDone)
+	// remember the camera scroll last used for drawing animate character bounds
+	try
 	{
-		diagFrames += 1;
-		if (diagFrames == 25)
-		{
-			diagDone = true;
-			try
-			{
-				var names = ["gf", "dad", "bf"];
-				var chars = [game.gf, game.dad, game.boyfriend];
-				for (i in 0...3)
-				{
-					var c = chars[i];
-					if (c == null) continue;
-					var fr = null;
-					try { fr = Reflect.field(c.atlas, "_flashRect"); } catch (eD:Dynamic) {}
-					var msg = "__dsDiag " + names[i] + " x=" + Std.int(c.x) + " y=" + Std.int(c.y)
-						+ " w=" + Std.int(c.width) + " h=" + Std.int(c.height)
-						+ " aw=" + Std.int(c.atlas.width) + " ah=" + Std.int(c.atlas.height)
-						+ " off=" + Std.int(c.offset.x) + "," + Std.int(c.offset.y);
-					if (fr != null)
-						msg += " fr=" + Std.int(fr.x) + "," + Std.int(fr.y) + "," + Std.int(fr.width) + "," + Std.int(fr.height);
-					game.addTextToDebug(msg, FlxColor.WHITE);
-				}
-			}
-			catch (eDiag:Dynamic) {}
-		}
+		dsPrevScrollX = FlxG.camera.scroll.x;
+		dsPrevScrollY = FlxG.camera.scroll.y;
+		dsHasPrevScroll = true;
 	}
+	catch (eScroll:Dynamic) {}
 }
 
 function onDestroy()

@@ -30,7 +30,6 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsAbLogged = false;
 var __dsZStore = [];
 var __dsModVars = {};
 var __dsModEvents = [];
@@ -97,10 +96,6 @@ function __dsDestroy(obj) {
 function __dsNewUniformNode(txt) { return null; }
 function __dsAddBehind(obj) {
 	if (obj == null) return obj;
-	if (!__dsAbLogged) {
-		__dsAbLogged = true;
-		try { trace("__dsAB " + PlayState.SONG.song + " hasGame=" + (game != null) + " hasGF=" + (game != null && game.gfGroup != null)); } catch(eDbg:Dynamic) {}
-	}
 	try {
 		if (game != null && game.members != null && game.gfGroup != null) {
 			var idx = game.members.indexOf(game.gfGroup);
@@ -109,7 +104,7 @@ function __dsAddBehind(obj) {
 				return obj;
 			}
 		}
-	} catch(e:Dynamic) { try { trace("__dsABerr " + e); } catch(eT:Dynamic) {} }
+	} catch(e:Dynamic) {}
 	try { if (game != null) game.add(obj); } catch(e2:Dynamic) {}
 	return obj;
 }
@@ -187,19 +182,25 @@ function __dsHasAnimate(s) {
 	return false;
 }
 
-function __dsNewBopper(?x, ?y) {
+function __dsNewBopper(?x, ?y, ?path) {
 	var xx = x == null ? 0 : x;
 	var yy = y == null ? 0 : y;
-	try {
-		var c = Type.resolveClass("flxanimate.FlxAnimate");
-		if (c != null) {
-			var a = Type.createInstance(c, [xx, yy]);
-			if (a != null) {
-				try { a.x = xx; a.y = yy; } catch(e:Dynamic) {}
-				return a;
+	var isAnim = (path == null);
+	if (path != null) {
+		try { isAnim = FileSystem.exists(Paths.modFolders("images/" + path + "/Animation.json")); } catch(e0:Dynamic) {}
+	}
+	if (isAnim) {
+		try {
+			var c = Type.resolveClass("flxanimate.FlxAnimate");
+			if (c != null) {
+				var a = Type.createInstance(c, [xx, yy]);
+				if (a != null) {
+					try { a.x = xx; a.y = yy; } catch(e:Dynamic) {}
+					return a;
+				}
 			}
-		}
-	} catch(e2:Dynamic) {}
+		} catch(e2:Dynamic) {}
+	}
 	return new FlxSprite(xx, yy);
 }
 
@@ -278,14 +279,26 @@ function __dsEnumVal(path, name, fallback) {
 	return fallback;
 }
 
-function __dsSetFormat(t, font, size, color, align, border, borderColor, ?shadow) {
+function __dsSetFormat(t, ?font, ?size, ?color, ?align, ?border, ?borderColor, ?shadow) {
 	if (t == null) return t;
+	var sz = (size == null) ? 8 : size;
+	var col = (color == null) ? FlxColor.WHITE : color;
 	try {
-		if (shadow != null) t.setFormat(font, size, color, align, border, borderColor, true);
-		else t.setFormat(font, size, color, align, border, borderColor);
+		if (align != null && border != null && borderColor != null) {
+			if (shadow != null) t.setFormat(font, sz, col, align, border, borderColor, true);
+			else t.setFormat(font, sz, col, align, border, borderColor);
+			return t;
+		}
+		if (align != null) {
+			t.setFormat(font, sz, col, align);
+			return t;
+		}
+		t.setFormat(font, sz, col);
 		return t;
 	} catch(e:Dynamic) {}
-	try { t.setFormat(font, size, color); } catch(e2:Dynamic) {}
+	try { t.setFormat(font, sz, col, align); } catch(e2:Dynamic) {}
+	try { t.setFormat(font, sz, col); } catch(e3:Dynamic) {}
+	try { t.setFormat(font, sz); } catch(e4:Dynamic) {}
 	return t;
 }
 
@@ -1571,6 +1584,8 @@ function __dsPluginCall(plugin, func, ?args) {
 
 ALWAYS_IMPORTS = [
     "haxe.Json",
+    "sys.File",
+    "sys.FileSystem",
     "flixel.text.FlxText",
     "flixel.text.FlxTextAlign",
     "flixel.text.FlxTextBorderStyle",
@@ -2015,6 +2030,9 @@ RULES: List[Tuple[str, str]] = [
     (r"(?<![\w.$])stage\b(?!\s*:)", "game"),
     (r"\bplayHUD\.ratingGraphic\b", "game.comboGroup"),
     (r"\bplayHUD\.ratingNumGroup\b", "__dsRatingGroup()"),
+    (r"\bplayHUD\.showRatingNum\b", "game.showComboNum"),
+    (r"\bplayHUD\.showRating\b", "game.showRating"),
+    (r"\bplayHUD\.showCombo\b", "game.showCombo"),
     (r"\bplayHUD\.alpha\b", "game.camHUD.alpha"),
     (r"\bplayHUD\.visible\b", "game.camHUD.visible"),
     (r"\bplayHUD\.reloadHealthBarColors\b", "game.reloadHealthBarColors"),
@@ -2214,7 +2232,7 @@ RULES.append((r":\s*FlxShader\b", ""))
 
 # Statement-level cleanup: drop assignments of NMV-only HUD fields
 DROP_ASSIGN = re.compile(
-    r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale|showRating|showCombo|showRatingNum)\s*=\s*[^;\n]+;[ \t]*"
+    r"(?m)^[ \t]*(?:game\.)?(?:ratingPrefix|comboPrefix|countdownPrefix|updateIconPos|updateIconScale)\s*=\s*[^;\n]+;[ \t]*"
 )
 CROSS_BLEND = re.compile(r"[A-Za-z_][\w\.]*(?:\.[A-Za-z_][\w\.]*)*\.crossCameraBlending\s*=\s*[^;\n]+;")
 
@@ -2469,6 +2487,28 @@ def convert(source: str, *, mode: str = "play", note_type: str | None = None) ->
     src = _convert_string_interpolation(src)
     src = re.sub(r"\bClientPrefs\.load\(\)", "ClientPrefs.loadPrefs()", src)
     animate_vars = set(re.findall(r"([A-Za-z_]\w*)\s*\.loadAtlas\s*\(", src))
+    # Bopper.loadAtlas can point at either a flxanimate folder or a sparrow xml;
+    # pass the path so the helper picks FlxAnimate or FlxSprite accordingly.
+    bopper_paths: dict[str, str] = {}
+    for _bm in re.finditer(r"(?<![\w.])([A-Za-z_]\w*)\s*\.loadAtlas\s*\(\s*([^()]+?)\s*\)", src):
+        bopper_paths.setdefault(_bm.group(1), _bm.group(2))
+
+    def _bopper_call(args: str, path_expr: str | None) -> str:
+        parts = [p.strip() for p in args.split(",")] if args.strip() else []
+        x = parts[0] if len(parts) > 0 and parts[0] else "null"
+        y = parts[1] if len(parts) > 1 and parts[1] else "null"
+        path_txt = "null" if path_expr is None else path_expr
+        return f"__dsNewBopper({x}, {y}, {path_txt})"
+
+    def _direct_bopper(m: re.Match) -> str:
+        path_expr = m.group(2).strip()
+        return _bopper_call(m.group(1), path_expr) + ".loadAtlas(" + path_expr + ")"
+
+    src = re.sub(
+        r"new\s+Bopper\s*\(([^()]*)\)\s*\.loadAtlas\s*\(\s*([^()]+?)\s*\)",
+        _direct_bopper,
+        src,
+    )
     if mode == "character":
         src = re.sub(r"\bgame\.add\(", "__dsAddBehind(", src)
     src = _rewrite_method_calls(src, "setFrames", "__dsSetFrames")
@@ -2487,12 +2527,15 @@ def convert(source: str, *, mode: str = "play", note_type: str | None = None) ->
     src = _rewrite_method_calls(src, "onFormat", "__dsVideoOnFormat")
     src = _rewrite_method_calls(src, "onEnd", "__dsVideoOnEnd")
     src = _rewrite_method_calls(src, "delayAndStart", "__dsVideoPlay")
-    # Bopper sprites that load a FlxAnimate atlas become FlxAnimate objects
-    src = re.sub(r"(__dsLoadAtlas\(\s*)new\s+Bopper\s*\(", r"\1__dsNewBopper(", src)
     for _av in sorted(animate_vars, key=len, reverse=True):
+        _path_expr = bopper_paths.get(_av)
+
+        def _anim_bopper_repl(m: re.Match, _p=_path_expr) -> str:
+            return m.group(1) + _bopper_call(m.group(2), _p)
+
         src = re.sub(
-            rf"((?:(?:var|final)\s+)?(?<![\w.]){re.escape(_av)}\s*=\s*)new\s+Bopper\s*\(",
-            r"\1__dsNewBopper(",
+            rf"((?:(?:var|final)\s+)?(?<![\w.]){re.escape(_av)}\s*=\s*)new\s+Bopper\s*\(([^()]*)\)",
+            _anim_bopper_repl,
             src,
         )
     src = _rewrite_method_calls(src, "setCustomColor", "__dsNoteSetColor")
@@ -2552,7 +2595,7 @@ def convert(source: str, *, mode: str = "play", note_type: str | None = None) ->
     )
 
     out = _join(segs)
-    out = DROP_ASSIGN.sub(";", out)
+    out = DROP_ASSIGN.sub("", out)
     out = CROSS_BLEND.sub("__dsNoop();", out)
     out = auto_declare_globals(out)
     if not re.search(r"\bfunction\s+onSpawnNote\b", out):

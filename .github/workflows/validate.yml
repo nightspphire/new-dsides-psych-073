@@ -114,9 +114,11 @@ jobs:
             snap "${tag}_06_gameplay.png"
             sleep 7
             snap "${tag}_07_gameplay2.png"
+            sleep 15
+            snap "${tag}_08_late.png"
             press Escape
             sleep 2
-            snap "${tag}_08_pause.png"
+            snap "${tag}_09_pause.png"
             echo "run $tag done" >> "$PROGRESS"
             kill $pid || true
             wineserver -k 2>/dev/null || true

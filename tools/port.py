@@ -186,6 +186,7 @@ def copy_assets(src: Path) -> None:
 
     build_note_skins(src)
     normalize_custom_note_atlases(src)
+    normalize_animate_atlases()
 
 
 _RAW_IMG_CACHE: dict = {"src": None, "index": {}}
@@ -354,6 +355,43 @@ def _write_note_atlas(src_xml: Path, src_png: Path, out_stem: Path, skin_data: d
                     res.append((n, rem, a))
         return res
 
+    # synthesize missing head frames so custom note folders with a single
+    # frame (e.g. BulletNote0000) still give Psych all four note colours
+    for color in _COLORS:
+        tgt = f"{color}0"
+        if frames_starting(tgt):
+            continue
+        srcs = []
+        for other in _COLORS:
+            if other != color:
+                srcs = frames_starting(f"{other}0")
+                if srcs:
+                    break
+        if not srcs:
+            for n, a in by_name_all.items():
+                low = n.lower()
+                if any(low.startswith(x) for x in (
+                        "arrow", "hold", "end", "pruple", "purple", "blue", "green", "red",
+                        "left", "down", "up", "right")):
+                    continue
+                digits = ""
+                for ch in reversed(n):
+                    if ch.isdigit():
+                        digits = ch + digits
+                    else:
+                        break
+                srcs = [(n, digits or "0000", a)]
+                break
+        if not srcs:
+            continue
+        src_name, rem, src_attr = srcs[0]
+        new_name = tgt + (rem if rem else "0000")
+        if new_name not in by_name_all:
+            a = dict(src_attr)
+            a["name"] = new_name
+            by_name_all[new_name] = a
+            extra.append(a)
+
     for color in _COLORS:
         for kind, src_pref in (("hold piece", f"{color}0"), ("hold end", f"{color} hold piece")):
             tgt = f"{color} {kind}"
@@ -377,7 +415,11 @@ def _write_note_atlas(src_xml: Path, src_png: Path, out_stem: Path, skin_data: d
                     by_name_all[typo["name"]] = typo
                     extra.append(typo)
     # ensure every critical note frame family exists; warn about missing ones
-    critical_missing = [m for m in missing if any(m.startswith(c) for c in _COLORS) or m.startswith("arrow")]
+    critical_missing = []
+    for tgt in candidates:
+        if any(tgt.startswith(c) for c in _COLORS) or tgt.startswith("arrow"):
+            if not frames_starting(tgt):
+                critical_missing.append(tgt)
     if critical_missing:
         warn(f"note atlas {report_name}: missing frames for {', '.join(sorted(set(critical_missing))[:8])}")
 
@@ -569,6 +611,71 @@ def normalize_custom_note_atlases(src: Path) -> None:
         if out_xml is None or out_png is None:
             continue
         _write_note_atlas(xmlp, pngp, out_xml.with_suffix(""), None, f"UI/game/notes/{sub.name}")
+
+
+def normalize_animate_atlases() -> None:
+    """Convert old BTA Animation.json matrices ("MX") into "M3D" used by Psych's flxanimate."""
+    img_root = BUILD / "images"
+    if not img_root.is_dir():
+        return
+    converted = 0
+
+    def fix_element(el: dict) -> bool:
+        changed = False
+        for key in ("SI", "ASI"):
+            sub = el.get(key)
+            if not isinstance(sub, dict):
+                continue
+            mx = sub.get("MX")
+            if isinstance(mx, list) and len(mx) == 6:
+                try:
+                    v = [float(x) for x in mx]
+                except (TypeError, ValueError):
+                    continue
+                sub["M3D"] = [
+                    v[0], v[1], 0.0, 0.0,
+                    v[2], v[3], 0.0, 0.0,
+                    0.0, 0.0, 1.0, 0.0,
+                    v[4], v[5], 0.0, 1.0,
+                ]
+                sub.pop("MX", None)
+                if key == "SI" and "IN" not in sub:
+                    sub["IN"] = ""
+                changed = True
+        return changed
+
+    def walk(node) -> bool:
+        changed = False
+        if isinstance(node, dict):
+            if fix_element(node):
+                changed = True
+            for v in node.values():
+                if walk(v):
+                    changed = True
+        elif isinstance(node, list):
+            for v in node:
+                if walk(v):
+                    changed = True
+        return changed
+
+    for p in sorted(img_root.rglob("Animation.json")):
+        try:
+            text = p.read_text(encoding="utf-8")
+        except OSError:
+            continue
+        if '"MX"' not in text:
+            continue
+        try:
+            data = json.loads(text)
+        except Exception:  # noqa: BLE001
+            continue
+        if walk(data):
+            try:
+                p.write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
+                converted += 1
+            except OSError:
+                pass
+    REPORT["animateAtlasesNormalized"] = converted
 
 
 # ---------------------------------------------------------------------------
@@ -1097,8 +1204,6 @@ def build_songs(src: Path) -> dict:
             sobj = data.get("song")
             if not isinstance(sobj, dict):
                 continue
-            fmt_val = str(sobj.get("format") or "").lower()
-            is_nmv2 = fmt_val == "nmv2"
             sobj["song"] = canonical
             sobj["needsVoices"] = has_voices
             for meta_key in ("player1", "player2", "player3", "gfVersion", "stage", "speed", "bpm"):
@@ -1157,8 +1262,8 @@ def build_songs(src: Path) -> dict:
                         continue
                     if lane < 0:
                         continue
-                    if is_nmv2 and not must_hit:
-                        # nmv2 charts use absolute lanes (0-3 player, 4-7 opponent);
+                    if not must_hit:
+                        # NMV charts always use absolute lanes (0-3 player, 4-7 opponent);
                         # Psych interprets lanes relative to mustHitSection.
                         lane = lane + 4 if lane < 4 else lane - 4
                     if sus < 0:
@@ -1399,7 +1504,7 @@ def build_hud_assets(src: Path) -> None:
                 base = BUILD / "images" / f"{ui_name}UI"
         # ratings
         for rname in ("sick", "good", "bad", "shit", "epic"):
-            dst = base / (f"ratings/{rname}.png" if not ui_name else f"{rname}.png")
+            dst = base / f"{rname}.png"
             done = False
             sp = _find_png(r_dir, rname)
             if sp is not None:
@@ -1412,7 +1517,7 @@ def build_hud_assets(src: Path) -> None:
                     done = True
             if not done:
                 # fall back to the default set we built earlier
-                fallback = BUILD / "images" / "ratings" / f"{rname}.png"
+                fallback = BUILD / "images" / f"{rname}.png"
                 if fallback.exists() and fallback.resolve() != dst.resolve():
                     copy_file(fallback, dst)
                     done = True
