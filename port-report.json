@@ -1190,6 +1190,7 @@
   "UI/game/notes/NoteSplash": "noteSplashes/ds_default",
   "UI/game/ourple hud/ourple_splashes": "noteSplashes/ds_ourple"
  },
+ "pixelNoteSheets": true,
  "animateAtlasesNormalized": 60,
  "healthIcons": {
   "wanted": [
@@ -1624,8 +1625,8 @@
   "pixel"
  ],
  "verifyErrors": [],
- "buildFiles": 2187,
- "zipBytes": 1266964910,
+ "buildFiles": 2189,
+ "zipBytes": 1266932924,
  "counts": {
   "songs": 44,
   "weeks": 23,
