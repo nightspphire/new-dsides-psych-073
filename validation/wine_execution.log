@@ -37,4 +37,4 @@ source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-d
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/execution/ui.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/EXE.hx
-mods/new-dsides/data/execution/ui.hx:52: __ds onCreatePost error: Null Function Pointer
+mods/new-dsides/data/execution/ui.hx:52: __ds onCreatePost error: mods/new-dsides/data/execution/ui.hx:1732: Invalid number of parameters. Got 0, required 1 for function '__dsRefreshZ'
