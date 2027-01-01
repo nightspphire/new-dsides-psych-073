@@ -32,11 +32,9 @@ source/states/LoadingState.hx:159: Setting asset folder to shared
 source/backend/Conductor.hx:124: new BPM map BUDDY [{ stepTime => 1632, stepCrochet => 156.25, bpm => 96, songTime => 163200 }]
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/launch_base.hx
-ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/exe_hud.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/mobian_bf.hx
-ERROR ON LOADING: mods/new-dsides/data/execution/ui.hx:1632: Unexpected ;
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/execution/ui.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/EXE.hx
-__dsDiag gf x=490 y=115 w=-1549 h=-507 aw=0 ah=0 off=-209,29 fr=780,232,0,0
-__dsDiag dad x=-40 y=-86 w=-564 h=-173 aw=0 ah=0 off=178,9 fr=-136,51,0,0
-__dsDiag bf x=955 y=440 w=-2525 h=-1193 aw=0 ah=0 off=-108,-50 fr=1144,636,0,0
+mods/new-dsides/data/execution/ui.hx:52: __ds onCreatePost error: Invalid field:camDisplacement

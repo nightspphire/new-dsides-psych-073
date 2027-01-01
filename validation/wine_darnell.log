@@ -34,8 +34,5 @@ source/backend/Conductor.hx:124: new BPM map BUDDY []
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/philly_truck.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/nene.hx
-mods/new-dsides/characters/darnell.hx:1568: hello
+mods/new-dsides/characters/darnell.hx:1583: hello
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/characters/darnell.hx
-__dsDiag gf x=590 y=115 w=162 h=163 aw=426 ah=432 off=0,-9 fr=-230,-320,426,432
-__dsDiag dad x=-20 y=425 w=1597 h=-114 aw=0 ah=0 off=0,0 fr=0,0,0,0
-__dsDiag bf x=1005 y=435 w=-503 h=-169 aw=0 ah=0 off=2,-6 fr=0,0,0,0

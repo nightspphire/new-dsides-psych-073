@@ -35,11 +35,7 @@ source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/image
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/starlight_zone.hx
 source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/vignette.png)
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/custom_notetypes/Egg Note.hx
-mods/new-dsides/data/too-slow/Luis Engine.hx:51: __ds onCreate error: mods/new-dsides/data/too-slow/Luis Engine.hx:1604: Invalid number of parameters. Got 5, required 7 for function '__dsSetFormat'
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/too-slow/Luis Engine.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/EXE.hx
-ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
-__dsDiag gf x=210 y=-25 w=-127 h=-7814 aw=0 ah=0 off=-456,-97 fr=777,4331,0,0
-__dsDiag dad x=520 y=310 w=-1081 h=-8719 aw=0 ah=0 off=476,-68 fr=155,4637,0,0
-__dsDiag bf x=1200 y=570 w=-2000 h=-8919 aw=0 ah=0 off=-12,355 fr=1323,4474,0,0
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/exe_hud.hx
