@@ -984,8 +984,9 @@ function __dsMoveCamSection() {
 	try { game.moveCameraSection(); } catch(e:Dynamic) {}
 }
 
-function __dsRefreshZ(g) {
+function __dsRefreshZ(?g) {
 	try {
+		if (g == null) g = game;
 		if (g == null) return;
 		var arr = g.members;
 		if (arr == null) arr = g;
