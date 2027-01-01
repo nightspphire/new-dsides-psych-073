@@ -822,6 +822,18 @@ function __dsField(id) {
 	try { setVar(key, f); } catch(e1:Dynamic) {}
 	return f;
 }
+function __dsAddToList(grp, name, type) {
+	try {
+		var t = 0;
+		if (type != null) t = Std.int(type);
+		if (grp != null) {
+			if (grp == game.boyfriendGroup) t = 0;
+			else if (grp == game.dadGroup) t = 1;
+			else if (grp == game.gfGroup) t = 2;
+		}
+		game.addCharacterToList(name, t);
+	} catch(e:Dynamic) {}
+}
 function __dsCharSing(c, note, ?danceOnMiss) {
 	if (c == null || note == null) return;
 	try {
@@ -1658,9 +1670,9 @@ __dsNoop();
 	                      
 	                                       
 
-	game.boyfriendGroup.addToList('mobian_bf', 0);
-	game.dadGroup.addToList('LordX', 1);
-	game.gfGroup.addToList('mobian_gf', 2);
+	__dsAddToList(game.boyfriendGroup, 'mobian_bf', 0);
+	__dsAddToList(game.dadGroup, 'LordX', 1);
+	__dsAddToList(game.gfGroup, 'mobian_gf', 2);
 
 	if (ClientPrefs.data.lowQuality)
 		return;

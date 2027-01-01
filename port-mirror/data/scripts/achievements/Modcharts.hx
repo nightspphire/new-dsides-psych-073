@@ -820,6 +820,18 @@ function __dsField(id) {
 	try { setVar(key, f); } catch(e1:Dynamic) {}
 	return f;
 }
+function __dsAddToList(grp, name, type) {
+	try {
+		var t = 0;
+		if (type != null) t = Std.int(type);
+		if (grp != null) {
+			if (grp == game.boyfriendGroup) t = 0;
+			else if (grp == game.dadGroup) t = 1;
+			else if (grp == game.gfGroup) t = 2;
+		}
+		game.addCharacterToList(name, t);
+	} catch(e:Dynamic) {}
+}
 function __dsCharSing(c, note, ?danceOnMiss) {
 	if (c == null || note == null) return;
 	try {
