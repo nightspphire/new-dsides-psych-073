@@ -3,6 +3,8 @@ import openfl.filters.ShaderFilter;
 import flixel.util.FlxDestroyUtil;
 import flixel.math.FlxAngle;
 import haxe.Json;
+import sys.File;
+import sys.FileSystem;
 import flixel.text.FlxText;
 import flixel.text.FlxTextAlign;
 import flixel.text.FlxTextBorderStyle;
@@ -28,7 +30,6 @@ var __dsFrameWatchers = [];
 var __dsAnimTimer = null;
 var __dsVideoEnds = [];
 var __dsErrSeen = {};
-var __dsAbLogged = false;
 var __dsZStore = [];
 var __dsModVars = {};
 var __dsModEvents = [];
@@ -95,10 +96,6 @@ function __dsDestroy(obj) {
 function __dsNewUniformNode(txt) { return null; }
 function __dsAddBehind(obj) {
 	if (obj == null) return obj;
-	if (!__dsAbLogged) {
-		__dsAbLogged = true;
-		try { trace("__dsAB " + PlayState.SONG.song + " hasGame=" + (game != null) + " hasGF=" + (game != null && game.gfGroup != null)); } catch(eDbg:Dynamic) {}
-	}
 	try {
 		if (game != null && game.members != null && game.gfGroup != null) {
 			var idx = game.members.indexOf(game.gfGroup);
@@ -107,7 +104,7 @@ function __dsAddBehind(obj) {
 				return obj;
 			}
 		}
-	} catch(e:Dynamic) { try { trace("__dsABerr " + e); } catch(eT:Dynamic) {} }
+	} catch(e:Dynamic) {}
 	try { if (game != null) game.add(obj); } catch(e2:Dynamic) {}
 	return obj;
 }
@@ -185,19 +182,25 @@ function __dsHasAnimate(s) {
 	return false;
 }
 
-function __dsNewBopper(?x, ?y) {
+function __dsNewBopper(?x, ?y, ?path) {
 	var xx = x == null ? 0 : x;
 	var yy = y == null ? 0 : y;
-	try {
-		var c = Type.resolveClass("flxanimate.FlxAnimate");
-		if (c != null) {
-			var a = Type.createInstance(c, [xx, yy]);
-			if (a != null) {
-				try { a.x = xx; a.y = yy; } catch(e:Dynamic) {}
-				return a;
+	var isAnim = (path == null);
+	if (path != null) {
+		try { isAnim = FileSystem.exists(Paths.modFolders("images/" + path + "/Animation.json")); } catch(e0:Dynamic) {}
+	}
+	if (isAnim) {
+		try {
+			var c = Type.resolveClass("flxanimate.FlxAnimate");
+			if (c != null) {
+				var a = Type.createInstance(c, [xx, yy]);
+				if (a != null) {
+					try { a.x = xx; a.y = yy; } catch(e:Dynamic) {}
+					return a;
+				}
 			}
-		}
-	} catch(e2:Dynamic) {}
+		} catch(e2:Dynamic) {}
+	}
 	return new FlxSprite(xx, yy);
 }
 
@@ -276,14 +279,26 @@ function __dsEnumVal(path, name, fallback) {
 	return fallback;
 }
 
-function __dsSetFormat(t, font, size, color, align, border, borderColor, ?shadow) {
+function __dsSetFormat(t, ?font, ?size, ?color, ?align, ?border, ?borderColor, ?shadow) {
 	if (t == null) return t;
+	var sz = (size == null) ? 8 : size;
+	var col = (color == null) ? FlxColor.WHITE : color;
 	try {
-		if (shadow != null) t.setFormat(font, size, color, align, border, borderColor, true);
-		else t.setFormat(font, size, color, align, border, borderColor);
+		if (align != null && border != null && borderColor != null) {
+			if (shadow != null) t.setFormat(font, sz, col, align, border, borderColor, true);
+			else t.setFormat(font, sz, col, align, border, borderColor);
+			return t;
+		}
+		if (align != null) {
+			t.setFormat(font, sz, col, align);
+			return t;
+		}
+		t.setFormat(font, sz, col);
 		return t;
 	} catch(e:Dynamic) {}
-	try { t.setFormat(font, size, color); } catch(e2:Dynamic) {}
+	try { t.setFormat(font, sz, col, align); } catch(e2:Dynamic) {}
+	try { t.setFormat(font, sz, col); } catch(e3:Dynamic) {}
+	try { t.setFormat(font, sz); } catch(e4:Dynamic) {}
 	return t;
 }
 
@@ -2077,7 +2092,7 @@ function onCreate()
 	
 	for (i in 0...20)
 	{
-		eye = __dsLoadAtlas(__dsNewBopper(0, 250), 'backgrounds/roots/no-take-backs/eyes');
+		eye = __dsLoadAtlas(__dsNewBopper(0, 250, 'backgrounds/roots/no-take-backs/eyes'), 'backgrounds/roots/no-take-backs/eyes');
 		__dsAddAnimPrefix(eye, 'open', 'Intro', 20, false);
 		__dsAddAnimPrefix(eye, '1', 'Loop1', 10 + FlxG.random.int(0, 15), true);
 		__dsAddAnimPrefix(eye, '2', 'Loop2', 10 + FlxG.random.int(0, 15), true);
@@ -2096,7 +2111,7 @@ function onCreate()
 		__dsAddStage(eye);
 	}
 	
-	staticOverlay = __dsLoadAtlas(__dsNewBopper(0, 0), 'backgrounds/roots/no-take-backs/staticNTB');
+	staticOverlay = __dsLoadAtlas(__dsNewBopper(0, 0, 'backgrounds/roots/no-take-backs/staticNTB'), 'backgrounds/roots/no-take-backs/staticNTB');
 	__dsAddAnimPrefix(staticOverlay, 'idle', 'static', 30, true);
 	__dsPlayAnim(staticOverlay, 'idle');
 	__dsSetZ(staticOverlay, 5);
@@ -2180,7 +2195,7 @@ function onSpawnSustainSplash(splash)
 
 function onCreatePost()
 {try {__dsLoadingStage = false;
-	messages = __dsLoadAtlas(__dsNewBopper(0, 250), "backgrounds/roots/no-take-backs/messages");
+	messages = __dsLoadAtlas(__dsNewBopper(0, 250, "backgrounds/roots/no-take-backs/messages"), "backgrounds/roots/no-take-backs/messages");
 	__dsAddAnimPrefix(messages, 'intro', 'Intro', 24, false);
 	__dsAddAnimPrefix(messages, 'idle', 'Message1', 24, true);
 	__dsAddAnimPrefix(messages, 'delete', 'Delete', 24, false);

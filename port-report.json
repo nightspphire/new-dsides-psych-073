@@ -1,14 +1,13 @@
 {
  "warnings": [
   "noteskin old: texture 'UI/notes/NOTE_assets' missing",
-  "note atlas taikoNew: missing frames for blue hold end, blue hold piece, green hold end, green hold piece, purple hold end, purple hold piece, red hold end, red hold piece",
   "noteskin old: falling back to skin default",
-  "note atlas UI/game/notes/accel: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, blue0, green hold end",
-  "note atlas UI/game/notes/axe: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, blue0, green hold end",
-  "note atlas UI/game/notes/bullet: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, green hold end, green hold piece",
-  "note atlas UI/game/notes/egg: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, green hold end, green hold piece",
-  "note atlas UI/game/notes/gum: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, green hold end, green hold piece",
-  "note atlas UI/game/notes/ice: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP, blue hold end, blue hold piece, green hold end, green hold piece",
+  "note atlas UI/game/notes/accel: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
+  "note atlas UI/game/notes/axe: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
+  "note atlas UI/game/notes/bullet: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
+  "note atlas UI/game/notes/egg: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
+  "note atlas UI/game/notes/gum: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
+  "note atlas UI/game/notes/ice: missing frames for arrowDOWN, arrowLEFT, arrowRIGHT, arrowUP",
   "character gemjak: using only first atlas 'characters/Crunchin/gemjak'",
   "character gemjak: dropped 1 animation(s) with missing atlas symbols: Slash",
   "character gf-costume-dark: dropped 1 animation(s) with missing atlas symbols: GFSad",
@@ -1191,6 +1190,7 @@
   "UI/game/notes/NoteSplash": "noteSplashes/ds_default",
   "UI/game/ourple hud/ourple_splashes": "noteSplashes/ds_ourple"
  },
+ "animateAtlasesNormalized": 60,
  "healthIcons": {
   "wanted": [
    "bf",
@@ -1625,13 +1625,13 @@
  ],
  "verifyErrors": [],
  "buildFiles": 2187,
- "zipBytes": 1266850516,
+ "zipBytes": 1266964910,
  "counts": {
   "songs": 44,
   "weeks": 23,
   "convertedScripts": 85,
   "scriptsWithLeftovers": 1,
-  "warnings": 30,
+  "warnings": 29,
   "verifyErrors": 0
  }
 }
