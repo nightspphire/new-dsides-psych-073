@@ -1,0 +1,45 @@
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) [error.core] cannot find card '0'
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) [error.core] error evaluating strings
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) [error.core] error evaluating name
+ALSA lib conf.c:5211:(_snd_config_evaluate) [error.core] function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5734:(snd_config_expand) [error.core] Evaluate error: No such file or directory
+ALSA lib pcm.c:2722:(snd_pcm_open_noupdate) [error.pcm] Unknown PCM default
+AL lib: (EE) ALCwasapiPlayback_open: Device init failed: 0x80070490
+source/backend/Discord.hx:63: Discord Client initialized
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:109: error: EOF
+source/states/TitleState.hx:94: checking for update
+source/states/TitleState.hx:109: error: EOF
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-tutorial.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week20.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week2monster.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week3.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-week4.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-weekend1.png)
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/storymenu/ds-shitstop.png)
+source/states/LoadingState.hx:159: Setting asset folder to shared
+source/backend/Conductor.hx:124: new BPM map BUDDY [{ stepTime => 320, stepCrochet => 113.636363636364, bpm => 132, songTime => 43636.3636363636 },{ stepTime => 336, stepCrochet => 101.351351351351, bpm => 148, songTime => 45454.5454545454 },{ stepTime => 352, stepCrochet => 89.8203592814371, bpm => 167, songTime => 47076.1670761671 },{ stepTime => 384, stepCrochet => 88.2352941176471, bpm => 170, songTime => 49950.4185731731 },{ stepTime => 2592, stepCrochet => 80.6451612903226, bpm => 186, songTime => 244773.947984937 },{ stepTime => 2720, stepCrochet => 76.530612244898, bpm => 196, songTime => 255096.528630099 }]
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/vignette.png)
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/starlight_zone.hx
+source/backend/Paths.hx:251: oh no its returning null NOOOO (assets/shared/images/vignette.png)
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/custom_notetypes/Egg Note.hx
+mods/new-dsides/data/too-slow/Luis Engine.hx:51: __ds onCreate error: mods/new-dsides/data/too-slow/Luis Engine.hx:1604: Invalid number of parameters. Got 5, required 7 for function '__dsSetFormat'
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/too-slow/Luis Engine.hx
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/Lyrics.hx
+source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/EXE.hx
+ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+__dsDiag gf x=210 y=-25 w=-127 h=-7814 aw=0 ah=0 off=-456,-97 fr=777,4331,0,0
+__dsDiag dad x=520 y=310 w=-1081 h=-8719 aw=0 ah=0 off=476,-68 fr=155,4637,0,0
+__dsDiag bf x=1200 y=570 w=-2000 h=-8919 aw=0 ah=0 off=-12,355 fr=1323,4474,0,0

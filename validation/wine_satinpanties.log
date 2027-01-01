@@ -33,3 +33,5 @@ source/backend/Conductor.hx:124: new BPM map BUDDY []
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/scripts/Events.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/stages/plane.hx
 source/states/PlayState.hx:3227: initialized tea interp successfully: mods/new-dsides/data/scripts/achievements/Week_4.hx
+__dsDiag gf x=880 y=265 w=-1181 h=-1435 aw=0 ah=0 off=0,-10 fr=662,917,0,0
+__dsDiag dad x=220 y=340 w=68 h=204 aw=68 ah=204 off=0,0 fr=2,982,68,204

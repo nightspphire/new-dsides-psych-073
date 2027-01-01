@@ -1,0 +1,32 @@
+__dsDiag gf x=380 y=105 w=-3538 h=-2073 aw=0 ah=0 off=0,-10 fr=1832,1094,0,0
+__dsDiag dad x=610 y=220 w=-3999 h=-2274 aw=0 ah=0 off=480,110 fr=1582,1089,0,0
+__dsDiag bf x=965 y=490 w=-4421 h=-2504 aw=0 ah=0 off=-4,0 fr=2421,1469,0,0
+__dsDiag gf x=590 y=115 w=162 h=163 aw=426 ah=432 off=0,-9 fr=-230,-320,426,432
+__dsDiag dad x=-20 y=425 w=1597 h=-114 aw=0 ah=0 off=0,0 fr=0,0,0,0
+__dsDiag bf x=1005 y=435 w=-503 h=-169 aw=0 ah=0 off=2,-6 fr=0,0,0,0
+mods/new-dsides/stages/tenmaStage.hx:52: __ds onCreate error: mods/new-dsides/stages/tenmaStage.hx:1734: Invalid number of parameters. Got 5, required 7 for function '__dsSetFormat'
+ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+mods/new-dsides/stages/tenmaStage.hx:52: __ds onUpdate error: mods/new-dsides/stages/tenmaStage.hx:1771: Tried to access a null variable alpha
+ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+ERROR ON LOADING: mods/new-dsides/data/execution/ui.hx:1632: Unexpected ;
+__dsDiag gf x=490 y=115 w=-1549 h=-507 aw=0 ah=0 off=-209,29 fr=780,232,0,0
+__dsDiag dad x=-40 y=-86 w=-564 h=-173 aw=0 ah=0 off=178,9 fr=-136,51,0,0
+__dsDiag bf x=955 y=440 w=-2525 h=-1193 aw=0 ah=0 off=-108,-50 fr=1144,636,0,0
+__dsDiag gf x=440 y=-10 w=1062 h=797 aw=707 ah=852 off=0,-9 fr=487,-120,707,852
+__dsDiag gf x=380 y=65 w=-1869 h=-746 aw=0 ah=0 off=0,-10 fr=613,311,0,0
+__dsDiag dad x=65 y=440 w=-1251 h=-1462 aw=0 ah=0 off=0,1 fr=298,675,0,0
+__dsDiag bf x=1010 y=510 w=-2842 h=-1297 aw=0 ah=0 off=-4,0 fr=1247,746,0,0
+__dsDiag gf x=880 y=265 w=-1181 h=-1435 aw=0 ah=0 off=0,-10 fr=662,917,0,0
+__dsDiag dad x=220 y=340 w=68 h=204 aw=68 ah=204 off=0,0 fr=2,982,68,204
+__dsDiag gf x=440 y=-10 w=36 h=524 aw=0 ah=0 off=0,-9 fr=0,0,0,0
+mods/new-dsides/data/too-slow/Luis Engine.hx:51: __ds onCreate error: mods/new-dsides/data/too-slow/Luis Engine.hx:1604: Invalid number of parameters. Got 5, required 7 for function '__dsSetFormat'
+ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+__dsDiag gf x=210 y=-25 w=-127 h=-7814 aw=0 ah=0 off=-456,-97 fr=777,4331,0,0
+__dsDiag dad x=520 y=310 w=-1081 h=-8719 aw=0 ah=0 off=476,-68 fr=155,4637,0,0
+__dsDiag bf x=1200 y=570 w=-2000 h=-8919 aw=0 ah=0 off=-12,355 fr=1323,4474,0,0
+ERROR ON LOADING: mods/new-dsides/data/scripts/exe_hud.hx:1891: Unexpected ;
+ERROR ON LOADING: mods/new-dsides/data/try-harder/Misc stuff.hx:1684: Unexpected ;
+__dsDiag gf x=550 y=260 w=-825 h=-911 aw=0 ah=0 off=1,-9 fr=480,484,0,0
+__dsDiag dad x=90 y=233 w=312 h=-600 aw=0 ah=0 off=-4,0 fr=25,448,0,0
+__dsDiag bf x=900 y=404 w=-1174 h=-873 aw=0 ah=0 off=-4,0 fr=835,619,0,0
+__dsDiag gf x=380 y=105 w=-3538 h=-2073 aw=0 ah=0 off=0,-10 fr=1832,1094,0,0
