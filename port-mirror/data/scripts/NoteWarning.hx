@@ -934,6 +934,7 @@ function __dsChartFromPath(key) {
 }
 
 function __dsCharMid(c) {
+	// Animate characters get their visual bounds measured by scripts/UI.hx, so getMidpoint() is reliable.
 	if (c == null) return { x: 640, y: 360 };
 	try {
 		var p = c.getMidpoint();
